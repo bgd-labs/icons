@@ -1,34 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import {
-  dropSourceCanvasRect,
-  fitToCanvas,
-  fitWithReport,
-  FitError,
-} from './fit-svg.ts'
+import { dropSourceCanvasRect, fitWithReport, FitError } from './fit-svg.ts'
 
 const NS = 'xmlns="http://www.w3.org/2000/svg"'
+const fit = (svg: string) => fitWithReport(svg).svg
 const dot = '<circle cx="1" cy="1" r="1"/>'
 
-describe('fitToCanvas', () => {
+describe('fitWithReport', () => {
   it('centres a non-square source and preserves its aspect ratio', () => {
-    const out = fitToCanvas(`<svg ${NS} viewBox="0 0 64 32">${dot}</svg>`)
+    const out = fit(`<svg ${NS} viewBox="0 0 64 32">${dot}</svg>`)
     expect(out).toContain('viewBox="0 0 32 32"')
     expect(out).toContain('transform="translate(0 8) scale(0.5)"')
     expect(out).toContain(dot)
   })
 
   it('centres a tall source horizontally', () => {
-    const out = fitToCanvas(`<svg ${NS} viewBox="0 0 16 64">${dot}</svg>`)
+    const out = fit(`<svg ${NS} viewBox="0 0 16 64">${dot}</svg>`)
     expect(out).toContain('transform="translate(12 0) scale(0.5)"')
   })
 
   it('undoes a viewBox origin offset', () => {
-    const out = fitToCanvas(`<svg ${NS} viewBox="10 20 64 64">${dot}</svg>`)
+    const out = fit(`<svg ${NS} viewBox="10 20 64 64">${dot}</svg>`)
     expect(out).toContain('transform="translate(-5 -10) scale(0.5)"')
   })
 
   it('upscales a smaller canvas', () => {
-    const out = fitToCanvas(`<svg ${NS} viewBox="0 0 16 16">${dot}</svg>`)
+    const out = fit(`<svg ${NS} viewBox="0 0 16 16">${dot}</svg>`)
     expect(out).toContain('scale(2)')
   })
 
@@ -42,12 +38,12 @@ describe('fitToCanvas', () => {
   })
 
   it('sizes from width/height when there is no viewBox', () => {
-    const out = fitToCanvas(`<svg ${NS} width="64px" height="64">${dot}</svg>`)
+    const out = fit(`<svg ${NS} width="64px" height="64">${dot}</svg>`)
     expect(out).toContain('scale(0.5)')
   })
 
   it('adds the svg namespace when the source omits it', () => {
-    expect(fitToCanvas(`<svg viewBox="0 0 32 32">${dot}</svg>`)).toContain(
+    expect(fit(`<svg viewBox="0 0 32 32">${dot}</svg>`)).toContain(
       'xmlns="http://www.w3.org/2000/svg"',
     )
   })
@@ -56,17 +52,13 @@ describe('fitToCanvas', () => {
     'rejects <%s>',
     (tag) => {
       expect(() =>
-        fitToCanvas(
-          `<svg ${NS} viewBox="0 0 32 32"><${tag} x="0"></${tag}></svg>`,
-        ),
+        fit(`<svg ${NS} viewBox="0 0 32 32"><${tag} x="0"></${tag}></svg>`),
       ).toThrow(/never traces or redraws/)
     },
   )
 
   it('explains a source it cannot size', () => {
-    expect(() => fitToCanvas(`<svg ${NS} width="50%">${dot}</svg>`)).toThrow(
-      FitError,
-    )
+    expect(() => fit(`<svg ${NS} width="50%">${dot}</svg>`)).toThrow(FitError)
   })
 })
 
