@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { dropSourceCanvasRect, fitWithReport, FitError } from './fit-svg.ts'
+import {
+  contentBox,
+  dropSourceCanvasRect,
+  fitWithReport,
+  FitError,
+} from './fit-svg.ts'
 
 const NS = 'xmlns="http://www.w3.org/2000/svg"'
 const fit = (svg: string) => fitWithReport(svg).svg
@@ -28,9 +33,10 @@ describe('fitWithReport', () => {
     expect(out).toContain('scale(2)')
   })
 
-  it('leaves an already-32 canvas ungrouped', () => {
+  it('leaves an already-placed 32 canvas ungrouped', () => {
     const r = fitWithReport(
-      `<svg ${NS} width="24" height="24" viewBox="0 0 32 32">${dot}</svg>`,
+      `<svg ${NS} width="24" height="24" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/></svg>`,
+      { x: 0, y: 0, w: 32, h: 32 },
     )
     expect(r.rescaled).toBe(false)
     expect(r.svg).not.toContain('<g')
@@ -89,6 +95,58 @@ describe('root attribute re-serialisation', () => {
       `<svg ${NS} viewBox="0 0 32 32" data-x="a &amp; b &lt; &quot;c&quot;">${dot}</svg>`,
     ).svg
     expect(rootOf(out)).toContain('data-x="a &amp; b &lt; &quot;c&quot;"')
+  })
+})
+
+describe('contentBox', () => {
+  const near = (a: number, b: number) =>
+    expect(Math.abs(a - b)).toBeLessThan(0.2)
+  const transformOf = (svg: string) => {
+    const m = /translate\((\S+) (\S+)\) scale\((\S+)\)/.exec(svg)!
+    return m.slice(1).map(Number)
+  }
+
+  it('measures the visible art, not the source viewBox', () => {
+    const b = contentBox(
+      `<svg ${NS} viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="20"/></svg>`,
+    )
+    near(b.x, 30)
+    near(b.y, 20)
+    near(b.w, 40)
+    near(b.h, 20)
+  })
+
+  it('ignores an invisible frame rect', () => {
+    const b = contentBox(
+      `<svg ${NS} viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="10"/></svg>`,
+    )
+    near(b.w, 20)
+  })
+
+  it('rejects a source that renders nothing', () => {
+    expect(() =>
+      contentBox(
+        `<svg ${NS} viewBox="0 0 10 10"><rect width="5" height="5" fill="none"/></svg>`,
+      ),
+    ).toThrow(/nothing visible/)
+  })
+
+  it('scales a padded logo to span the canvas when given its box', () => {
+    const src = `<svg ${NS} viewBox="0 0 100 100"><circle cx="50" cy="50" r="20"/></svg>`
+    const out = fitWithReport(src, contentBox(src)).svg
+    const [tx, ty, scale] = transformOf(out)
+    near(scale, 0.8)
+    near(tx, -24)
+    near(ty, -24)
+  })
+
+  it('centres a wide logo and spans its longer side', () => {
+    const src = `<svg ${NS} viewBox="0 0 100 100"><rect x="10" y="40" width="80" height="20"/></svg>`
+    const out = fitWithReport(src, contentBox(src)).svg
+    const [tx, ty, scale] = transformOf(out)
+    near(scale, 0.4)
+    near(tx, -4)
+    near(ty, -4)
   })
 })
 

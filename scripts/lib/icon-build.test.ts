@@ -102,14 +102,14 @@ describe('buildIcon', () => {
     expect(b.monoSvg).toContain('currentColor')
     expect(b.fullSvg).not.toContain('<rect')
     expect(b.fixes.join()).toMatch(/source-canvas background/)
-    expect(b.fixes.join()).toMatch(/fitted the source canvas/)
+    expect(b.fixes.join()).toMatch(/fitted the content bounds/)
   })
 
   it('flags an auto-derived mono and normalises a provided one', () => {
     expect(built().monoAutoDerived).toBe(true)
     const own = built({
       monoSource:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#000" d="M4 4h24v24H4z"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#000" d="M4 6h24v20H4z"/></svg>',
     })
     expect(own.monoAutoDerived).toBe(false)
     expect(own.monoSvg).toContain('currentColor')
@@ -190,6 +190,27 @@ describe('buildIcon', () => {
 
   it('is idempotent: the same input yields byte-identical output', () => {
     expect(built()).toEqual(built())
+  })
+})
+
+describe('placement', () => {
+  const padded = (fill: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="${fill}"/></svg>`
+
+  it('fits the content bounds, not the padded source canvas', () => {
+    const b = built({ fullSource: padded('#336699') })
+    expect(b.fullSvg).toMatch(/scale\(\.79\d*\)/)
+  })
+
+  it('places a same-canvas mono with the full art so they stay registered', () => {
+    const b = built({
+      fullSource: padded('#336699'),
+      monoSource: padded('#000'),
+    })
+    const geometry = (svg: string) => svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')
+    expect(geometry(b.monoSvg).replace(/ ?fill="[^"]*"/g, '')).toBe(
+      geometry(b.fullSvg).replace(/ ?fill="[^"]*"/g, ''),
+    )
   })
 })
 

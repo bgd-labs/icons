@@ -11,7 +11,14 @@ import { optimizeSvg } from '../svg-optimizer.ts'
 import { toIdentityAssets } from './catalogue.ts'
 import type { AssetDirName, MetaCatalogue } from './catalogue.ts'
 import { dominantColor } from './dominant-color.ts'
-import { dropSourceCanvasRect, fitWithReport, FitError } from './fit-svg.ts'
+import {
+  contentBox,
+  dropSourceCanvasRect,
+  fitWithReport,
+  FitError,
+  sourceCanvas,
+} from './fit-svg.ts'
+import type { Canvas } from './fit-svg.ts'
 import type { ParsedDraft } from './icon-draft.ts'
 import {
   dropFullCanvasBackgrounds,
@@ -192,8 +199,41 @@ function toCurrentColor(svg: string, label: string, fixes: string[]): string {
   return out
 }
 
-function processSvg(
+interface Prepared {
+  svg: string
+  canvas: Canvas
+  box: Canvas
+}
+
+const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
+
+// Drops the source-canvas backing rect, then measures the visible content.
+// This runs on the source, before any transform: afterwards the backing rect
+// is no longer 32x32 and the content box is in fitted units.
+function prepareSource(
   source: string,
+  label: string,
+  fixes: string[],
+  errors: string[],
+): Prepared | undefined {
+  try {
+    const svg = dropSourceCanvasRect(source)
+    if (svg !== source) {
+      fixes.push(`dropped a source-canvas background rect in ${label}`)
+    }
+    return { svg, canvas: sourceCanvas(svg), box: contentBox(svg) }
+  } catch (e) {
+    errors.push(`${label}: ${e instanceof FitError ? e.message : message(e)}`)
+    return undefined
+  }
+}
+
+const sameCanvas = (a: Canvas, b: Canvas) =>
+  a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h
+
+function processSvg(
+  src: Prepared,
+  box: Canvas,
   prefix: string,
   isMono: boolean,
   fixes: string[],
@@ -203,13 +243,9 @@ function processSvg(
   const r: SvgFileResult = { errors: [], warnings: [] }
   let content: string
   try {
-    const unbacked = dropSourceCanvasRect(source)
-    if (unbacked !== source) {
-      fixes.push(`dropped a source-canvas background rect in ${label}`)
-    }
-    const { svg: fitted, rescaled } = fitWithReport(unbacked)
+    const { svg: fitted, rescaled } = fitWithReport(src.svg, box)
     if (rescaled) {
-      fixes.push(`fitted the source canvas onto viewBox 0 0 32 32 in ${label}`)
+      fixes.push(`fitted the content bounds onto viewBox 0 0 32 32 in ${label}`)
     }
     checkNoEmbeddedContent(fitted, label, r)
     checkViewBox(fitted, label, r)
@@ -219,7 +255,7 @@ function processSvg(
     )
   } catch (e) {
     errors.push(
-      `${label}: ${e instanceof FitError ? e.message : `SVGO optimization failed: ${e instanceof Error ? e.message : String(e)}`}`,
+      `${label}: ${e instanceof FitError ? e.message : `SVGO optimization failed: ${message(e)}`}`,
     )
     return undefined
   }
@@ -276,16 +312,36 @@ export function buildIcon(input: BuildInput): BuildResult {
   const errors = [...collisions.errors]
   warnings.push(...collisions.warnings)
 
-  const fullSvg = processSvg(
+  const fullSrc = prepareSource(
     input.fullSource,
+    `${draft.id}_full.svg`,
+    fixes,
+    errors,
+  )
+  const monoAutoDerived = input.monoSource === undefined
+  const monoSrc =
+    input.monoSource === undefined
+      ? fullSrc
+      : prepareSource(input.monoSource, `${draft.id}_mono.svg`, fixes, errors)
+  if (!fullSrc || !monoSrc) return { ok: false, errors }
+
+  // One placement for both variants when they share a coordinate system, so
+  // they stay registered. A mono drawn on another canvas is placed by its own
+  // content bounds.
+  const monoBox = sameCanvas(fullSrc.canvas, monoSrc.canvas)
+    ? fullSrc.box
+    : monoSrc.box
+  const fullSvg = processSvg(
+    fullSrc,
+    fullSrc.box,
     `${draft.id}_full`,
     false,
     fixes,
     errors,
   )
-  const monoAutoDerived = input.monoSource === undefined
   const monoSvg = processSvg(
-    input.monoSource ?? input.fullSource,
+    monoSrc,
+    monoBox,
     `${draft.id}_mono`,
     true,
     fixes,
