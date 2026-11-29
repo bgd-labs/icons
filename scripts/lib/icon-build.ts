@@ -62,6 +62,9 @@ export interface BuiltIcon {
   fixes: string[]
   warnings: string[]
   monoAutoDerived: boolean
+  /** --update left the committed full / mono untouched. */
+  fullKept: boolean
+  monoKept: boolean
 }
 
 export type BuildResult =
@@ -475,6 +478,8 @@ export function buildIcon(input: BuildInput): BuildResult {
       fixes,
       warnings,
       monoAutoDerived,
+      fullKept: fullSrc === undefined,
+      monoKept: !monoSrc && !monoAutoDerived,
     },
   }
 }

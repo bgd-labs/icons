@@ -6,6 +6,21 @@ import type { ParsedDraft } from './icon-draft.ts'
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
 
+// What was done to the art, said precisely: the full art is only placed and
+// optimised, but a derived mono is a recolouring and must not be described as
+// unaltered.
+function provenance(built: BuiltIcon): string {
+  const full = built.fullKept
+    ? 'The full artwork is unchanged.'
+    : 'The full artwork was fetched from the sources above and only repositioned onto the 32x32 canvas and optimised. It was not traced or redrawn.'
+  const mono = built.monoAutoDerived
+    ? 'The mono was derived mechanically from the full artwork. Dark and coloured shapes became `currentColor` and light shapes became knockouts, so the mono is a derivative of the official mark. No geometry was traced, redrawn, or changed.'
+    : built.monoKept
+      ? 'The mono is unchanged.'
+      : 'The mono was supplied from the sources above and only repositioned, recoloured to `currentColor` and optimised.'
+  return `${full} ${mono}`
+}
+
 export function renderPrBody(draft: ParsedDraft, built: BuiltIcon): string {
   const meta = built.metadata
   const rows: [string, string][] = [['id', `\`${built.id}\``]]
@@ -48,7 +63,7 @@ ${table(
   draft.sources.map((s) => [s.url, s.note ?? '']),
 )}
 ${monoNote}${list('Auto-fixes applied by `pnpm icon:add`:', built.fixes)}${list('Warnings:', built.warnings)}
-The artwork was fetched from the sources above and only repositioned onto the 32x32 canvas and optimised. It was not traced, redrawn, or altered.
+${provenance(built)}
 
 Attestation (maintainer):
 
