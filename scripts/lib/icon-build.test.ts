@@ -315,6 +315,22 @@ describe('placement', () => {
   })
 })
 
+describe('PR body provenance', () => {
+  it('does not call a derived mono unaltered', () => {
+    const body = renderPrBody(draft(), built())
+    expect(body).toMatch(/mono was derived mechanically/)
+    expect(body).toMatch(/derivative of the official mark/)
+  })
+
+  it('says a supplied mono was recoloured, not derived', () => {
+    const mono =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#000" d="M4 6h24v20H4z"/></svg>'
+    const body = renderPrBody(draft(), built({ monoSource: mono }))
+    expect(body).toMatch(/mono was supplied/)
+    expect(body).not.toMatch(/derived mechanically/)
+  })
+})
+
 describe('changeset and PR body', () => {
   it('words a token changeset like the retired submit worker', () => {
     expect(formatChangeset(draft(), 'create')).toBe(
@@ -335,6 +351,8 @@ describe('changeset and PR body', () => {
     const body = renderPrBody(d, built({ draft: d }))
     expect(body).toContain('| https://example.com/kit | press \\| kit |')
     expect(body).toContain('monoAutoDerived: true')
+    expect(body).toContain('derived mechanically')
+    expect(body).not.toContain('not traced, redrawn, or altered')
     expect(body).toContain('Attestation (maintainer)')
     expect(body).toContain('`exc`')
   })
