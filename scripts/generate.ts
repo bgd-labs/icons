@@ -649,6 +649,8 @@ const sameTypeCollisions: AliasCollision[] = []
 // cache debugging.
 // The format lives in the path as well as the field: a future v2 ships beside
 // v1, so apps installed against v1 keep a working fallback after the bump.
+// A bump must add a second emitter, not change this one; the core test that
+// imports catalogue/v1/manifest.json fails if v1 stops being published.
 const CATALOGUE_FORMAT = 1
 const CATALOGUE_DIR = `v${CATALOGUE_FORMAT}`
 
