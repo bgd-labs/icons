@@ -17,6 +17,43 @@ function svg(viewBox: string, fill = '#ff00aa') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><circle cx="8" cy="8" r="8" fill="${fill}"/></svg>`
 }
 
+// A catalogue host in miniature: serves a manifest built from the same
+// US/RS-framed tables the real codec decodes, plus the listed SVG paths.
+function fakeCdn(
+  base: string,
+  {
+    tokens,
+    svgs,
+  }: { tokens: { id: string; name: string }[]; svgs: Record<string, string> },
+) {
+  const US = '\x1F'
+  const RS = '\x1E'
+  const manifest = {
+    format: 1,
+    version: '0.0.0-test',
+    meta: {
+      token: tokens.map((t) => `${t.id}${US}${t.name}`).join(RS),
+      chain: '',
+      brand: '',
+    },
+    aliases: {
+      token: tokens.map((t) => t.id).join(RS),
+      chain: '',
+      brand: '',
+    },
+  }
+  return vi.fn().mockImplementation(async (url: string) => {
+    const path = url.slice(base.length + 1)
+    if (path === 'manifest.json') {
+      return { ok: true, status: 200, json: async () => manifest }
+    }
+    const body = svgs[path]
+    return body === undefined
+      ? { ok: false, status: 404, text: async () => '' }
+      : { ok: true, status: 200, text: async () => body }
+  })
+}
+
 describe('Icon', () => {
   beforeEach(() => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -208,7 +245,7 @@ describe('Icon', () => {
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
     render(
-      <IconProvider baseUrl="https://icons.test" branch="main">
+      <IconProvider baseUrl="https://icons.test/off">
         <Icon
           value="definitely-not-bundled-abc"
           type="token"
@@ -237,118 +274,83 @@ describe('Icon', () => {
     expect(root.style.margin).toBe('8px')
   })
 
-  it('normalizes unresolved fallback values before building GitHub URLs', async () => {
-    const fetchSpy = vi.fn().mockResolvedValue({
-      ok: false,
-      text: async () => '',
+  it('looks unresolved fallback values up in the manifest and requests the resolved SVG', async () => {
+    const cdn = fakeCdn('https://icons.test/norm', {
+      tokens: [{ id: 'pteusdenew', name: 'PT eUSDe New' }],
+      svgs: { 'tokens/pteusdenew_full.svg': svg('0 0 40 40') },
     })
-    vi.stubGlobal('fetch', fetchSpy)
+    vi.stubGlobal('fetch', cdn)
 
-    render(
-      <IconProvider baseUrl="https://icons.test" branch="main" enableFallback>
-        <Icon
-          value="PT-eUSDe-New"
-          type="token"
-          fallback={<span data-testid="fb">?</span>}
-        />
-      </IconProvider>,
-    )
-
-    await waitFor(() => expect(fetchSpy).toHaveBeenCalled())
-    expect(fetchSpy.mock.calls[0]?.[0]).toBe(
-      'https://icons.test/main/assets/tokens/pteusdenew_full.svg',
-    )
-  })
-
-  it('deduplicates concurrent fallback fetches for the same URL', async () => {
-    const fetchSpy = vi.fn().mockResolvedValue({
-      ok: true,
-      text: async () => svg('0 0 40 40', '#abcdef'),
-    })
-    vi.stubGlobal('fetch', fetchSpy)
-
-    // Five rows of the same unknown asset — one network request, not five.
     const { container } = render(
-      <IconProvider baseUrl="https://icons.test" branch="dedup" enableFallback>
-        {Array.from({ length: 5 }, (_, i) => (
-          <Icon key={i} value="shared-asset" type="token" />
-        ))}
+      <IconProvider baseUrl="https://icons.test/norm" enableFallback>
+        <Icon value="PT-eUSDe-New" type="token" />
       </IconProvider>,
     )
 
     await waitFor(() =>
       expect(
-        container.querySelectorAll('svg[aria-label="shared-asset"]').length,
-      ).toBe(5),
+        container.querySelector('svg[aria-label="PT eUSDe New"]'),
+      ).not.toBeNull(),
     )
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(cdn.mock.calls.map((c) => c[0])).toEqual([
+      'https://icons.test/norm/manifest.json',
+      'https://icons.test/norm/tokens/pteusdenew_full.svg',
+    ])
   })
 
   it('reloads fallback SVGs when the value changes', async () => {
     vi.stubGlobal(
       'fetch',
-      vi
-        .fn()
-        .mockResolvedValueOnce({
-          ok: true,
-          text: async () => svg('0 0 48 48', '#111111'),
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          text: async () => svg('0 0 64 64', '#222222'),
-        }),
+      fakeCdn('https://icons.test/val', {
+        tokens: [
+          { id: 'custom-a', name: 'Custom A' },
+          { id: 'custom-b', name: 'Custom B' },
+        ],
+        svgs: {
+          'tokens/custom-a_full.svg': svg('0 0 48 48', '#111111'),
+          'tokens/custom-b_full.svg': svg('0 0 64 64', '#222222'),
+        },
+      }),
     )
 
     const { container, rerender } = render(
-      <IconProvider baseUrl="https://icons.test" branch="main" enableFallback>
+      <IconProvider baseUrl="https://icons.test/val" enableFallback>
         <Icon value="custom-a" type="token" />
       </IconProvider>,
     )
-
     await waitFor(() =>
       expect(
         container
-          .querySelector('svg[aria-label="custom-a"]')
+          .querySelector('svg[aria-label="Custom A"]')
           ?.getAttribute('viewBox'),
       ).toBe('0 0 48 48'),
     )
 
     rerender(
-      <IconProvider baseUrl="https://icons.test" branch="main" enableFallback>
+      <IconProvider baseUrl="https://icons.test/val" enableFallback>
         <Icon value="custom-b" type="token" />
       </IconProvider>,
     )
-
     await waitFor(() =>
       expect(
         container
-          .querySelector('svg[aria-label="custom-b"]')
+          .querySelector('svg[aria-label="Custom B"]')
           ?.getAttribute('viewBox'),
       ).toBe('0 0 64 64'),
     )
   })
 
-  it('recovers from a failed fallback fetch on the next value', async () => {
+  it('recovers from a miss on the next value', async () => {
     vi.stubGlobal(
       'fetch',
-      vi
-        .fn()
-        .mockResolvedValueOnce({
-          ok: false,
-          text: async () => '',
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          text: async () => svg('0 0 80 80', '#333333'),
-        }),
+      fakeCdn('https://icons.test/rec', {
+        tokens: [{ id: 'present', name: 'Present' }],
+        svgs: { 'tokens/present_full.svg': svg('0 0 80 80', '#333333') },
+      }),
     )
 
     const { container, rerender } = render(
-      <IconProvider
-        baseUrl="https://icons.test"
-        branch="recover"
-        enableFallback
-      >
+      <IconProvider baseUrl="https://icons.test/rec" enableFallback>
         <Icon
           value="missing-a"
           type="token"
@@ -356,67 +358,57 @@ describe('Icon', () => {
         />
       </IconProvider>,
     )
-
     await waitFor(() => expect(screen.getByTestId('fb')).not.toBeNull())
 
     rerender(
-      <IconProvider
-        baseUrl="https://icons.test"
-        branch="recover"
-        enableFallback
-      >
-        <Icon value="missing-b" type="token" />
+      <IconProvider baseUrl="https://icons.test/rec" enableFallback>
+        <Icon value="present" type="token" />
       </IconProvider>,
     )
-
     await waitFor(() =>
       expect(
         container
-          .querySelector('svg[aria-label="missing-b"]')
+          .querySelector('svg[aria-label="Present"]')
           ?.getAttribute('viewBox'),
       ).toBe('0 0 80 80'),
     )
   })
 
-  it('reloads fallback SVGs when provider config changes', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi
-        .fn()
-        .mockResolvedValueOnce({
-          ok: true,
-          text: async () => svg('0 0 96 96', '#444444'),
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          text: async () => svg('0 0 128 128', '#555555'),
-        }),
+  it('reloads fallback SVGs when the provider baseUrl changes', async () => {
+    const one = fakeCdn('https://icons.test/one', {
+      tokens: [{ id: 'custom-config', name: 'One' }],
+      svgs: { 'tokens/custom-config_full.svg': svg('0 0 96 96') },
+    })
+    const two = fakeCdn('https://icons.test/two', {
+      tokens: [{ id: 'custom-config', name: 'Two' }],
+      svgs: { 'tokens/custom-config_full.svg': svg('0 0 128 128') },
+    })
+    vi.stubGlobal('fetch', (url: string) =>
+      url.startsWith('https://icons.test/one') ? one(url) : two(url),
     )
 
     const { container, rerender } = render(
-      <IconProvider baseUrl="https://icons.test" branch="one" enableFallback>
+      <IconProvider baseUrl="https://icons.test/one" enableFallback>
         <Icon value="custom-config" type="token" />
       </IconProvider>,
     )
-
     await waitFor(() =>
       expect(
         container
-          .querySelector('svg[aria-label="custom-config"]')
+          .querySelector('svg[aria-label="One"]')
           ?.getAttribute('viewBox'),
       ).toBe('0 0 96 96'),
     )
 
     rerender(
-      <IconProvider baseUrl="https://icons.test" branch="two" enableFallback>
+      <IconProvider baseUrl="https://icons.test/two" enableFallback>
         <Icon value="custom-config" type="token" />
       </IconProvider>,
     )
-
     await waitFor(() =>
       expect(
         container
-          .querySelector('svg[aria-label="custom-config"]')
+          .querySelector('svg[aria-label="Two"]')
           ?.getAttribute('viewBox'),
       ).toBe('0 0 128 128'),
     )

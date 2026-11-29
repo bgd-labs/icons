@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 
 import { getMeta, listIcons, META } from '@bgd-labs/icons'
 import { resolve, resolveToken } from '@bgd-labs/icons/resolve'
+import { parseCatalogue } from '@bgd-labs/icons/catalogue'
 import { getTokenSvg } from '@bgd-labs/icons/svg'
 import {
   ethFull,
@@ -21,6 +22,7 @@ import { Web3Icon } from '@bgd-labs/icons-react/compat'
 assert.equal(getMeta('eth')?.name, 'Ether')
 assert.deepEqual(resolve('wbnb'), { id: 'bnb', type: 'token' })
 assert.deepEqual(resolveToken('PT-eUSDe'), { id: 'pteusde', type: 'token' })
+assert.equal(parseCatalogue({ format: 99 }), null)
 assert.ok(getTokenSvg('eth')?.startsWith('<svg'))
 assert.ok(ethFull.startsWith('<svg'))
 assert.equal(getTokenSvgDirect('eth'), getTokenSvg('eth'))

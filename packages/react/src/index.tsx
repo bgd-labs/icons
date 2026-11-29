@@ -119,8 +119,10 @@ const overlayStyle: React.CSSProperties = {
   animation: 'bgd-icon-fade-in 0.3s ease-out forwards',
 }
 
-const LazyGithubFallback = lazy(() =>
-  import('./github-fallback').then((m) => ({ default: m.GithubFallback })),
+const LazyCatalogueFallback = lazy(() =>
+  import('./catalogue-fallback').then((m) => ({
+    default: m.CatalogueFallback,
+  })),
 )
 
 // Mounts only when the surrounding Suspense boundary resolves — used to
@@ -293,9 +295,8 @@ export function Icon({
     return (
       <span className={className} style={boxStyle(size, style)}>
         <Suspense fallback={placeholder}>
-          <LazyGithubFallback
-            id={id}
-            rawValue={value}
+          <LazyCatalogueFallback
+            value={value}
             iconType={placeholderType}
             mono={mono}
             size={size}

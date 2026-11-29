@@ -89,6 +89,15 @@ describe('parseCatalogue: boundary', () => {
   const tables = { token: '', chain: '', brand: '' }
   const valid = { format: 1, version: '1.2.3', meta: tables, aliases: tables }
 
+  it('treats an id that could escape its directory as a miss', () => {
+    const hostile = parseCatalogue({
+      ...valid,
+      aliases: { ...tables, token: '../evil\x1Fevil' },
+    })!
+    expect(hostile.resolve('evil', { type: 'token' })).toBeNull()
+    expect(hostile.resolve('../evil', { type: 'token' })).toBeNull()
+  })
+
   it('accepts a minimal valid manifest', () => {
     expect(parseCatalogue(valid)?.resolve('eth')).toBeNull()
   })
