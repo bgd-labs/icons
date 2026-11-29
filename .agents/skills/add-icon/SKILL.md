@@ -15,7 +15,7 @@ Run from the repo root of a local session. Never push to `main`. Never invent or
 - **chain**: a network. Needs `name`, an explicit `id` (`^[a-z0-9]+$`), and `chainId`. Look the chain id up in `https://chainid.network/chains.json` or on chainlist.org. Testnet ids may go in `aliases` as numbers.
 - **brand**: a company or protocol logo that is neither of the above. Needs `name` and an explicit `id`.
 
-Check `assets/<type>s/` first. If the id exists, this is an update: use `--update` and change only what the request asks for.
+Check `assets/<type>s/` first. If the id exists in the committed tree, this is an update: use `--update`. Create versus update is decided by `git show HEAD:<path>`, never by files an earlier run left in the working tree, so a new icon stays a create however often you re-run its draft.
 
 ## 2. Find a vector source
 
@@ -52,26 +52,38 @@ Save `draft.json` in the scratch directory, with `full` and `mono` as paths rela
 }
 ```
 
-`id` is required for chains and brands and optional for tokens. `chainId` is chains only. `brandColor` and `mono` are optional. When `brandColor` is missing the dominant colour of the artwork is used, and when `mono` is missing it is derived from the full art.
+`id` is required for chains and brands and optional for tokens. `chainId` is chains only. `brandColor` and `mono` are optional. When `brandColor` is missing the dominant colour of the artwork is used, and when `mono` is missing it is derived from the full art (step 5).
 
-## 4. Run the tool
+For `--update` the draft needs only `type`, `id`, `name` and `sources`. Every field and SVG the draft omits keeps its committed value: `chainId`, `symbol`, `brandColor`, `aliases`, `bundle`, `crossType`, and both SVGs. `full` is optional. The mono is rebuilt only when the draft supplies `mono` or sets `"deriveMono": true`. A rename-only update therefore changes the name and nothing else.
+
+## 4. Branch, then run the tool
+
+Branch from `origin/main`, not from whatever branch the session is on, so the PR carries only this icon. Do it before the tool runs: the tool judges create versus update against `HEAD`, so `HEAD` must be the branch the PR is cut from.
+
+```bash
+git fetch origin && git switch -c icon/<type>-<id> origin/main
+```
+
+If the branch already exists from an earlier run of this task, `git switch icon/<type>-<id>` instead.
 
 ```bash
 pnpm icon:add <scratch>/draft.json            # new icon
 pnpm icon:add <scratch>/draft.json --update   # fix an existing one
 ```
 
-It fits the source onto the 32x32 canvas, optimises it with the repo's id prefixes, writes the triplet and `.changeset/icon-<type>-<id>.md`, runs the same per-file checks as `pnpm validate` (including the sanitizer parity gate), and prints a JSON report. Errors exit non-zero before anything is written. Read the `errors` and fix the draft or pick another source. Alias and id collisions are checked against the live catalogue: same-type clashes are errors, cross-type clashes are warnings.
+It fits the visible artwork onto the 32x32 canvas, optimises it with the repo's id prefixes, writes the triplet and `.changeset/icon-<type>-<id>.md`, runs the same per-file checks as `pnpm validate` (including the sanitizer parity gate), and prints a JSON report. Errors exit non-zero before anything is written. Read the `errors` and fix the draft or pick another source. Alias and id collisions are checked against the live catalogue: same-type clashes are errors, cross-type clashes are warnings.
 
 ## 5. Look at the preview
 
 Open `.icon-previews/<type>-<id>.png` with an image reader and look at it. Light panel on the left, dark on the right. Top row is the full variant, bottom row the mono variant, each at 16, 32 and 64 px, enlarged without smoothing.
 
-- If the report says `monoAutoDerived: true`, assume the mono needs work. Auto-derivation only recolours: a logo with a white backing disc or gradient fills becomes a solid blob. Make a hand-simplified mono SVG (one shape set, no gradients, transparent background, `currentColor`) by selecting subsets of the official geometry, not by redrawing. Put it in the scratch directory, set `mono` in the draft, and re-run with `--update`.
+- The mono is derived mechanically when the draft has no `mono`: dark and coloured shapes become `currentColor`, light (near-white) shapes become knockouts through a `<mask>`, respecting paint order. A white backing disc disappears and a white glyph on a coloured disc becomes a hole in it. Nothing is redrawn. The tool then renders both variants and refuses, with a message, a mono that paints the light and dark parts of the full art alike. So a result of `ok: true` already means the mono is not a flat blob.
+- `monoAutoDerived: true` still means a person should look at the bottom row. Gradients are averaged to one colour, strokes follow their fill, and very fine detail can vanish at 16px. If that happens, look for an official single-colour logo in the source kit and give it as `mono` in the draft, then re-run. Do not edit or select geometry from the full art to build a cutout yourself.
+- If the tool refuses with "no dark or coloured shapes", the full art is all light. Find a mono in the kit, or stop and report.
 - If the full variant is cropped, off-centre, or has a visible square behind a round mark, check the source canvas and try another source file.
 - Do not accept an icon you have not looked at.
 
-Re-running the same draft is safe and yields byte-identical files.
+Re-running the same draft (after changing only the files it points to) is safe: a plain re-run is still a create and rewrites byte-identical files. Do not add `--update` to an icon that is not committed yet.
 
 ## 6. Verify and open the PR
 
@@ -79,10 +91,9 @@ Re-running the same draft is safe and yields byte-identical files.
 pnpm build && pnpm exec vitest run && pnpm format:check
 ```
 
-Then, from the repo root:
+Then, from the repo root, on the branch step 4 created:
 
 ```bash
-git switch -c icon/<type>-<id>
 git add assets .changeset
 git commit -m "feat: add <name> <type> icon"
 git push -u origin icon/<type>-<id>
