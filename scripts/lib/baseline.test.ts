@@ -83,6 +83,36 @@ describe('readBaseline', () => {
     }
   })
 
+  it('falls back to the remote branch, not HEAD, when the merge-base is unknown', () => {
+    const fork = mkdtempSync(join(tmpdir(), 'baseline-orphan-'))
+    const run = (...a: string[]) =>
+      execFileSync(
+        'git',
+        ['-C', fork, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a],
+        { stdio: 'ignore' },
+      )
+    try {
+      run('init', '-q')
+      mkdirSync(join(fork, 'assets'))
+      writeFileSync(join(fork, 'assets/old.json'), 'on main')
+      run('add', '.')
+      run('commit', '-qm', 'main')
+      run('update-ref', 'refs/remotes/origin/main', 'HEAD')
+      run('checkout', '-q', '--orphan', 'icon')
+      writeFileSync(join(fork, 'assets/new.json'), 'icon branch')
+      run('add', '.')
+      run('commit', '-qm', 'icon')
+      expect(
+        readBaseline(join(fork, 'assets/new.json'), { redirected: false }),
+      ).toBeUndefined()
+      expect(
+        readBaseline(join(fork, 'assets/old.json'), { redirected: false }),
+      ).toBe('on main')
+    } finally {
+      rmSync(fork, { recursive: true, force: true })
+    }
+  })
+
   it('reads the working tree outside a git work tree', () => {
     expect(readBaseline(join(plain, 'x.json'), { redirected: false })).toBe(
       'plain',

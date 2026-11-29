@@ -32,12 +32,24 @@ function git(dir: string, args: string[]): string {
   }).trim()
 }
 
+// origin/HEAD covers remotes whose default branch is not `main`. When the
+// merge-base cannot be computed (a shallow clone that fetched past the fork
+// point), the remote branch itself is a better "before" than HEAD, which
+// would count the icon branch's own commits.
 function baseRef(dir: string): string {
-  try {
-    return git(dir, ['merge-base', 'HEAD', 'origin/main'])
-  } catch {
-    return 'HEAD'
+  for (const remote of ['origin/main', 'origin/HEAD']) {
+    try {
+      git(dir, ['rev-parse', '--verify', '--quiet', `${remote}^{commit}`])
+    } catch {
+      continue
+    }
+    try {
+      return git(dir, ['merge-base', 'HEAD', remote])
+    } catch {
+      return remote
+    }
   }
+  return 'HEAD'
 }
 
 function fromBase(path: string): string | undefined {

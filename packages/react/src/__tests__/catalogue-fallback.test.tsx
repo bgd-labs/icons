@@ -465,6 +465,76 @@ describe('CatalogueFallback: failures', () => {
     )
   })
 
+  it('a backoff window stretched by a backwards clock step is not obeyed', async () => {
+    const mods = await loadFresh()
+    const body = manifest({ token: [{ id: 'skew', name: 'Skew' }] })
+    const fetchSpy = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockImplementation(async (url: string) =>
+        url === MANIFEST_URL ? okJson(body) : okText(svg('0 0 44 44')),
+      )
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.useFakeTimers()
+
+    const first = renderFallback(mods, { value: 'skew', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    first.unmount()
+    vi.setSystemTime(Date.now() - 60 * 60_000)
+
+    const second = renderFallback(mods, { value: 'skew', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    expect(manifestCalls(fetchSpy)).toBe(2)
+    expect(second.container.querySelector('svg')?.getAttribute('viewBox')).toBe(
+      '0 0 44 44',
+    )
+  })
+
+  it('a recovered SVG outage resets the backoff for the next failure', async () => {
+    const mods = await loadFresh()
+    const body = manifest({
+      token: [
+        { id: 'one', name: 'One' },
+        { id: 'two', name: 'Two' },
+      ],
+    })
+    let failing = 2
+    let twoDown = false
+    const fetchSpy = vi.fn(async (url: string) => {
+      if (url === MANIFEST_URL) return okJson(body)
+      if (url.includes('one_') && failing-- > 0) throw new Error('offline')
+      if (url.includes('two_') && twoDown) throw new Error('blip')
+      return okText(svg('0 0 33 33'))
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.useFakeTimers()
+
+    const one = renderFallback(mods, { value: 'one', fallback: FB })
+    for (const step of [0, 30_000, 60_000]) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(step)
+      })
+    }
+    expect(one.container.querySelector('svg')).not.toBeNull()
+
+    twoDown = true
+    const two = renderFallback(mods, { value: 'two', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    twoDown = false
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30_000)
+    })
+    expect(two.container.querySelector('svg')?.getAttribute('viewBox')).toBe(
+      '0 0 33 33',
+    )
+  })
+
   it.each([
     ['a non-2xx status', async () => notFound()],
     ['an unknown manifest format', async () => okJson({ format: 2 })],

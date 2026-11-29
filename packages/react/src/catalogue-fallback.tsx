@@ -178,10 +178,18 @@ function wakeWaiters(state: ManifestState) {
   for (const wake of waiters) wake()
 }
 
+// Time left in the backoff window. A window longer than the cap can only come
+// from the wall clock stepping backwards, so it is dropped rather than obeyed.
+function backoffRemaining(state: ManifestState): number {
+  const left = state.retryAt - Date.now()
+  if (left > RETRY_MAX_MS) state.retryAt = 0
+  return left > 0 && left <= RETRY_MAX_MS ? left : 0
+}
+
 // One backoff window per baseUrl, shared by manifest and SVG failures. Many
 // fallbacks failing on the same outage count once, not once each.
 function noteFailure(state: ManifestState) {
-  if (Date.now() < state.retryAt) return
+  if (backoffRemaining(state) > 0) return
   state.failures += 1
   state.retryAt =
     Date.now() +
@@ -190,25 +198,22 @@ function noteFailure(state: ManifestState) {
 
 function scheduleRetry(baseUrl: string, state: ManifestState) {
   if (state.retryTimer !== undefined || state.waiters.size === 0) return
-  state.retryTimer = setTimeout(
-    () => {
-      state.retryTimer = undefined
-      // The timer is the retry: a timer that fires a little early (clock
-      // step, timer coalescing) must not be refused by the backoff window.
-      state.retryAt = 0
-      if (state.waiters.size === 0) return
-      if (state.catalogue) wakeWaiters(state)
-      else void loadManifest(baseUrl)
-    },
-    Math.max(0, state.retryAt - Date.now()),
-  )
+  state.retryTimer = setTimeout(() => {
+    state.retryTimer = undefined
+    // The timer is the retry: a timer that fires a little early (clock
+    // step, timer coalescing) must not be refused by the backoff window.
+    state.retryAt = 0
+    if (state.waiters.size === 0) return
+    if (state.catalogue) wakeWaiters(state)
+    else void loadManifest(baseUrl)
+  }, backoffRemaining(state))
 }
 
 function loadManifest(baseUrl: string): Promise<Catalogue | null> {
   const state = manifestState(baseUrl)
   if (state.catalogue) return Promise.resolve(state.catalogue)
   if (state.pending) return state.pending
-  if (Date.now() < state.retryAt) return Promise.resolve(null)
+  if (backoffRemaining(state) > 0) return Promise.resolve(null)
 
   state.pending = fetchManifest(baseUrl).then((catalogue) => {
     state.pending = undefined
@@ -366,6 +371,7 @@ export function CatalogueFallback({
           }
           return null
         }
+        manifestState(baseUrl).failures = 0
         // Convert once and memoise on the cache entry so other mounts of the
         // same URL reuse it (id-free SVGs only, see cachedContentFor). An
         // unparseable body is negative-cached so other mounts skip the parse.
