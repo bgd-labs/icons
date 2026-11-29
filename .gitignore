@@ -3,6 +3,7 @@ node_modules/
 .turbo/
 packages/core/src/generated/
 packages/react/src/generated/
+packages/core/catalogue/
 .stress/
 # Local secrets (wrangler dev vars, CF API token for manual deploys)
 **/.env

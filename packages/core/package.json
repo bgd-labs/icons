@@ -93,10 +93,21 @@
         "default": "./dist/svg-brands.cjs"
       }
     },
+    "./catalogue": {
+      "import": {
+        "types": "./dist/catalogue.d.ts",
+        "default": "./dist/catalogue.js"
+      },
+      "require": {
+        "types": "./dist/catalogue.d.cts",
+        "default": "./dist/catalogue.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "catalogue",
     "LICENSE",
     "NOTICE"
   ],
