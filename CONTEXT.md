@@ -56,8 +56,8 @@ _Avoid_: kind, category, iconType (legacy name from a prior draft).
 **Identity**:
 The resolved `{ type, id }` pair for one icon after an alias has been
 normalised and matched. Identity is the thing every lookup map needs before
-it can fetch metadata, SVG strings, React components, placeholders, or
-fallback URLs. It carries the token-first ambiguity decision and the
+it can fetch metadata, SVG strings, React components, or
+placeholders. It carries the token-first ambiguity decision and the
 `"{type}:{id}"` composite key rule together.
 
 Identity is shared by runtime lookups and build-time index generation:
@@ -68,7 +68,7 @@ the same shape from caller input.
 The Identity-shaped answer for an alias that fails to resolve: the input
 normalised by the mechanical-alias rule, with `type` null unless the caller
 constrained it. Produced by `resolveOrCandidate` (`matched: false`) so that
-placeholder labels and network-fallback URLs are built from the same shape
+placeholder labels are built from the same shape
 as a real Identity — callers never re-implement normalisation on a miss.
 _Avoid_: guess, fallback id, unresolved value.
 
@@ -161,14 +161,15 @@ The shard indirection keeps the O(n) map out of consumers' entry bundles —
 ## Network fallback
 
 When `<Icon>` is asked for a value it cannot resolve from the in-memory
-maps, it can optionally fetch the SVG from the icons repo on GitHub at
-runtime. This is **opt-in**, not the default: consumers must mount
-`<IconProvider enableFallback />` to enable it. Without the provider, an
-unresolved icon renders the placeholder.
+maps, it can optionally resolve it against a published **catalogue**: a
+`manifest.json` (the same encoded meta and alias tables as the bundle) plus
+every SVG, shipped in the core npm package and served from jsDelivr. This is
+**opt-in**: consumers must mount `<IconProvider enableFallback />`. Without
+the provider, an unresolved icon renders the placeholder.
 
-The fallback exists to support cases where a consumer needs an icon the
-library hasn't bundled yet but the asset has been merged into the source
-repo. It is not a substitute for keeping the npm package up to date.
+The fallback exists so a consumer can render an icon, symbol, alias or chain
+id that a newer release added without upgrading. It is not a substitute for
+keeping the npm package up to date. See ADR-0007.
 
 ## Example dialogue
 

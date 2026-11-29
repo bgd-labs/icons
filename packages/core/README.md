@@ -37,8 +37,7 @@ resolveChain(1) // { id: 'ethereum', type: 'chain' }
 resolveBrand('metamask') // { id: 'metamask', type: 'brand' }
 ```
 
-When you need an answer even on a miss — building placeholder labels or
-fallback URLs — `resolveOrCandidate` returns a candidate identity instead of
+When you need an answer even on a miss — building placeholder labels — `resolveOrCandidate` returns a candidate identity instead of
 `null`, normalised with the same rule as real aliases:
 
 ```ts
@@ -54,6 +53,28 @@ resolveOrCandidate('nope', { type: 'chain' })
 
 Everything in `@bgd-labs/icons/resolve` is also re-exported from the package
 root, so `import { resolve } from '@bgd-labs/icons'` works too.
+
+## Catalogue
+
+The package also publishes `catalogue/manifest.json` and every SVG under
+`catalogue/{tokens,chains,brands}/`, which is what the React runtime
+fallback reads from jsDelivr. `@bgd-labs/icons/catalogue` decodes a manifest
+you fetched yourself with the same resolver rules as the bundled one:
+
+```ts
+import { parseCatalogue } from '@bgd-labs/icons/catalogue'
+
+const url = 'https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0/catalogue'
+const res = await fetch(`${url}/manifest.json`)
+const catalogue = parseCatalogue(await res.json())
+const hit = catalogue?.resolve('wbnb') // { id: 'bnb', type: 'token' }
+if (catalogue && hit) {
+  catalogue.getMeta(hit) // { id: 'bnb', name: 'BNB', ... }
+  catalogue.svgPath(hit, 'full') // 'tokens/bnb_full.svg'
+}
+```
+
+`parseCatalogue` returns `null` for anything that is not a format 1 manifest.
 
 ## Metadata
 

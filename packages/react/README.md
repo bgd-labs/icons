@@ -50,28 +50,42 @@ accept styling directly on that SVG, and forward refs.
 
 Without a provider, an unresolved `<Icon>` renders the placeholder (or your
 `fallback`) and never makes a network request. Mount the provider only when
-you want the runtime GitHub fallback.
+you want the runtime catalogue fallback.
 
 ```tsx
 import { IconProvider } from '@bgd-labs/icons-react'
-;<IconProvider enableFallback branch="@bgd-labs/icons-react@0.4.0">
+;<IconProvider enableFallback>
   <App />
 </IconProvider>
 ```
 
-`enableFallback` is **opt-in** (defaults to `false`). When you turn it on,
-pin `branch` to the published tag of `@bgd-labs/icons-react` you have
-installed — leaving it on the default (`"main"`) means two installs of the
-same npm version can render different content depending on when they
-fetch. The provider emits a one-time dev warning if you forget.
+| Prop             | Type      | Default                                                          | Description                                       |
+| ---------------- | --------- | ---------------------------------------------------------------- | ------------------------------------------------- |
+| `enableFallback` | `boolean` | `false`                                                          | Resolve unknown values through the catalogue      |
+| `baseUrl`        | `string`  | `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue` | Root of a catalogue (`manifest.json` + `*/*.svg`) |
+
+When `enableFallback` is on and a value is not in your installed package,
+the provider loads `${baseUrl}/manifest.json` once, resolves the value
+against it (ids, symbols, numeric chain ids and aliases, same rules as the
+bundled resolver), and fetches that one SVG. A value the manifest does not
+know renders the placeholder with no SVG request. Fetched SVGs are
+sanitized before rendering.
+
+The default `baseUrl` follows the latest release inside your installed major
+version, so new symbols and assets appear without an app release. To freeze
+it, pin an exact version:
+`baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.6.3/catalogue"`.
+
+> **Breaking (0.x):** `IconProvider` no longer takes `branch`, and `baseUrl`
+> now points at a catalogue root rather than a GitHub raw URL.
 
 ### Why opt-in?
 
-The fallback can fetch from `raw.githubusercontent.com` at runtime. That
-introduces a runtime dependency that isn't visible at install time, leaks
-viewed-asset metadata to GitHub, and — with `branch: 'main'` — produces
-version-skewed content. Apps that want any of those tradeoffs must say so
-explicitly. Apps that don't get a deterministic bundle by default.
+The fallback fetches from `cdn.jsdelivr.net` at runtime. That is a runtime
+dependency that is not visible at install time, it reveals viewed-asset
+metadata to the CDN, and a strict CSP must allow the origin. Apps that want
+those tradeoffs must say so explicitly. Apps that don't get a deterministic
+bundle by default.
 
 ## Direct Imports
 
@@ -132,9 +146,10 @@ insertion effect, so server markup is deterministic across renders.
 
 ## Production checklist
 
-- Leave the GitHub fallback **off** (the default) unless you accept a
-  runtime `raw.githubusercontent.com` dependency — and if you enable it, pin
-  `branch` to your installed version tag (see [IconProvider](#iconprovider)).
+- Leave the catalogue fallback **off** (the default) unless you accept a
+  runtime `cdn.jsdelivr.net` dependency (allow it in `connect-src`). To
+  freeze its content, pin `baseUrl` to an exact version (see
+  [IconProvider](#iconprovider)).
 - Icons known at build time → [direct imports](#direct-imports).
 - `mono` icons inherit `currentColor` — set `color` on a parent (or the
   icon itself) rather than `fill`.

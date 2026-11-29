@@ -1,5 +1,7 @@
 # GitHub network fallback for unknown icons is opt-in
 
+> Superseded in part by [ADR-0007](0007-catalogue-manifest-fallback.md): the fallback now reads a catalogue manifest from jsDelivr and `branch` pinning no longer exists.
+
 When `<Icon>` is asked for a value the bundle can't resolve, it can fall
 back to fetching the SVG from the icons repository on GitHub at runtime.
 This fallback is now **opt-in** via
