@@ -44,6 +44,7 @@ const input = (over: Partial<BuildInput> = {}): BuildInput => ({
   fullSource: SOURCE,
   catalogue,
   update: false,
+  committed: false,
   ...over,
 })
 
@@ -56,28 +57,28 @@ function built(over: Partial<BuildInput> = {}) {
 describe('checkCollisions', () => {
   it('refuses an existing triplet unless updating', () => {
     const d = draft({ symbol: 'USDC' })
-    expect(checkCollisions(d, catalogue, false).errors[0]).toMatch(
+    expect(checkCollisions(d, catalogue, false, true).errors[0]).toMatch(
       /already exists/,
     )
-    expect(checkCollisions(d, catalogue, true).errors).toEqual([])
+    expect(checkCollisions(d, catalogue, true, true).errors).toEqual([])
   })
 
   it('refuses --update on an id that does not exist', () => {
-    expect(checkCollisions(draft(), catalogue, true).errors[0]).toMatch(
-      /does not exist/,
+    expect(checkCollisions(draft(), catalogue, true, false).errors[0]).toMatch(
+      /not in the committed tree/,
     )
   })
 
   it('treats a same-type alias clash as an error', () => {
     const d = draft({ aliases: ['USDC.e'] })
-    expect(checkCollisions(d, catalogue, false).errors.join()).toMatch(
+    expect(checkCollisions(d, catalogue, false, false).errors.join()).toMatch(
       /collides with token:usdc/,
     )
   })
 
   it('treats a cross-type alias clash as a warning', () => {
     const d = draft({ aliases: ['aave'] })
-    const c = checkCollisions(d, catalogue, false)
+    const c = checkCollisions(d, catalogue, false, false)
     expect(c.errors).toEqual([])
     expect(c.warnings.join()).toMatch(/aave/)
   })
@@ -89,9 +90,29 @@ describe('checkCollisions', () => {
       symbol: undefined,
       name: 'Arbitrum',
     })
-    const c = checkCollisions(d, catalogue, false)
+    const c = checkCollisions(d, catalogue, false, false)
     expect(c.crossType).toBe(true)
     expect(c.warnings.join()).toMatch(/also exists as/)
+  })
+})
+
+describe('re-running a draft', () => {
+  const wip = {
+    ...catalogue,
+    tokens: [...catalogue.tokens, { ...meta('exc'), symbol: 'EXC' }],
+  }
+
+  it('stays a create while the icon is only in the working tree', () => {
+    const first = built()
+    const again = built({ catalogue: wip })
+    expect(again.mode).toBe('create')
+    expect(again.changeset).toContain('Add Example Coin')
+    expect(again).toEqual(first)
+  })
+
+  it('refuses --update for an icon that is not committed', () => {
+    const r = buildIcon(input({ catalogue: wip, update: true }))
+    expect(r.ok ? [] : r.errors.join()).toMatch(/not in the committed tree/)
   })
 })
 
@@ -161,6 +182,7 @@ describe('buildIcon', () => {
     const b = built({
       draft: draft({ symbol: 'USDC', name: 'USD Coin' }),
       update: true,
+      committed: true,
       existingMeta: {
         symbol: 'USDC',
         name: 'USD Coin',

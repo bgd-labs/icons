@@ -24,6 +24,7 @@ import { basename, dirname, relative, resolve } from 'path'
 import { fileURLToPath } from 'url'
 import { Resvg } from '@resvg/resvg-js'
 import { format, resolveConfig } from 'prettier'
+import { readBaseline } from './lib/baseline.ts'
 import { ASSETS_DIR, assetDir, loadMetaCatalogue } from './lib/catalogue.ts'
 import { assetDirFor, buildIcon } from './lib/icon-build.ts'
 import type { BuiltIcon } from './lib/icon-build.ts'
@@ -131,16 +132,17 @@ async function run(draftPath: string, update: boolean) {
     assetDir(assetDirFor(draft.type)),
     `${draft.id}.json`,
   )
+  const baselineMeta = readBaseline(metaPath, {
+    redirected: !!process.env.ICONS_ASSETS_DIR,
+  })
   const result = buildIcon({
     draft,
     fullSource: readSource(draftDir, draft.full, 'full'),
     monoSource: draft.mono && readSource(draftDir, draft.mono, 'mono'),
     catalogue: loadMetaCatalogue(),
     update,
-    existingMeta:
-      update && existsSync(metaPath)
-        ? JSON.parse(readFileSync(metaPath, 'utf-8'))
-        : undefined,
+    committed: baselineMeta !== undefined,
+    existingMeta: baselineMeta && JSON.parse(baselineMeta),
   })
   if (!result.ok) return result
   const { built } = result
