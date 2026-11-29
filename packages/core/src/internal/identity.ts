@@ -62,6 +62,12 @@ export function identityKey(identity: Identity): IdentityKey {
   return `${identity.type}:${identity.id}`
 }
 
+// Inputs are caller- or network-supplied strings: "constructor" or "__proto__"
+// must miss, not resolve to Object.prototype members.
+function own<T>(record: Record<string, T>, key: string): T | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined
+}
+
 export function lookupIdentity(
   input: string | number,
   indexes: IdentityIndexes,
@@ -72,10 +78,11 @@ export function lookupIdentity(
     // Optional chaining: TS confines `type` to IconType, but JS callers pass
     // strings like "tokens" (the asset-dir name) — an unknown type must be a
     // miss, not a TypeError thrown into the consumer's render tree.
-    const id = indexes.typeAliases[options.type]?.[key]
-    return id ? { id, type: options.type } : null
+    const map = own(indexes.typeAliases, options.type)
+    const id = map && own(map, key)
+    return typeof id === 'string' ? { id, type: options.type } : null
   }
-  return indexes.aliases[key] ?? null
+  return own(indexes.aliases, key) ?? null
 }
 
 export function lookupMeta(
