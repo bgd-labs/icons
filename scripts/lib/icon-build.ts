@@ -34,7 +34,8 @@ import type { SvgFileResult } from './svg-checks.ts'
 
 export interface BuildInput {
   draft: ParsedDraft
-  fullSource: string
+  /** Source SVG text; omitted on --update to keep the committed full. */
+  fullSource?: string
   monoSource?: string
   catalogue: MetaCatalogue
   /** The `--update` flag. */
@@ -43,6 +44,9 @@ export interface BuildInput {
   committed: boolean
   /** The committed `{id}.json`, read raw so numeric aliases and flags survive. */
   existingMeta?: Record<string, unknown>
+  /** The committed `{id}_full.svg` and `{id}_mono.svg`, kept when not rebuilt. */
+  existingFull?: string
+  existingMono?: string
 }
 
 export interface BuiltIcon {
@@ -310,65 +314,101 @@ function buildMetadata(
   return meta
 }
 
+// On update an omitted draft field keeps the icon's existing value.
+function withExisting(
+  d: ParsedDraft,
+  existing: Record<string, unknown> | undefined,
+): ParsedDraft {
+  if (!existing) return d
+  const out = { ...d }
+  if (d.type === 'token' && out.symbol === undefined) {
+    out.symbol = existing.symbol as string | undefined
+  }
+  if (d.type === 'chain' && out.chainId === undefined) {
+    out.chainId = existing.chainId as number | undefined
+  }
+  out.aliases ??= existing.aliases as (string | number)[] | undefined
+  out.brandColor ??= existing.brandColor as string | undefined
+  return out
+}
+
 export function buildIcon(input: BuildInput): BuildResult {
-  const { draft, catalogue, update } = input
+  const { catalogue, update } = input
+  const existing = update && input.committed ? input.existingMeta : undefined
+  const draft = withExisting(input.draft, existing)
   const fixes: string[] = []
   const warnings: string[] = []
   const collisions = checkCollisions(draft, catalogue, update, input.committed)
   const errors = [...collisions.errors]
   warnings.push(...collisions.warnings)
 
-  const fullSrc = prepareSource(
-    input.fullSource,
-    `${draft.id}_full.svg`,
-    fixes,
-    errors,
-  )
-  const monoAutoDerived = input.monoSource === undefined
-  const monoSrc =
-    input.monoSource === undefined
-      ? fullSrc
-      : prepareSource(input.monoSource, `${draft.id}_mono.svg`, fixes, errors)
-  if (!fullSrc || !monoSrc) return { ok: false, errors }
+  const fullLabel = `${draft.id}_full.svg`
+  const monoLabel = `${draft.id}_mono.svg`
+  const fullSrc =
+    input.fullSource === undefined
+      ? undefined
+      : prepareSource(input.fullSource, fullLabel, fixes, errors)
+  if (input.fullSource === undefined && input.existingFull === undefined) {
+    errors.push(`${fullLabel}: no full artwork in the draft or in HEAD`)
+  }
+
+  // Create derives the mono unless one is supplied. Update keeps the existing
+  // mono (a hand-made one must survive a rename) unless the draft supplies a
+  // new one or asks for a re-derivation.
+  const monoAutoDerived =
+    input.monoSource === undefined && (!update || draft.deriveMono === true)
+  let monoSrc: Prepared | undefined
+  if (input.monoSource !== undefined) {
+    monoSrc = prepareSource(input.monoSource, monoLabel, fixes, errors)
+  } else if (monoAutoDerived) {
+    const derivedFrom =
+      fullSrc ??
+      (input.existingFull === undefined
+        ? undefined
+        : prepareSource(
+            input.existingFull.replaceAll(`${draft.id}_full__`, ''),
+            fullLabel,
+            [],
+            errors,
+          ))
+    monoSrc = derivedFrom
+  } else if (input.existingMono === undefined) {
+    errors.push(`${monoLabel}: no mono in HEAD to keep; supply "mono"`)
+  }
+  if (errors.length > 0) return { ok: false, errors }
 
   // One placement for both variants when they share a coordinate system, so
   // they stay registered. A mono drawn on another canvas is placed by its own
   // content bounds.
-  const monoBox = sameCanvas(fullSrc.canvas, monoSrc.canvas)
-    ? fullSrc.box
-    : monoSrc.box
-  const fullSvg = processSvg(
-    fullSrc,
-    fullSrc.box,
-    `${draft.id}_full`,
-    false,
-    fixes,
-    errors,
-  )
-  const monoSvg = processSvg(
-    monoSrc,
-    monoBox,
-    `${draft.id}_mono`,
-    true,
-    fixes,
-    errors,
-  )
+  const monoBox =
+    monoSrc && fullSrc && sameCanvas(fullSrc.canvas, monoSrc.canvas)
+      ? fullSrc.box
+      : monoSrc?.box
+  const fullSvg = fullSrc
+    ? processSvg(fullSrc, fullSrc.box, `${draft.id}_full`, false, fixes, errors)
+    : input.existingFull
+  const monoSvg =
+    monoSrc && monoBox
+      ? processSvg(monoSrc, monoBox, `${draft.id}_mono`, true, fixes, errors)
+      : input.existingMono
   if (errors.length > 0 || fullSvg === undefined || monoSvg === undefined) {
     return { ok: false, errors }
   }
 
   if (monoAutoDerived) {
     warnings.push(
-      'mono was auto-derived from the full artwork. Review it at 16px and hand-simplify if it reads as a blob.',
+      'mono was auto-derived from the full artwork. Review it at 16px.',
+    )
+  } else if (update && fullSrc && input.monoSource === undefined) {
+    warnings.push(
+      'full artwork was replaced and the existing mono was kept untouched. Supply "mono" or set "deriveMono": true if it no longer matches.',
     )
   }
   if (draft.type === 'chain' && draft.chainId === undefined) {
     warnings.push('chain has no chainId; it will not resolve by chain id')
   }
 
-  const existing = update ? input.existingMeta : undefined
-  let brandColor =
-    draft.brandColor ?? (existing?.brandColor as string | undefined)
+  let brandColor = draft.brandColor
   if (!brandColor) {
     brandColor = dominantColor(fullSvg)
     if (brandColor)

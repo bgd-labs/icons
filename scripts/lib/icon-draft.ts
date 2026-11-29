@@ -20,10 +20,12 @@ export interface IconDraft {
   /** Numeric aliases (testnet chain ids) are valid on chains only. */
   aliases?: (string | number)[]
   brandColor?: string
-  /** Path to the source SVG, relative to the draft file. */
-  full: string
+  /** Path to the source SVG, relative to the draft file. Optional on --update. */
+  full?: string
   /** Path to a hand-made mono SVG; derived from `full` when absent. */
   mono?: string
+  /** --update only: rebuild the mono from the full art instead of keeping it. */
+  deriveMono?: boolean
   sources: IconSource[]
 }
 
@@ -43,6 +45,7 @@ const KNOWN_KEYS = new Set([
   'brandColor',
   'full',
   'mono',
+  'deriveMono',
   'sources',
 ])
 
@@ -110,7 +113,16 @@ function parseSources(raw: unknown, errors: string[]): IconSource[] {
   return out
 }
 
-export function parseDraft(raw: unknown): Parsed<ParsedDraft> {
+/**
+ * On `--update` every field except `type`, `id` and `sources` may be omitted
+ * and keeps the existing icon's value, so `full` and a token's `symbol`
+ * (when `id` is explicit) are optional there.
+ */
+export function parseDraft(
+  raw: unknown,
+  opts: { update?: boolean } = {},
+): Parsed<ParsedDraft> {
+  const update = opts.update === true
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
     return { ok: false, errors: ['draft must be a JSON object'] }
   }
@@ -135,7 +147,7 @@ export function parseDraft(raw: unknown): Parsed<ParsedDraft> {
 
   const symbol = str(input.symbol)
   if (type === 'token') {
-    if (!symbol || symbol.length > 20) {
+    if (symbol ? symbol.length > 20 : !(update && input.id !== undefined)) {
       errors.push('symbol is required for tokens (max 20 chars)')
     }
   } else if (input.symbol !== undefined) {
@@ -178,15 +190,27 @@ export function parseDraft(raw: unknown): Parsed<ParsedDraft> {
   }
 
   const full = str(input.full)
-  if (!full) errors.push('full (path to the source SVG) is required')
+  if (!full && !update) {
+    errors.push('full (path to the source SVG) is required')
+  }
+  if (input.full !== undefined && !full) {
+    errors.push('full must be a non-empty path when present')
+  }
   const mono = str(input.mono)
   if (input.mono !== undefined && !mono) {
     errors.push('mono must be a non-empty path when present')
   }
+  let deriveMono: boolean | undefined
+  if (input.deriveMono !== undefined) {
+    if (input.deriveMono !== true) errors.push('deriveMono must be true')
+    else if (!update) errors.push('deriveMono is only valid with --update')
+    else if (mono) errors.push('deriveMono and mono are mutually exclusive')
+    else deriveMono = true
+  }
 
   const sources = parseSources(input.sources, errors)
 
-  if (errors.length > 0 || !id || !name || !full) return { ok: false, errors }
+  if (errors.length > 0 || !id || !name) return { ok: false, errors }
 
   return {
     ok: true,
@@ -198,8 +222,9 @@ export function parseDraft(raw: unknown): Parsed<ParsedDraft> {
       ...(chainId !== undefined && { chainId }),
       ...(aliases && { aliases }),
       ...(brandColor && { brandColor }),
-      full,
+      ...(full && { full }),
       ...(mono && { mono }),
+      ...(deriveMono && { deriveMono }),
       sources,
     },
   }
