@@ -37,8 +37,11 @@ export interface BuildInput {
   fullSource: string
   monoSource?: string
   catalogue: MetaCatalogue
+  /** The `--update` flag. */
   update: boolean
-  /** The existing `{id}.json`, read raw so numeric aliases and flags survive. */
+  /** The icon exists in the committed tree. Decides create vs update. */
+  committed: boolean
+  /** The committed `{id}.json`, read raw so numeric aliases and flags survive. */
   existingMeta?: Record<string, unknown>
 }
 
@@ -95,20 +98,23 @@ export function checkCollisions(
   draft: ParsedDraft,
   cat: MetaCatalogue,
   update: boolean,
+  committed: boolean,
 ): Collisions {
   const { type, id } = draft
   const key = CATALOGUE_KEY[type]
-  const exists = cat[key].some((a) => a.id === id)
   const out: Collisions = { errors: [], warnings: [], crossType: false }
 
-  if (exists && !update) {
+  // Create vs update is decided by the committed tree: files an earlier run of
+  // this same draft left in the working tree must not turn a new icon into an
+  // update, nor make a plain re-run an error.
+  if (committed && !update) {
     out.errors.push(
       `${type}:${id} already exists. Pass --update to replace its artwork or metadata.`,
     )
   }
-  if (!exists && update) {
+  if (!committed && update) {
     out.errors.push(
-      `${type}:${id} does not exist, so --update has nothing to update.`,
+      `${type}:${id} is not in the committed tree, so --update has nothing to update. Re-run the draft without --update.`,
     )
   }
 
@@ -308,7 +314,7 @@ export function buildIcon(input: BuildInput): BuildResult {
   const { draft, catalogue, update } = input
   const fixes: string[] = []
   const warnings: string[] = []
-  const collisions = checkCollisions(draft, catalogue, update)
+  const collisions = checkCollisions(draft, catalogue, update, input.committed)
   const errors = [...collisions.errors]
   warnings.push(...collisions.warnings)
 
