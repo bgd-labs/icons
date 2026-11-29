@@ -21,7 +21,9 @@
     "check:consumers": "turbo run build && pnpm --filter @bgd-labs/consumer-fixtures run check",
     "audit": "pnpm audit --prod --audit-level moderate",
     "stress": "tsx scripts/stress.ts",
-    "icon:add": "tsx scripts/add-icon.ts"
+    "icon:add": "tsx scripts/add-icon.ts",
+    "figma:build": "pnpm --filter @bgd-labs/icons-figma-mirror run build:plugin",
+    "figma:bundle": "tsx tools/figma-mirror/bundle.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.0",
