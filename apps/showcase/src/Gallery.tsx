@@ -11,6 +11,7 @@ import {
 import { Footer } from './Footer'
 import { GitHubCorner } from './GitHubCorner'
 import { HeaderArt } from './HeaderArt'
+import { CONTRIBUTING_URL } from './links'
 import { href } from './router'
 import { useInView } from './useInView'
 
@@ -163,7 +164,9 @@ export default function Gallery() {
             Docs
           </a>
           <a
-            href={href({ name: 'contribute' })}
+            href={`${CONTRIBUTING_URL}#adding-an-icon`}
+            target="_blank"
+            rel="noreferrer"
             className="text-gray-400 hover:text-gray-800 transition-colors"
           >
             Contribute

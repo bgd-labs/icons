@@ -1,6 +1,6 @@
 // Single source of truth for "the dominant colour of an SVG". Two callers:
-// generate.ts derives placeholderColor at build time, and the showcase's
-// contribute route suggests a brandColor for pasted SVGs. One algorithm so
+// generate.ts derives placeholderColor at build time, and
+// `pnpm icon:add` suggests a brandColor for a new icon. One algorithm so
 // the two cannot drift: attribute-scoped extraction (each painted colour
 // counts once), skip-list for whites/blacks/greys, luminance gate,
 // frequency-first with a midtone tie-break. Returns undefined when nothing

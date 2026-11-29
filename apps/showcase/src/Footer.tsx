@@ -10,8 +10,8 @@ function Dot() {
 
 /**
  * Shared footer nav. It doubles as the site's only navigation, so the internal
- * routes (Docs, Contribute) live here alongside the external links — and both
- * pages get the same, correct set.
+ * route (Docs) lives here alongside the external links, so every page gets the
+ * same, correct set.
  */
 export function Footer() {
   return (
@@ -32,10 +32,6 @@ export function Footer() {
         <Dot />
         <a href={href({ name: 'docs' })} className={linkClass}>
           Docs
-        </a>
-        <Dot />
-        <a href={href({ name: 'contribute' })} className={linkClass}>
-          Contribute
         </a>
       </div>
     </div>

@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import Gallery from './Gallery'
 import { useRoute } from './router'
 
-const Contribute = lazy(() => import('./Contribute'))
 const Docs = lazy(() => import('./Docs'))
 const IconDetail = lazy(() => import('./IconDetail'))
 
@@ -28,8 +27,6 @@ function RouteContent({ route }: { route: ReturnType<typeof useRoute> }) {
       return <IconDetail type={route.type} id={route.id} />
     case 'docs':
       return <Docs />
-    case 'contribute':
-      return <Contribute />
     default:
       return <Gallery />
   }

@@ -25,8 +25,8 @@ the non-mutating `validate:check`, so the auto-fixes must be committed.
 
 - No parallel sanitizer implementations to drift: the forbidden-tag
   list, the href rule, and the `url()` rule each have one home. The
-  showcase's contribute form reuses the same pure checks for instant
-  feedback, but CI remains the gate.
+  `pnpm icon:add` script reuses the same checks on the files it writes,
+  but CI remains the gate.
 - Authoring feedback happens at contribution time, in the contributor's
   terminal — not in a consumer's browser.
 - The cost (jsdom + DOMPurify per SVG at build time) is accepted and

@@ -6,7 +6,7 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
-  workerd: true
+  workerd: set this to true or false
 
 overrides:
   'ajv@<6.15.0': 6.15.0
