@@ -29,7 +29,7 @@ export interface Canvas {
   h: number
 }
 
-type Attrs = [string, string][]
+export type Attrs = [string, string][]
 
 const ENTITIES: Record<string, string> = {
   amp: '&',
@@ -47,12 +47,12 @@ function decodeEntities(v: string): string {
   })
 }
 
-const escapeAttr = (v: string) =>
+export const escapeAttr = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 // Values are decoded here and re-escaped on output, so a source quoted with
 // either quote style round-trips without double-escaping its entities.
-function parseAttrs(src: string): Attrs {
+export function parseAttrs(src: string): Attrs {
   return Array.from(src.matchAll(ATTR_RE), (m) => [
     m[1],
     decodeEntities(m[2] ?? m[3]),

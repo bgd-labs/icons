@@ -11,6 +11,8 @@ import { optimizeSvg } from '../svg-optimizer.ts'
 import { toIdentityAssets } from './catalogue.ts'
 import type { AssetDirName, MetaCatalogue } from './catalogue.ts'
 import { dominantColor } from './dominant-color.ts'
+import { DeriveError, deriveMono } from './mono-derive.ts'
+import { checkMonoSeparation } from './mono-gate.ts'
 import {
   contentBox,
   dropSourceCanvasRect,
@@ -241,9 +243,11 @@ function prepareSource(
 const sameCanvas = (a: Canvas, b: Canvas) =>
   a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h
 
+// `box` places a source onto the canvas. Omit it for art that is already on
+// the 32x32 canvas, such as a derived mono.
 function processSvg(
-  src: Prepared,
-  box: Canvas,
+  svg: string,
+  box: Canvas | undefined,
   prefix: string,
   isMono: boolean,
   fixes: string[],
@@ -253,7 +257,9 @@ function processSvg(
   const r: SvgFileResult = { errors: [], warnings: [] }
   let content: string
   try {
-    const { svg: fitted, rescaled } = fitWithReport(src.svg, box)
+    const { svg: fitted, rescaled } = box
+      ? fitWithReport(svg, box)
+      : { svg, rescaled: false }
     if (rescaled) {
       fixes.push(`fitted the content bounds onto viewBox 0 0 32 32 in ${label}`)
     }
@@ -357,42 +363,76 @@ export function buildIcon(input: BuildInput): BuildResult {
   // new one or asks for a re-derivation.
   const monoAutoDerived =
     input.monoSource === undefined && (!update || draft.deriveMono === true)
-  let monoSrc: Prepared | undefined
-  if (input.monoSource !== undefined) {
-    monoSrc = prepareSource(input.monoSource, monoLabel, fixes, errors)
-  } else if (monoAutoDerived) {
-    const derivedFrom =
-      fullSrc ??
-      (input.existingFull === undefined
-        ? undefined
-        : prepareSource(
-            input.existingFull.replaceAll(`${draft.id}_full__`, ''),
-            fullLabel,
-            [],
-            errors,
-          ))
-    monoSrc = derivedFrom
-  } else if (input.existingMono === undefined) {
-    errors.push(`${monoLabel}: no mono in HEAD to keep; supply "mono"`)
+  const monoSrc =
+    input.monoSource === undefined
+      ? undefined
+      : prepareSource(input.monoSource, monoLabel, fixes, errors)
+  if (!monoAutoDerived && input.monoSource === undefined) {
+    if (input.existingMono === undefined) {
+      errors.push(`${monoLabel}: no mono in HEAD to keep; supply "mono"`)
+    }
   }
   if (errors.length > 0) return { ok: false, errors }
 
-  // One placement for both variants when they share a coordinate system, so
-  // they stay registered. A mono drawn on another canvas is placed by its own
-  // content bounds.
-  const monoBox =
-    monoSrc && fullSrc && sameCanvas(fullSrc.canvas, monoSrc.canvas)
-      ? fullSrc.box
-      : monoSrc?.box
   const fullSvg = fullSrc
-    ? processSvg(fullSrc, fullSrc.box, `${draft.id}_full`, false, fixes, errors)
+    ? processSvg(
+        fullSrc.svg,
+        fullSrc.box,
+        `${draft.id}_full`,
+        false,
+        fixes,
+        errors,
+      )
     : input.existingFull
-  const monoSvg =
-    monoSrc && monoBox
-      ? processSvg(monoSrc, monoBox, `${draft.id}_mono`, true, fixes, errors)
-      : input.existingMono
-  if (errors.length > 0 || fullSvg === undefined || monoSvg === undefined) {
+  if (fullSvg === undefined) return { ok: false, errors }
+
+  let monoSvg: string | undefined
+  if (monoSrc) {
+    // One placement for both variants when they share a coordinate system, so
+    // they stay registered. A mono drawn on another canvas is placed by its
+    // own content bounds.
+    const box =
+      fullSrc && sameCanvas(fullSrc.canvas, monoSrc.canvas)
+        ? fullSrc.box
+        : monoSrc.box
+    monoSvg = processSvg(
+      monoSrc.svg,
+      box,
+      `${draft.id}_mono`,
+      true,
+      fixes,
+      errors,
+    )
+  } else if (monoAutoDerived) {
+    try {
+      // Derived from the shipped full art, so it is registered with it by
+      // construction. The full's own id prefix is stripped; SVGO re-prefixes.
+      const derived = deriveMono(fullSvg.replaceAll(`${draft.id}_full__`, ''))
+      monoSvg = processSvg(
+        derived,
+        undefined,
+        `${draft.id}_mono`,
+        true,
+        fixes,
+        errors,
+      )
+      fixes.push(
+        'derived the mono from the full art: dark and coloured fills became currentColor, light fills became knockouts',
+      )
+    } catch (e) {
+      if (!(e instanceof DeriveError)) throw e
+      errors.push(`${monoLabel}: ${e.message}`)
+    }
+  } else {
+    monoSvg = input.existingMono
+  }
+  if (errors.length > 0 || monoSvg === undefined) {
     return { ok: false, errors }
+  }
+
+  if (fullSrc || monoSrc || monoAutoDerived) {
+    const flat = checkMonoSeparation(fullSvg, monoSvg)
+    if (flat) return { ok: false, errors: [`${monoLabel}: ${flat}`] }
   }
 
   if (monoAutoDerived) {
