@@ -70,6 +70,36 @@ describe('fitToCanvas', () => {
   })
 })
 
+describe('root attribute re-serialisation', () => {
+  const rootOf = (svg: string) => /^<svg\b([^>]*)>/.exec(svg)![1]
+
+  it('keeps a single-quoted value containing double quotes well formed', () => {
+    const out = fitWithReport(
+      `<svg ${NS} viewBox="0 0 32 32" style='font-family:"X"'>${dot}</svg>`,
+    ).svg
+    expect(rootOf(out)).toContain('style="font-family:&quot;X&quot;"')
+  })
+
+  it('cannot smuggle an attribute out of a crafted value', () => {
+    const out = fitWithReport(
+      `<svg ${NS} viewBox="0 0 32 32" data-x='" onload="alert(1)'>${dot}</svg>`,
+    ).svg
+    const names = Array.from(
+      rootOf(out).matchAll(/([\w:-]+)="[^"]*"/g),
+      (m) => m[1],
+    )
+    expect(names).not.toContain('onload')
+    expect(rootOf(out)).toContain('data-x="&quot; onload=&quot;alert(1)"')
+  })
+
+  it('does not double-escape entities already in the source', () => {
+    const out = fitWithReport(
+      `<svg ${NS} viewBox="0 0 32 32" data-x="a &amp; b &lt; &quot;c&quot;">${dot}</svg>`,
+    ).svg
+    expect(rootOf(out)).toContain('data-x="a &amp; b &lt; &quot;c&quot;"')
+  })
+})
+
 describe('dropSourceCanvasRect', () => {
   it('removes a backing rect that fills the source canvas', () => {
     const svg = `<svg ${NS} viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/>${dot}</svg>`
