@@ -64,19 +64,25 @@ pnpm icon:add path/to/draft.json --update   # fix an existing icon
 `id` is required for chains and brands, `chainId` for chains, `brandColor`
 is optional. The script:
 
-- fits any source viewBox onto `0 0 32 32`, keeping the aspect ratio, and
-  rejects sources containing `<image>`, `<text>`, `<script>` or
+- fits the visible content onto `0 0 32 32` (longer side spans the canvas,
+  centred, aspect kept) and rejects sources containing `<image>`, `<text>`, `<script>` or
   `<foreignObject>` (it never traces or redraws);
 - optimizes with SVGO and the repo's id prefixes, drops full-canvas
-  backgrounds, and converts the mono to `currentColor`;
+  backgrounds, and converts a supplied mono to `currentColor`. Without a mono
+  it derives one: dark and coloured shapes become `currentColor`, light shapes
+  become knockouts. It refuses a mono that paints the light and dark parts of
+  the full art alike;
 - checks the id and aliases against the live catalogue, and runs the same
   per-file checks as `pnpm validate`;
 - writes the triplet and a changeset, plus a preview PNG
   (`.icon-previews/<type>-<id>.png`) and a PR body draft
   (`.icon-previews/<type>-<id>.pr.md`) that are not committed.
 
-If the report says `monoAutoDerived: true`, look at the preview and
-hand-simplify the mono. Auto-derivation only recolors the full art.
+If the report says `monoAutoDerived: true`, look at the preview. The
+derivation is mechanical, so fine detail or gradients may still read badly at
+16px. Supply a hand-made `mono` in the draft and re-run the same draft when it
+does. On `--update`, fields and SVGs the draft omits keep their committed
+values; set `"deriveMono": true` to rebuild the mono from the full art.
 
 Finish with `pnpm build && pnpm exec vitest run && pnpm format:check`, then
 open the PR (`gh pr create --body-file .icon-previews/<type>-<id>.pr.md`).
