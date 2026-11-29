@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { render, waitFor } from '@testing-library/react'
-import { Icon, IconProvider } from '../index'
+import { Icon, IconProvider } from '../src/index'
 
 // Serves the REAL generated packages/core/catalogue directory over HTTP, the
 // way jsDelivr serves the npm tarball, and adds one icon the installed
 // package does not ship. Proves manifest + SVG fetching, decoding and
 // rendering work end to end with the real codec and real fetch.
-const CATALOGUE_DIR = resolve(__dirname, '../../../core/catalogue')
+const CATALOGUE_DIR = resolve(__dirname, '../../core/catalogue')
 const NEW_ID = 'zz-unreleased-token'
 const US = '\x1F'
 const RS = '\x1E'
