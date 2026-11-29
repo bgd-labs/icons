@@ -4,6 +4,7 @@ const entry = {
   index: 'src/index.ts',
   resolve: 'src/resolve.ts',
   svg: 'src/svg.ts',
+  catalogue: 'src/catalogue.ts',
   'svg-tokens': 'src/generated/svg/tokens.ts',
   'svg-chains': 'src/generated/svg/chains.ts',
   'svg-brands': 'src/generated/svg/brands.ts',

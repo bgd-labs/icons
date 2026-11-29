@@ -14,6 +14,7 @@
 //   ──────────────────────┼───────────┼──────────────────────┼───────────────
 //   core index            │  3 000 B  │ 30 B × total icons   │ T+C+B
 //   core resolve          │  1 500 B  │ 30 B × total icons   │ T+C+B
+//   core catalogue        │  1 500 B  │ none (data is fetched)│ -
 //   core svg (all)        │    500 B  │ 1500/1000/5000 B     │ T / C / B
 //   core svg-tokens       │    500 B  │ 1 500 B × tokens     │ T
 //   core svg-chains       │    500 B  │ 1 000 B × chains     │ C
@@ -78,6 +79,7 @@ const TOTAL = T + C + B
 // BASE values (bytes)
 const BASE_META = 3000
 const BASE_RESOLVE = 1500
+const BASE_CATALOGUE = 1500
 const BASE_SVG = 500
 const BASE_REACT_BARREL = 500
 const BASE_REACT_MAIN = 25600
@@ -113,6 +115,13 @@ module.exports = [
     name: '@bgd-labs/icons/resolve',
     path: 'packages/core/dist/resolve.js',
     limit: kb(BASE_RESOLVE + PER_ICON_META * TOTAL),
+  },
+  // The catalogue entry ships only the codec + identity helpers; the alias
+  // and metadata tables arrive as JSON at runtime, so no per-icon term.
+  {
+    name: '@bgd-labs/icons/catalogue',
+    path: 'packages/core/dist/catalogue.js',
+    limit: kb(BASE_CATALOGUE),
   },
   {
     name: '@bgd-labs/icons/svg (all SVGs)',

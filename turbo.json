@@ -19,9 +19,12 @@
         // svg-to-jsx.ts bakes these attribute/style conversions into every
         // generated component — a change here must be a cache miss.
         "packages/react/src/svg-attributes.ts",
-        "packages/core/src/internal/**"
+        "packages/core/src/internal/**",
+        // The manifest embeds the package version; the react default
+        // baseUrl embeds its major.
+        "packages/core/package.json"
       ],
-      "outputs": ["packages/*/src/generated/**"]
+      "outputs": ["packages/*/src/generated/**", "packages/core/catalogue/**"]
     },
     "build": {
       "dependsOn": ["//#validate:check", "//#generate", "^build"],
