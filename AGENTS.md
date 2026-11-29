@@ -25,6 +25,10 @@ Monorepo with two packages:
 6. `pnpm stress` runs the whole pipeline + size budgets against ~750 synthetic assets (`ICONS_ASSETS_DIR` env points catalogue.ts and .size-limit.cjs at `.stress/assets`); restores real generated/dist state on exit
 7. Core exports generated `TokenIconId`/`ChainIconId`/`BrandIconId`/`IconId` string unions (`src/generated/ids.ts`); resolvers still accept arbitrary `string | number`
 
+## Adding Icons
+
+"Add icon X" / "fix the X icon" requests follow the `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, linked from `.claude/skills/add-icon`). It drives `pnpm icon:add <draft.json> [--update]`, which writes the triplet, changeset, preview PNG and PR body under the same validation `pnpm validate` uses. Only official vector artwork is used; never trace or redraw a mark. Figma is a generated mirror (`tools/figma-mirror/`), not a source.
+
 ## React Prop Conventions
 
 - `mono?: boolean` selects the currentColor variant everywhere (`<Icon mono />`, `<EthIcon mono />`, `FrameWrapper`) — there is no `variant` prop
