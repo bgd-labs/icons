@@ -27,8 +27,32 @@ export interface Canvas {
 
 type Attrs = [string, string][]
 
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+}
+
+function decodeEntities(v: string): string {
+  return v.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (m, dec, hex, name) => {
+    if (name) return ENTITIES[name] ?? m
+    const code = dec ? Number(dec) : parseInt(hex, 16)
+    return code <= 0x10ffff ? String.fromCodePoint(code) : m
+  })
+}
+
+const escapeAttr = (v: string) =>
+  v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// Values are decoded here and re-escaped on output, so a source quoted with
+// either quote style round-trips without double-escaping its entities.
 function parseAttrs(src: string): Attrs {
-  return Array.from(src.matchAll(ATTR_RE), (m) => [m[1], m[2] ?? m[3]])
+  return Array.from(src.matchAll(ATTR_RE), (m) => [
+    m[1],
+    decodeEntities(m[2] ?? m[3]),
+  ])
 }
 
 function parseLength(v: string | undefined): number | undefined {
@@ -105,7 +129,7 @@ export function fitWithReport(svg: string): Fitted {
     kept.unshift(['xmlns', 'http://www.w3.org/2000/svg'])
   }
   const root = [
-    ...kept.map(([n, v]) => `${n}="${v}"`),
+    ...kept.map(([n, v]) => `${n}="${escapeAttr(v)}"`),
     `viewBox="0 0 ${CANVAS} ${CANVAS}"`,
     `width="${CANVAS}"`,
     `height="${CANVAS}"`,
