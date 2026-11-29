@@ -4,3 +4,4 @@ node_modules/
 packages/core/src/generated/
 packages/react/src/generated/
 .stress/
+.icon-previews/
