@@ -1,7 +1,7 @@
 import { href } from './router'
 
 /**
- * Top band shared by every sub-page (detail, docs, contribute). Keeps the
+ * Top band shared by every sub-page (detail, docs). Keeps the
  * bordered max-w-5xl shell aligned with the gallery and gives a single, well-
  * placed way back to the grid.
  */

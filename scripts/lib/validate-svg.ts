@@ -24,8 +24,8 @@ import { optimizeSvg } from '../svg-optimizer.ts'
 import { sanitizeSvgRoot } from '../../packages/react/src/sanitize-svg.ts'
 
 // The structural checks (embedded content, viewBox, id-prefixing) and the
-// result types live in ./svg-checks.ts — pure, DOM-free, and shared with the
-// contribute submit endpoint. Re-exported here so existing importers
+// result types live in ./svg-checks.ts — pure, DOM-free, and shared with
+// `pnpm icon:add`. Re-exported here so existing importers
 // (validate.ts, validate-worker.ts) don't change.
 export {
   checkIdsPrefixed,

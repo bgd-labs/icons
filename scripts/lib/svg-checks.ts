@@ -1,8 +1,7 @@
 // Pure, environment-agnostic SVG checks — no fs, no jsdom, no SVGO, no DOM.
-// Extracted from validate-svg.ts so the exact same rules run in three places:
-// `pnpm validate` (CI, via validate-svg.ts which adds the jsdom/SVGO steps),
-// the contribute submit endpoint (Cloudflare Worker — no DOM available), and
-// anywhere else that needs structural SVG validation. Keep this file free of
+// Extracted from validate-svg.ts so the exact same rules run in two places:
+// `pnpm validate` (CI, via validate-svg.ts which adds the jsdom/SVGO steps)
+// and `pnpm icon:add`, and anywhere else that needs structural validation. Keep this file free of
 // runtime-environment imports so it bundles anywhere.
 
 export interface ValidationError {

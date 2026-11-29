@@ -8,7 +8,7 @@ updated icons**; this guide covers that path plus the basics for code changes.
 - Be sure you have the right to contribute the asset. See
   [Icon assets & trademarks](#icon-assets--trademarks) below — every icon PR
   must check the attestation box in the PR template.
-- For a brand-new icon you'd like but can't author yourself, open a
+- For a brand-new icon you'd like but can't prepare yourself, open a
   **Request an icon** issue instead of a PR.
 
 ## Setup
@@ -30,6 +30,77 @@ Every icon is a **triplet** living under `assets/<type>/`, where `<type>` is
 | `<id>_full.svg` | Full-color authored SVG                   |
 | `<id>_mono.svg` | Single-color variant using `currentColor` |
 | `<id>.json`     | Metadata                                  |
+
+External contributors open a normal pull request from a fork. There is no
+submission form. CI runs `pnpm validate:check`, lint, typecheck, tests and the
+build on every PR, and is the gate: a PR that passes CI and matches the
+official mark gets merged.
+
+### With `pnpm icon:add` (recommended)
+
+Write a small draft that points at the official **vector** artwork and records
+where it came from:
+
+```json
+{
+  "type": "token",
+  "name": "Example Coin",
+  "symbol": "EXC",
+  "aliases": ["exc2"],
+  "full": "logo.svg",
+  "mono": "logo-mono.svg",
+  "sources": [{ "url": "https://example.com/brand-kit", "note": "press kit" }]
+}
+```
+
+Then run:
+
+```bash
+pnpm icon:add path/to/draft.json            # new icon
+pnpm icon:add path/to/draft.json --update   # fix an existing icon
+```
+
+`full` and `mono` are paths relative to the draft; `mono` is optional.
+`id` is required for chains and brands, `chainId` for chains, `brandColor`
+is optional. The script:
+
+- fits the visible content onto `0 0 32 32` (longer side spans the canvas,
+  centred, aspect kept) and rejects sources containing `<image>`, `<text>`, `<script>` or
+  `<foreignObject>` (it never traces or redraws);
+- optimizes with SVGO and the repo's id prefixes, drops full-canvas
+  backgrounds, and converts a supplied mono to `currentColor`. Without a mono
+  it derives one: dark and coloured shapes become `currentColor`, light shapes
+  become knockouts. It refuses a mono that paints the light and dark parts of
+  the full art alike;
+- checks the id and aliases against the live catalogue, and runs the same
+  per-file checks as `pnpm validate`;
+- writes the triplet and a changeset, plus a preview PNG
+  (`.icon-previews/<type>-<id>.png`) and a PR body draft
+  (`.icon-previews/<type>-<id>.pr.md`) that are not committed.
+
+If the report says `monoAutoDerived: true`, look at the preview. The
+derivation is mechanical, so fine detail or gradients may still read badly at
+16px. Supply a hand-made `mono` in the draft and re-run the same draft when it
+does. On `--update`, fields and SVGs the draft omits keep their committed
+values; set `"deriveMono": true` to rebuild the mono from the full art.
+
+Finish with `pnpm build && pnpm exec vitest run && pnpm format:check`, then
+open the PR (`gh pr create --body-file .icon-previews/<type>-<id>.pr.md`).
+
+### With an agent
+
+Maintainers can skip the steps above: ask an agent in a local session to "add
+icon X". The `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, picked up by
+Claude Code and Codex) finds the official vector artwork, writes the draft,
+runs `pnpm icon:add`, checks the preview, and opens the PR. It stops and
+reports when only raster artwork exists. After a merge, `pnpm figma:bundle` and
+the plugin in [`tools/figma-mirror`](./tools/figma-mirror/README.md) refresh
+the Figma mirror, which is generated from `assets/` and never edited by hand.
+
+### By hand
+
+Create the three files yourself and follow the rules below. `pnpm validate`
+auto-fixes what it can and reports the rest.
 
 ### The id
 
