@@ -20,7 +20,8 @@
     "check:package": "turbo run build && publint packages/core && publint packages/react && attw --pack packages/core --profile node16 && attw --pack packages/react --profile node16",
     "check:consumers": "turbo run build && pnpm --filter @bgd-labs/consumer-fixtures run check",
     "audit": "pnpm audit --prod --audit-level moderate",
-    "stress": "tsx scripts/stress.ts"
+    "stress": "tsx scripts/stress.ts",
+    "icon:add": "tsx scripts/add-icon.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.0",

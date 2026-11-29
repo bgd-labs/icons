@@ -1,0 +1,219 @@
+import { describe, expect, it } from 'vitest'
+import type { MetaCatalogue } from './catalogue.ts'
+import { buildIcon, checkCollisions, formatChangeset } from './icon-build.ts'
+import type { BuildInput } from './icon-build.ts'
+import { parseDraft } from './icon-draft.ts'
+import type { ParsedDraft } from './icon-draft.ts'
+import { renderPrBody } from './icon-report.ts'
+
+const meta = (id: string, extra: object = {}) => ({
+  id,
+  name: id,
+  crossType: false,
+  aliases: [] as string[],
+  ...extra,
+})
+
+const catalogue: MetaCatalogue = {
+  tokens: [
+    { ...meta('usdc'), symbol: 'USDC', aliases: ['usdce'] },
+    { ...meta('arb'), symbol: 'ARB' },
+  ],
+  chains: [{ ...meta('arb'), chainId: 42161, crossType: true }],
+  brands: [meta('aave')],
+}
+
+const SOURCE =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" fill="#fff"/><path fill="#336699" d="M8 4h48v24H8z"/></svg>'
+
+function draft(over: Record<string, unknown> = {}): ParsedDraft {
+  const r = parseDraft({
+    type: 'token',
+    name: 'Example Coin',
+    symbol: 'EXC',
+    full: 'x.svg',
+    sources: [{ url: 'https://example.com/kit' }],
+    ...over,
+  })
+  if (!r.ok) throw new Error(r.errors.join())
+  return r.value
+}
+
+const input = (over: Partial<BuildInput> = {}): BuildInput => ({
+  draft: draft(),
+  fullSource: SOURCE,
+  catalogue,
+  update: false,
+  ...over,
+})
+
+function built(over: Partial<BuildInput> = {}) {
+  const r = buildIcon(input(over))
+  if (!r.ok) throw new Error(r.errors.join('; '))
+  return r.built
+}
+
+describe('checkCollisions', () => {
+  it('refuses an existing triplet unless updating', () => {
+    const d = draft({ symbol: 'USDC' })
+    expect(checkCollisions(d, catalogue, false).errors[0]).toMatch(
+      /already exists/,
+    )
+    expect(checkCollisions(d, catalogue, true).errors).toEqual([])
+  })
+
+  it('refuses --update on an id that does not exist', () => {
+    expect(checkCollisions(draft(), catalogue, true).errors[0]).toMatch(
+      /does not exist/,
+    )
+  })
+
+  it('treats a same-type alias clash as an error', () => {
+    const d = draft({ aliases: ['USDC.e'] })
+    expect(checkCollisions(d, catalogue, false).errors.join()).toMatch(
+      /collides with token:usdc/,
+    )
+  })
+
+  it('treats a cross-type alias clash as a warning', () => {
+    const d = draft({ aliases: ['aave'] })
+    const c = checkCollisions(d, catalogue, false)
+    expect(c.errors).toEqual([])
+    expect(c.warnings.join()).toMatch(/aave/)
+  })
+
+  it('flags an id shared with another type and requests crossType', () => {
+    const d = draft({
+      type: 'brand',
+      id: 'arb',
+      symbol: undefined,
+      name: 'Arbitrum',
+    })
+    const c = checkCollisions(d, catalogue, false)
+    expect(c.crossType).toBe(true)
+    expect(c.warnings.join()).toMatch(/also exists as/)
+  })
+})
+
+describe('buildIcon', () => {
+  it('fits, prefixes and optimises both variants onto the 32 canvas', () => {
+    const b = built()
+    expect(b.fullSvg).toContain('viewBox="0 0 32 32"')
+    expect(b.monoSvg).toContain('currentColor')
+    expect(b.fullSvg).not.toContain('<rect')
+    expect(b.fixes.join()).toMatch(/source-canvas background/)
+    expect(b.fixes.join()).toMatch(/fitted the source canvas/)
+  })
+
+  it('flags an auto-derived mono and normalises a provided one', () => {
+    expect(built().monoAutoDerived).toBe(true)
+    const own = built({
+      monoSource:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#000" d="M4 4h24v24H4z"/></svg>',
+    })
+    expect(own.monoAutoDerived).toBe(false)
+    expect(own.monoSvg).toContain('currentColor')
+    expect(own.monoSvg).not.toContain('#000')
+  })
+
+  it('gives a mono source with default black paint a currentColor root fill', () => {
+    const own = built({
+      monoSource:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M4 4h24v24H4z"/></svg>',
+    })
+    expect(own.monoSvg).toContain('currentColor')
+  })
+
+  it('takes brandColor from the artwork unless the draft sets one', () => {
+    expect(built().metadata.brandColor).toBe('#336699')
+    expect(
+      built({ draft: draft({ brandColor: '#ff0000' }) }).metadata.brandColor,
+    ).toBe('#ff0000')
+  })
+
+  it('orders metadata fields like existing assets', () => {
+    const b = built({
+      draft: draft({ aliases: ['exc2'] }),
+    })
+    expect(Object.keys(b.metadata)).toEqual([
+      'symbol',
+      'name',
+      'brandColor',
+      'aliases',
+    ])
+  })
+
+  it('writes chain aliases as numbers and keeps chainId before colour', () => {
+    const b = built({
+      draft: draft({
+        type: 'chain',
+        id: 'newchain',
+        symbol: undefined,
+        chainId: 999,
+        aliases: ['1000'],
+      }),
+    })
+    expect(b.metadata).toMatchObject({ chainId: 999, aliases: [1000] })
+    expect(Object.keys(b.metadata).indexOf('chainId')).toBe(1)
+  })
+
+  it('preserves bundle and crossType on update, and falls back to existing aliases', () => {
+    const b = built({
+      draft: draft({ symbol: 'USDC', name: 'USD Coin' }),
+      update: true,
+      existingMeta: {
+        symbol: 'USDC',
+        name: 'USD Coin',
+        crossType: true,
+        aliases: ['USDC.e'],
+        bundle: true,
+      },
+    })
+    expect(b.metadata).toMatchObject({
+      crossType: true,
+      aliases: ['USDC.e'],
+      bundle: true,
+    })
+    expect(b.mode).toBe('update')
+  })
+
+  it('reports rejected sources instead of building', () => {
+    const r = buildIcon(
+      input({
+        fullSource:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><image href="x.png"/></svg>',
+      }),
+    )
+    expect(r).toMatchObject({ ok: false })
+    expect(r.ok ? [] : r.errors.join()).toMatch(/<image>/)
+  })
+
+  it('is idempotent: the same input yields byte-identical output', () => {
+    expect(built()).toEqual(built())
+  })
+})
+
+describe('changeset and PR body', () => {
+  it('words a token changeset like the retired submit worker', () => {
+    expect(formatChangeset(draft(), 'create')).toBe(
+      "---\n'@bgd-labs/icons': patch\n'@bgd-labs/icons-react': patch\n---\n\nAdd Example Coin (EXC) token icon.\n",
+    )
+  })
+
+  it('names non-token types without a symbol', () => {
+    expect(
+      formatChangeset({ type: 'chain', name: 'Base' }, 'update'),
+    ).toContain('Update Base chain icon.')
+  })
+
+  it('renders sources, the mono warning and the attestation', () => {
+    const d = draft({
+      sources: [{ url: 'https://example.com/kit', note: 'press | kit' }],
+    })
+    const body = renderPrBody(d, built({ draft: d }))
+    expect(body).toContain('| https://example.com/kit | press \\| kit |')
+    expect(body).toContain('monoAutoDerived: true')
+    expect(body).toContain('Attestation (maintainer)')
+    expect(body).toContain('`exc`')
+  })
+})

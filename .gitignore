@@ -5,3 +5,4 @@ packages/core/src/generated/
 packages/react/src/generated/
 packages/core/catalogue/
 .stress/
+.icon-previews/
