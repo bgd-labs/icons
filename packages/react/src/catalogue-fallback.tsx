@@ -172,12 +172,33 @@ async function fetchManifest(baseUrl: string): Promise<Catalogue | null> {
   }
 }
 
+function wakeWaiters(state: ManifestState) {
+  const waiters = [...state.waiters]
+  state.waiters.clear()
+  for (const wake of waiters) wake()
+}
+
+// One backoff window per baseUrl, shared by manifest and SVG failures. Many
+// fallbacks failing on the same outage count once, not once each.
+function noteFailure(state: ManifestState) {
+  if (Date.now() < state.retryAt) return
+  state.failures += 1
+  state.retryAt =
+    Date.now() +
+    Math.min(RETRY_BASE_MS * 2 ** (state.failures - 1), RETRY_MAX_MS)
+}
+
 function scheduleRetry(baseUrl: string, state: ManifestState) {
   if (state.retryTimer !== undefined || state.waiters.size === 0) return
   state.retryTimer = setTimeout(
     () => {
       state.retryTimer = undefined
-      if (state.waiters.size > 0) void loadManifest(baseUrl)
+      // The timer is the retry: a timer that fires a little early (clock
+      // step, timer coalescing) must not be refused by the backoff window.
+      state.retryAt = 0
+      if (state.waiters.size === 0) return
+      if (state.catalogue) wakeWaiters(state)
+      else void loadManifest(baseUrl)
     },
     Math.max(0, state.retryAt - Date.now()),
   )
@@ -194,14 +215,9 @@ function loadManifest(baseUrl: string): Promise<Catalogue | null> {
     if (catalogue) {
       state.catalogue = catalogue
       state.failures = 0
-      const waiters = [...state.waiters]
-      state.waiters.clear()
-      for (const wake of waiters) wake()
+      wakeWaiters(state)
     } else {
-      state.failures += 1
-      state.retryAt =
-        Date.now() +
-        Math.min(RETRY_BASE_MS * 2 ** (state.failures - 1), RETRY_MAX_MS)
+      noteFailure(state)
       scheduleRetry(baseUrl, state)
     }
     return catalogue
@@ -319,8 +335,8 @@ export function CatalogueFallback({
   }))
   const current =
     state.key === requestKey ? state : { key: requestKey, ...initial }
-  // Bumped when a manifest that had failed finally loads, to re-run the
-  // effect below for fallbacks mounted during the outage.
+  // Bumped by the shared retry after a network failure (manifest or SVG), to
+  // re-run the effect below for fallbacks mounted during the outage.
   const [wakeups, setWakeups] = useState(0)
 
   useEffect(() => {
@@ -328,20 +344,28 @@ export function CatalogueFallback({
 
     let cancelled = false
     let stopWaiting: (() => void) | undefined
+    const waitForRetry = () => {
+      if (cancelled) return
+      stopWaiting = waitForManifest(baseUrl, () => setWakeups((n) => n + 1))
+    }
     loadManifest(baseUrl)
       .then(async (catalogue) => {
         if (!catalogue) {
-          if (!cancelled) {
-            stopWaiting = waitForManifest(baseUrl, () =>
-              setWakeups((n) => n + 1),
-            )
-          }
+          waitForRetry()
           return null
         }
         const target = targetFor(catalogue, baseUrl, value, iconType, variant)
         if (!target) return null
         const text = await fetchSvg(target.url)
-        if (text === null) return null
+        if (text === null) {
+          // A definitive miss (404) is negative-cached and final. Anything
+          // else was a network error: back off and retry with the others.
+          if (cacheGet(target.url) === undefined) {
+            noteFailure(manifestState(baseUrl))
+            waitForRetry()
+          }
+          return null
+        }
         // Convert once and memoise on the cache entry so other mounts of the
         // same URL reuse it (id-free SVGs only, see cachedContentFor). An
         // unparseable body is negative-cached so other mounts skip the parse.

@@ -402,6 +402,69 @@ describe('CatalogueFallback: failures', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(4)
   })
 
+  it('a retry timer that fires before its backoff deadline still retries', async () => {
+    const mods = await loadFresh()
+    const body = manifest({ token: [{ id: 'early', name: 'Early' }] })
+    const fetchSpy = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockImplementation(async (url: string) =>
+        url === MANIFEST_URL ? okJson(body) : okText(svg('0 0 50 50')),
+      )
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.useFakeTimers()
+
+    const view = renderFallback(mods, { value: 'early', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    vi.setSystemTime(Date.now() - 1_000)
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30_000)
+    })
+    expect(manifestCalls(fetchSpy)).toBe(2)
+    expect(view.container.querySelector('svg')?.getAttribute('viewBox')).toBe(
+      '0 0 50 50',
+    )
+  })
+
+  it('a transient SVG failure after the manifest loaded is retried in place; a 404 is not', async () => {
+    const mods = await loadFresh()
+    const body = manifest({
+      token: [
+        { id: 'blip', name: 'Blip' },
+        { id: 'gone', name: 'Gone' },
+      ],
+    })
+    let svgDown = true
+    const fetchSpy = vi.fn(async (url: string) => {
+      if (url === MANIFEST_URL) return okJson(body)
+      if (url.includes('gone_')) return notFound()
+      if (svgDown) throw new Error('offline')
+      return okText(svg('0 0 60 60'))
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.useFakeTimers()
+
+    const blip = renderFallback(mods, { value: 'blip', fallback: FB })
+    renderFallback(mods, { value: 'gone', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    expect(blip.container.querySelector('[data-testid="fb"]')).not.toBeNull()
+
+    svgDown = false
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30_000)
+    })
+    expect(blip.container.querySelector('svg')?.getAttribute('viewBox')).toBe(
+      '0 0 60 60',
+    )
+    expect(svgCalls(fetchSpy).filter((u) => u.includes('gone_'))).toHaveLength(
+      1,
+    )
+  })
+
   it.each([
     ['a non-2xx status', async () => notFound()],
     ['an unknown manifest format', async () => okJson({ format: 2 })],

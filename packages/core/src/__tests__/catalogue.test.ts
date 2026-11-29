@@ -11,6 +11,10 @@ import { resolve } from '../resolve'
 const catalogue = parseCatalogue(manifestJson)!
 
 describe('parseCatalogue: real manifest', () => {
+  it('is published as format 1 at catalogue/v1, the path installed readers request', () => {
+    expect(manifestJson.format).toBe(1)
+  })
+
   it('parses and carries the package version', () => {
     expect(catalogue).not.toBeNull()
     expect(catalogue.version).toBe(pkg.version)
