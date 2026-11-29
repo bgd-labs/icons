@@ -10,7 +10,7 @@ export interface SvgReactContent {
    * Whether the SVG defines resource ids (clipPaths, gradients, ...). Id
    * lookups for url(#...) are document-global, so converted content with
    * ids is only correct for the ONE instance whose prefix it carries —
-   * callers must not share it across mounts (see github-fallback.tsx).
+   * callers must not share it across mounts (see catalogue-fallback.tsx).
    */
   hasIds: boolean
 }

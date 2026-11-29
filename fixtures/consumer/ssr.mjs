@@ -53,13 +53,13 @@ assert.ok(compat.includes('<svg'), 'Web3Icon renders')
 const unknown = renderToString(h(Icon, { value: 'definitely-unknown-xyz' }))
 assert.ok(unknown.includes('<svg'), 'unknown icon renders the placeholder')
 
-// Unknown value WITH the github fallback enabled: on the server the lazy
+// Unknown value WITH the catalogue fallback enabled: on the server the lazy
 // fallback component suspends, so the placeholder is emitted — no fetch, no
 // throw.
 const withProvider = renderToString(
   h(
     IconProvider,
-    { enableFallback: true, branch: 'v0.0.0-fixture' },
+    { enableFallback: true },
     h(Icon, { value: 'definitely-unknown-xyz' }),
   ),
 )

@@ -6,6 +6,7 @@ const assert = require('node:assert/strict')
 
 const { getMeta, listIcons } = require('@bgd-labs/icons')
 const { resolve } = require('@bgd-labs/icons/resolve')
+const { parseCatalogue } = require('@bgd-labs/icons/catalogue')
 const { getTokenSvg } = require('@bgd-labs/icons/svg')
 const { ethFull } = require('@bgd-labs/icons/svg/tokens')
 
@@ -18,6 +19,7 @@ const { Web3Icon } = require('@bgd-labs/icons-react/compat')
 
 assert.equal(getMeta('eth')?.name, 'Ether')
 assert.deepEqual(resolve(1), { id: 'ethereum', type: 'chain' })
+assert.equal(parseCatalogue({ format: 99 }), null)
 assert.ok(getTokenSvg('eth')?.startsWith('<svg'))
 assert.ok(ethFull.startsWith('<svg'))
 assert.ok(listIcons().length > 0)

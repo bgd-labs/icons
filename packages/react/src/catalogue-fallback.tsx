@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import type { ReactNode, SVGProps } from 'react'
-import { resolve } from '@bgd-labs/icons/resolve'
+import { parseCatalogue } from '@bgd-labs/icons/catalogue'
+import type { Catalogue } from '@bgd-labs/icons/catalogue'
 import { useIconConfig } from './icon-provider'
 import { svgTextToReact } from './svg-to-react'
 import type { SvgReactContent } from './svg-to-react'
@@ -72,32 +73,6 @@ function cachedContentFor(
   return content
 }
 
-type AssetType = 'tokens' | 'chains' | 'brands'
-
-function toAssetType(type: IconType): AssetType {
-  if (type === 'token') return 'tokens'
-  if (type === 'chain') return 'chains'
-  return 'brands'
-}
-
-function inferType(id: string, explicitType?: IconType): AssetType | null {
-  if (explicitType) return toAssetType(explicitType)
-  // Ask the resolution module (token-first per ADR-0001) rather than
-  // probing the metadata maps per type.
-  const hit = resolve(id)
-  return hit ? toAssetType(hit.type) : null
-}
-
-function buildUrl(
-  baseUrl: string,
-  branch: string,
-  type: AssetType,
-  id: string,
-  variant: string,
-): string {
-  return `${baseUrl}/${branch}/assets/${type}/${id}_${variant}.svg`
-}
-
 // One network request per URL no matter how many components want it: a
 // token list rendering 50 rows of the same unknown asset must not fire 50
 // fetches. The shared request is never aborted by any single component —
@@ -144,42 +119,71 @@ function fetchSvg(url: string): Promise<string | null> {
   return pending
 }
 
-interface ResolvedSvg {
+// One manifest per baseUrl for the whole page: every mounted fallback shares
+// this promise. A failed load (network, non-2xx, unparseable, unknown format)
+// is evicted so the next mount retries; success is kept for the page's life.
+// `loadedManifests` mirrors resolved promises so a remount can resolve and
+// read the SVG cache synchronously, with no flash of the placeholder.
+const manifestLoads = new Map<string, Promise<Catalogue | null>>()
+const loadedManifests = new Map<string, Catalogue>()
+
+function loadManifest(baseUrl: string): Promise<Catalogue | null> {
+  const existing = manifestLoads.get(baseUrl)
+  if (existing) return existing
+
+  const load = (async () => {
+    const ac = new AbortController()
+    const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS)
+    try {
+      const res = await fetch(`${baseUrl}/manifest.json`, {
+        signal: ac.signal,
+      })
+      if (!res.ok) return null
+      const catalogue = parseCatalogue(await res.json())
+      if (catalogue) loadedManifests.set(baseUrl, catalogue)
+      return catalogue
+    } catch {
+      return null
+    } finally {
+      clearTimeout(timer)
+    }
+  })().then((catalogue) => {
+    if (!catalogue) manifestLoads.delete(baseUrl)
+    return catalogue
+  })
+
+  manifestLoads.set(baseUrl, load)
+  return load
+}
+
+interface Target {
   url: string
-  text: string
+  name: string | undefined
 }
 
-async function resolveSvg(
+// Null = the manifest does not know this value: render the fallback and make
+// no SVG request.
+function targetFor(
+  catalogue: Catalogue,
   baseUrl: string,
-  branch: string,
-  id: string,
-  type: AssetType | null,
-  variant: string,
-): Promise<ResolvedSvg | null> {
-  // An empty id (input that canonicalized to nothing) has no asset URL —
-  // never fetch `.../tokens/_full.svg`. Treated as a miss (renders fallback).
-  if (!id) return null
-  if (type) {
-    const url = buildUrl(baseUrl, branch, type, id, variant)
-    const text = await fetchSvg(url)
-    return text === null ? null : { url, text }
+  value: string | number,
+  type: IconType | undefined,
+  variant: 'full' | 'mono',
+): Target | null {
+  const hit = catalogue.resolve(value, type ? { type } : {})
+  if (!hit) return null
+  return {
+    url: `${baseUrl}/${catalogue.svgPath(hit, variant)}`,
+    name: catalogue.getMeta(hit)?.name,
   }
-
-  // Unknown type — probe all three and keep token-first result ordering.
-  const types: AssetType[] = ['tokens', 'chains', 'brands']
-  const urls = types.map((t) => buildUrl(baseUrl, branch, t, id, variant))
-  const results = await Promise.all(urls.map((url) => fetchSvg(url)))
-  const index = results.findIndex((result) => result !== null)
-  return index === -1 ? null : { url: urls[index], text: results[index]! }
 }
 
-export interface GithubFallbackProps extends Omit<
+export interface CatalogueFallbackProps extends Omit<
   SVGProps<SVGSVGElement>,
   'ref'
 > {
-  id: string
-  /** The original user-supplied value, used for the accessible name. */
-  rawValue?: string | number
+  /** The caller's original value: an id, symbol, alias or chain id. */
+  value: string | number
   iconType?: IconType
   mono?: boolean
   size?: number | string
@@ -189,120 +193,88 @@ export interface GithubFallbackProps extends Omit<
 interface FallbackState {
   key: string
   content: SvgReactContent | null
-  failed: boolean
+  name: string | undefined
 }
 
-function getCachedContent(
-  baseUrl: string,
-  branch: string,
-  type: AssetType | null,
-  id: string,
-  variant: string,
+function cachedState(
+  target: Target | null,
   idPrefix: string,
-): SvgReactContent | null {
-  if (!type) return null
-  const url = buildUrl(baseUrl, branch, type, id, variant)
-  const cached = cacheGet(url)
-  return typeof cached === 'string'
-    ? cachedContentFor(url, cached, idPrefix)
-    : null
+): Pick<FallbackState, 'content' | 'name'> {
+  const text = target ? cacheGet(target.url) : undefined
+  return {
+    content:
+      target && typeof text === 'string'
+        ? cachedContentFor(target.url, text, idPrefix)
+        : null,
+    name: target?.name,
+  }
 }
 
-export function GithubFallback({
-  id,
-  rawValue,
+export function CatalogueFallback({
+  value,
   iconType,
   mono = false,
   size = 32,
   fallback,
   ...props
-}: GithubFallbackProps) {
+}: CatalogueFallbackProps) {
   const variant = mono ? 'mono' : 'full'
-  const { baseUrl, branch } = useIconConfig()
+  const baseUrl = useIconConfig().baseUrl.replace(/\/+$/, '')
   // Per-instance prefix for the SVG's resource ids: without it two mounts
   // of the same fetched SVG collide on document-global url(#...) lookups.
   // The sanitize strips React's useId delimiters, unsafe in CSS url() tokens.
   const idPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  // Resolve the asset type once per render (pure, cheap-ish lookup) and
-  // thread it through both the cache-read and the fetch path so core
-  // `resolve` runs at most once.
-  const type = inferType(id, iconType)
-  const requestKey = `${baseUrl}|${branch}|${iconType ?? 'auto'}|${id}|${variant}`
-  const cachedContent = useMemo(
-    () => getCachedContent(baseUrl, branch, type, id, variant, idPrefix),
-    [baseUrl, branch, type, id, variant, idPrefix],
+  const requestKey = `${baseUrl}|${iconType ?? 'auto'}|${value}|${variant}`
+
+  const loaded = loadedManifests.get(baseUrl)
+  const initial = useMemo(
+    () =>
+      cachedState(
+        loaded ? targetFor(loaded, baseUrl, value, iconType, variant) : null,
+        idPrefix,
+      ),
+    [loaded, baseUrl, value, iconType, variant, idPrefix],
   )
   const [state, setState] = useState<FallbackState>(() => ({
     key: requestKey,
-    content: cachedContent,
-    failed: false,
+    ...initial,
   }))
-  const currentState =
-    state.key === requestKey
-      ? state
-      : {
-          key: requestKey,
-          content: cachedContent,
-          failed: false,
-        }
+  const current =
+    state.key === requestKey ? state : { key: requestKey, ...initial }
 
   useEffect(() => {
-    if (currentState.content || currentState.failed) return
+    if (current.content) return
 
     let cancelled = false
-    resolveSvg(baseUrl, branch, id, type, variant).then((resolved) => {
-      if (cancelled) return
-      if (!resolved) {
-        setState({ key: requestKey, content: null, failed: true })
-        return
-      }
-      // Convert once and memoise on the cache entry so other mounts of the
-      // same URL reuse it (id-free SVGs only — see cachedContentFor). A null
-      // conversion (unparseable text) is negative-cached so other mounts
-      // don't re-attempt the parse; transient network misses never reach
-      // here (resolved is null).
-      const content = cachedContentFor(resolved.url, resolved.text, idPrefix)
-      if (!content) cacheSet(resolved.url, null)
-      setState({
-        key: requestKey,
-        content,
-        failed: !content,
+    loadManifest(baseUrl)
+      .then(async (catalogue) => {
+        if (!catalogue) return null
+        const target = targetFor(catalogue, baseUrl, value, iconType, variant)
+        if (!target) return null
+        const text = await fetchSvg(target.url)
+        if (text === null) return null
+        // Convert once and memoise on the cache entry so other mounts of the
+        // same URL reuse it (id-free SVGs only, see cachedContentFor). An
+        // unparseable body is negative-cached so other mounts skip the parse.
+        const content = cachedContentFor(target.url, text, idPrefix)
+        if (!content) cacheSet(target.url, null)
+        return { content, name: target.name }
       })
-    })
+      .then((result) => {
+        if (cancelled) return
+        setState({
+          key: requestKey,
+          content: result?.content ?? null,
+          name: result?.name,
+        })
+      })
 
     return () => {
       cancelled = true
     }
-  }, [
-    baseUrl,
-    branch,
-    currentState.failed,
-    currentState.content,
-    id,
-    idPrefix,
-    requestKey,
-    type,
-    variant,
-  ])
+  }, [current.content, baseUrl, value, iconType, variant, idPrefix, requestKey])
 
-  // A failure is not forever: long-lived components (dashboards) get one
-  // retry per negative-cache window. Clearing `failed` re-arms the fetch
-  // effect; within-TTL retries are absorbed by the negative cache, so the
-  // network sees at most one request per URL per TTL.
-  useEffect(() => {
-    if (!currentState.failed) return
-    const timer = setTimeout(() => {
-      setState((s) =>
-        s.key === requestKey && s.failed
-          ? { key: requestKey, content: null, failed: false }
-          : s,
-      )
-    }, NEGATIVE_CACHE_TTL_MS)
-    return () => clearTimeout(timer)
-  }, [currentState.failed, requestKey])
-
-  if (currentState.failed) return <>{fallback ?? null}</>
-  if (!currentState.content) return <>{fallback ?? null}</>
+  if (!current.content) return <>{fallback ?? null}</>
 
   const monoProps = mono ? { fill: 'currentColor' } : {}
 
@@ -311,13 +283,13 @@ export function GithubFallback({
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
-      viewBox={currentState.content.viewBox}
+      viewBox={current.content.viewBox}
       role="img"
-      aria-label={rawValue !== undefined ? String(rawValue) : id}
+      aria-label={current.name ?? String(value)}
       {...monoProps}
       {...props}
     >
-      {currentState.content.node}
+      {current.content.node}
     </svg>
   )
 }

@@ -36,6 +36,11 @@ const TYPE_DIRS: Record<IconType, string> = {
   brand: 'brands',
 }
 
+// Ids become URL path segments under the catalogue root. A manifest comes
+// from the network, so an id that could climb out of its directory or smuggle
+// a query/fragment is a miss, not a request. Every real asset id matches.
+const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+
 function isTables(value: unknown): value is Record<IconType, string> {
   if (typeof value !== 'object' || value === null) return false
   const tables = value as Record<string, unknown>
@@ -73,11 +78,12 @@ export function parseCatalogue(raw: unknown): Catalogue | null {
   return {
     version: m.version,
     resolve(input, options = {}) {
-      return lookupIdentity(
+      const hit = lookupIdentity(
         input,
         indexes,
         options.type ? { type: options.type } : {},
       )
+      return hit && SAFE_ID.test(hit.id) ? hit : null
     },
     getMeta: (hit) => lookupMeta(hit, meta),
     svgPath: (hit, variant) =>
