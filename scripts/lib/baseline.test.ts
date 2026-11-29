@@ -53,6 +53,36 @@ describe('readBaseline', () => {
     ).toBe('uncommitted')
   })
 
+  it('ignores commits made on the PR branch after it forked from origin/main', () => {
+    const fork = mkdtempSync(join(tmpdir(), 'baseline-fork-'))
+    const run = (...a: string[]) =>
+      execFileSync(
+        'git',
+        ['-C', fork, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a],
+        { stdio: 'ignore' },
+      )
+    try {
+      run('init', '-q')
+      mkdirSync(join(fork, 'assets'))
+      writeFileSync(join(fork, 'assets/old.json'), 'on main')
+      run('add', '.')
+      run('commit', '-qm', 'main')
+      run('update-ref', 'refs/remotes/origin/main', 'HEAD')
+      writeFileSync(join(fork, 'assets/new.json'), 'icon branch')
+      writeFileSync(join(fork, 'assets/old.json'), 'icon branch')
+      run('add', '.')
+      run('commit', '-qm', 'icon')
+      expect(
+        readBaseline(join(fork, 'assets/new.json'), { redirected: false }),
+      ).toBeUndefined()
+      expect(
+        readBaseline(join(fork, 'assets/old.json'), { redirected: false }),
+      ).toBe('on main')
+    } finally {
+      rmSync(fork, { recursive: true, force: true })
+    }
+  })
+
   it('reads the working tree outside a git work tree', () => {
     expect(readBaseline(join(plain, 'x.json'), { redirected: false })).toBe(
       'plain',

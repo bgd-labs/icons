@@ -1,7 +1,8 @@
 // The "before" state of an asset file, as `pnpm icon:add` judges create vs
-// update. It is the committed tree (`git show HEAD:<path>`), so a draft that
-// already ran once, leaving uncommitted files behind, is still a create when
-// run again. Outside a git work tree, or when the asset tree is redirected
+// update. It is the tree the PR branch forked from (merge-base of HEAD and
+// origin/main, or HEAD when there is no origin/main), so neither files an
+// earlier run left behind nor commits already on the PR branch turn a new
+// icon into an update when its draft is run again. Outside a git work tree, or when the asset tree is redirected
 // (ICONS_ASSETS_DIR), there is no HEAD to consult and the working tree is
 // the baseline.
 
@@ -23,9 +24,26 @@ function inWorkTree(dir: string): boolean {
   }
 }
 
-function fromHead(path: string): string | undefined {
+function git(dir: string, args: string[]): string {
+  return execFileSync('git', args, {
+    cwd: dir,
+    encoding: 'utf-8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim()
+}
+
+function baseRef(dir: string): string {
   try {
-    return execFileSync('git', ['show', `HEAD:./${basename(path)}`], {
+    return git(dir, ['merge-base', 'HEAD', 'origin/main'])
+  } catch {
+    return 'HEAD'
+  }
+}
+
+function fromBase(path: string): string | undefined {
+  try {
+    const ref = baseRef(dirname(path))
+    return execFileSync('git', ['show', `${ref}:./${basename(path)}`], {
       cwd: dirname(path),
       encoding: 'utf-8',
       maxBuffer: 16 * 1024 * 1024,
@@ -46,7 +64,7 @@ export function readBaseline(
     existsSync(dirname(path)) &&
     inWorkTree(dirname(path))
   ) {
-    return fromHead(path)
+    return fromBase(path)
   }
   return existsSync(path) ? readFileSync(path, 'utf-8') : undefined
 }

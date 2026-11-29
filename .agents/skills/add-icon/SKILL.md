@@ -15,7 +15,7 @@ Run from the repo root of a local session. Never push to `main`. Never invent or
 - **chain**: a network. Needs `name`, an explicit `id` (`^[a-z0-9]+$`), and `chainId`. Look the chain id up in `https://chainid.network/chains.json` or on chainlist.org. Testnet ids may go in `aliases` as numbers.
 - **brand**: a company or protocol logo that is neither of the above. Needs `name` and an explicit `id`.
 
-Check `assets/<type>s/` first. If the id exists in the committed tree, this is an update: use `--update`. Create versus update is decided by `git show HEAD:<path>`, never by files an earlier run left in the working tree, so a new icon stays a create however often you re-run its draft.
+Check `assets/<type>s/` on `origin/main` first. If the id exists there, this is an update: use `--update`. Create versus update is decided by the tree your branch forked from (`git merge-base HEAD origin/main`), never by files an earlier run left behind or commits already on the icon branch, so a new icon stays a create however often you re-run its draft.
 
 ## 2. Find a vector source
 
@@ -58,7 +58,7 @@ For `--update` the draft needs only `type`, `id`, `name` and `sources`. Every fi
 
 ## 4. Branch, then run the tool
 
-Branch from `origin/main`, not from whatever branch the session is on, so the PR carries only this icon. Do it before the tool runs: the tool judges create versus update against `HEAD`, so `HEAD` must be the branch the PR is cut from.
+Branch from `origin/main`, not from whatever branch the session is on, so the PR carries only this icon. The tool judges create versus update against the point where your branch forked from `origin/main`, so commits you add to the icon branch never turn the icon into an update.
 
 ```bash
 git fetch origin && git switch -c icon/<type>-<id> origin/main
@@ -77,7 +77,7 @@ It fits the visible artwork onto the 32x32 canvas, optimises it with the repo's 
 
 Open `.icon-previews/<type>-<id>.png` with an image reader and look at it. Light panel on the left, dark on the right. Top row is the full variant, bottom row the mono variant, each at 16, 32 and 64 px, enlarged without smoothing.
 
-- The mono is derived mechanically when the draft has no `mono`: dark and coloured shapes become `currentColor`, light (near-white) shapes become knockouts through a `<mask>`, respecting paint order. A white backing disc disappears and a white glyph on a coloured disc becomes a hole in it. Nothing is redrawn. The tool then renders both variants and refuses, with a message, a mono that paints the light and dark parts of the full art alike. So a result of `ok: true` already means the mono is not a flat blob.
+- The mono is derived mechanically when the draft has no `mono`: dark and coloured shapes become `currentColor`, light (near-white) shapes become knockouts through a `<mask>`, respecting paint order. A white backing disc disappears and a white glyph on a coloured disc becomes a hole in it. Nothing is redrawn. The tool then renders both variants and refuses, with a message, a mono that paints the light and dark parts of the full art alike. That check only catches a mono that is flattened almost entirely. It passes a mono that loses one of several light details, and it cannot tell a correct mono from its inverse, because existing monos use both polarities. So `ok: true` is not a review: compare the bottom row with the top row detail by detail.
 - `monoAutoDerived: true` still means a person should look at the bottom row. Gradients are averaged to one colour, strokes follow their fill, and very fine detail can vanish at 16px. If that happens, look for an official single-colour logo in the source kit and give it as `mono` in the draft, then re-run. Do not edit or select geometry from the full art to build a cutout yourself.
 - If the tool refuses with "no dark or coloured shapes", the full art is all light. Find a mono in the kit, or stop and report.
 - If the full variant is cropped, off-centre, or has a visible square behind a round mark, check the source canvas and try another source file.
