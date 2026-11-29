@@ -1,7 +1,6 @@
 // Pure mono-color helpers — zero dependencies, no fs, no SVGO, no DOM. Split
 // out of svg-optimizer.ts (which pulls in SVGO) so the same color checks run
-// in three places byte-for-byte: `pnpm validate` (CI), the submit endpoint,
-// and the showcase contribute route's live client-side feedback. Keep this
+// byte-for-byte in `pnpm validate` (CI) and `pnpm icon:add`. Keep this
 // file import-free so it bundles into the browser cleanly.
 
 // Attributes that carry a paint value. `color` is included because setting

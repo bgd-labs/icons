@@ -3,7 +3,6 @@ import { BackBar } from './BackBar'
 import { CodeBlock, InlineCode } from './CodeBlock'
 import { Footer } from './Footer'
 import { CONTRIBUTING_URL } from './links'
-import { href } from './router'
 
 const linkCls =
   'text-gray-900 font-medium underline underline-offset-2 hover:text-gray-600'
@@ -138,12 +137,9 @@ getMeta('wbnb')         // → resolves alias → bnb metadata`}</CodeBlock>
             <hr className="border-gray-100" />
 
             <P>
-              Contributing an icon? The quickest path is the{' '}
-              <a href={href({ name: 'contribute' })} className={linkCls}>
-                Contribute
-              </a>{' '}
-              page — drag-drop, opens a PR, no git. To work in the repo
-              directly, the steps below cover it; the authoritative guide is{' '}
+              Contributing an icon? Open a pull request. The steps below cover
+              the layout; the authoritative guide, including the{' '}
+              <InlineCode>pnpm icon:add</InlineCode> helper, is{' '}
               <a
                 href={CONTRIBUTING_URL}
                 target="_blank"
