@@ -11,7 +11,7 @@ import { Icon, IconProvider } from '../src/index'
 // way jsDelivr serves the npm tarball, and adds one icon the installed
 // package does not ship. Proves manifest + SVG fetching, decoding and
 // rendering work end to end with the real codec and real fetch.
-const CATALOGUE_DIR = resolve(__dirname, '../../core/catalogue')
+const CATALOGUE_DIR = resolve(__dirname, '../../core/catalogue/v1')
 const NEW_ID = 'zz-unreleased-token'
 const US = '\x1F'
 const RS = '\x1E'

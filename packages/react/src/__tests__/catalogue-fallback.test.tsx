@@ -343,7 +343,7 @@ describe('CatalogueFallback: requests are shared and cached', () => {
 })
 
 describe('CatalogueFallback: failures', () => {
-  it('manifest fetch failure renders the fallback; a later mount retries and succeeds', async () => {
+  it('a manifest outage heals in place: the mounted fallback renders once a backed-off retry succeeds', async () => {
     const mods = await loadFresh()
     const body = manifest({ token: [{ id: 'flaky', name: 'Flaky' }] })
     const fetchSpy = vi
@@ -353,33 +353,53 @@ describe('CatalogueFallback: failures', () => {
         url === MANIFEST_URL ? okJson(body) : okText(svg('0 0 70 70')),
       )
     vi.stubGlobal('fetch', fetchSpy)
+    vi.useFakeTimers()
 
     const a = renderFallback(mods, { value: 'flaky', fallback: FB })
-    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
-    await act(async () => {})
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    expect(manifestCalls(fetchSpy)).toBe(1)
     expect(a.container.querySelector('[data-testid="fb"]')).not.toBeNull()
-    a.unmount()
 
-    const b = renderFallback(mods, { value: 'flaky' })
-    await waitFor(() => expect(b.container.querySelector('svg')).not.toBeNull())
-    expect(b.container.querySelector('svg')!.getAttribute('viewBox')).toBe(
-      '0 0 70 70',
-    )
+    const b = renderFallback(mods, { value: 'flaky', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(29_000)
+    })
+    expect(manifestCalls(fetchSpy)).toBe(1)
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000)
+    })
     expect(manifestCalls(fetchSpy)).toBe(2)
+    for (const view of [a, b]) {
+      expect(view.container.querySelector('svg')?.getAttribute('viewBox')).toBe(
+        '0 0 70 70',
+      )
+    }
   })
 
-  it('a failed mount does not re-arm timers: no requests happen after it settles', async () => {
+  it('retries back off while a fallback waits, and stop once none is mounted', async () => {
     const mods = await loadFresh()
     const fetchSpy = vi.fn().mockRejectedValue(new Error('down'))
     vi.stubGlobal('fetch', fetchSpy)
-
-    renderFallback(mods, { value: 'x', fallback: FB })
-    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
     vi.useFakeTimers()
+
+    const view = renderFallback(mods, { value: 'x', fallback: FB })
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
     await act(async () => {
       await vi.advanceTimersByTimeAsync(5 * 60_000)
     })
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(fetchSpy).toHaveBeenCalledTimes(4)
+
+    view.unmount()
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60 * 60_000)
+    })
+    expect(fetchSpy).toHaveBeenCalledTimes(4)
   })
 
   it.each([
@@ -642,5 +662,39 @@ describe('Icon integration (lazy CatalogueFallback boundary)', () => {
         .querySelector('svg[aria-label="Brand New"]')!
         .getAttribute('viewBox'),
     ).toBe('0 0 55 55')
+  })
+})
+
+describe('CatalogueFallback: default CDN location', () => {
+  it('revalidates the ranged manifest and reads SVGs from the exact version it names', async () => {
+    vi.resetModules()
+    const { CatalogueFallback } = await import('../catalogue-fallback')
+    const { IconProvider } = await import('../icon-provider')
+    const { DEFAULT_CATALOGUE_BASE_URL, pinnedCatalogueBaseUrl } =
+      await import('../generated/catalogue-url')
+    const body = {
+      ...manifest({ token: [{ id: 'fresh', name: 'Fresh' }] }),
+      version: '0.9.1',
+    }
+    const fetchSpy = vi.fn(async (url: string, _init?: RequestInit) =>
+      url.endsWith('/manifest.json') ? okJson(body) : okText(svg()),
+    )
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const view = render(
+      <IconProvider enableFallback>
+        <CatalogueFallback value="fresh" />
+      </IconProvider>,
+    )
+    await waitFor(() =>
+      expect(view.container.querySelector('svg')).not.toBeNull(),
+    )
+
+    expect(fetchSpy.mock.calls.map((c) => c[0])).toEqual([
+      `${DEFAULT_CATALOGUE_BASE_URL}/manifest.json`,
+      `${pinnedCatalogueBaseUrl('0.9.1')}/tokens/fresh_full.svg`,
+    ])
+    expect(pinnedCatalogueBaseUrl('0.9.1')).toContain('@0.9.1/')
+    expect(fetchSpy.mock.calls[0][1]).toMatchObject({ cache: 'no-cache' })
   })
 })

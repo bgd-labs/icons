@@ -2,6 +2,10 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import type { ReactNode, SVGProps } from 'react'
 import { parseCatalogue } from '@bgd-labs/icons/catalogue'
 import type { Catalogue } from '@bgd-labs/icons/catalogue'
+import {
+  DEFAULT_CATALOGUE_BASE_URL,
+  pinnedCatalogueBaseUrl,
+} from './generated/catalogue-url'
 import { useIconConfig } from './icon-provider'
 import { svgTextToReact } from './svg-to-react'
 import type { SvgReactContent } from './svg-to-react'
@@ -119,41 +123,115 @@ function fetchSvg(url: string): Promise<string | null> {
   return pending
 }
 
-// One manifest per baseUrl for the whole page: every mounted fallback shares
-// this promise. A failed load (network, non-2xx, unparseable, unknown format)
-// is evicted so the next mount retries; success is kept for the page's life.
-// `loadedManifests` mirrors resolved promises so a remount can resolve and
-// read the SVG cache synchronously, with no flash of the placeholder.
-const manifestLoads = new Map<string, Promise<Catalogue | null>>()
-const loadedManifests = new Map<string, Catalogue>()
+// One manifest per baseUrl for the whole page, shared by every mounted
+// fallback. A failed load (network, non-2xx, unparseable, unknown format)
+// backs off exponentially instead of refetching on every remount. Fallbacks
+// that saw the failure wait in `waiters`; one shared timer retries while any
+// of them is mounted, and a success wakes them all, so a page that loaded
+// offline heals without remounting. A loaded catalogue is kept for the
+// page's life, so a remount resolves and reads the SVG cache synchronously.
+interface ManifestState {
+  catalogue?: Catalogue
+  pending?: Promise<Catalogue | null>
+  failures: number
+  retryAt: number
+  retryTimer?: ReturnType<typeof setTimeout>
+  waiters: Set<() => void>
+}
+
+const RETRY_BASE_MS = 30_000
+const RETRY_MAX_MS = 10 * 60_000
+const manifests = new Map<string, ManifestState>()
+
+function manifestState(baseUrl: string): ManifestState {
+  let state = manifests.get(baseUrl)
+  if (!state) {
+    state = { failures: 0, retryAt: 0, waiters: new Set() }
+    manifests.set(baseUrl, state)
+  }
+  return state
+}
+
+async function fetchManifest(baseUrl: string): Promise<Catalogue | null> {
+  const ac = new AbortController()
+  const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS)
+  try {
+    // The default URL is a semver range, which jsDelivr serves with a 7-day
+    // browser max-age. `no-cache` revalidates it by ETag on each page load,
+    // so a release reaches returning visitors within the CDN's edge TTL.
+    const res = await fetch(`${baseUrl}/manifest.json`, {
+      signal: ac.signal,
+      cache: 'no-cache',
+    })
+    if (!res.ok) return null
+    return parseCatalogue(await res.json())
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function scheduleRetry(baseUrl: string, state: ManifestState) {
+  if (state.retryTimer !== undefined || state.waiters.size === 0) return
+  state.retryTimer = setTimeout(
+    () => {
+      state.retryTimer = undefined
+      if (state.waiters.size > 0) void loadManifest(baseUrl)
+    },
+    Math.max(0, state.retryAt - Date.now()),
+  )
+}
 
 function loadManifest(baseUrl: string): Promise<Catalogue | null> {
-  const existing = manifestLoads.get(baseUrl)
-  if (existing) return existing
+  const state = manifestState(baseUrl)
+  if (state.catalogue) return Promise.resolve(state.catalogue)
+  if (state.pending) return state.pending
+  if (Date.now() < state.retryAt) return Promise.resolve(null)
 
-  const load = (async () => {
-    const ac = new AbortController()
-    const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS)
-    try {
-      const res = await fetch(`${baseUrl}/manifest.json`, {
-        signal: ac.signal,
-      })
-      if (!res.ok) return null
-      const catalogue = parseCatalogue(await res.json())
-      if (catalogue) loadedManifests.set(baseUrl, catalogue)
-      return catalogue
-    } catch {
-      return null
-    } finally {
-      clearTimeout(timer)
+  state.pending = fetchManifest(baseUrl).then((catalogue) => {
+    state.pending = undefined
+    if (catalogue) {
+      state.catalogue = catalogue
+      state.failures = 0
+      const waiters = [...state.waiters]
+      state.waiters.clear()
+      for (const wake of waiters) wake()
+    } else {
+      state.failures += 1
+      state.retryAt =
+        Date.now() +
+        Math.min(RETRY_BASE_MS * 2 ** (state.failures - 1), RETRY_MAX_MS)
+      scheduleRetry(baseUrl, state)
     }
-  })().then((catalogue) => {
-    if (!catalogue) manifestLoads.delete(baseUrl)
     return catalogue
   })
+  return state.pending
+}
 
-  manifestLoads.set(baseUrl, load)
-  return load
+function waitForManifest(baseUrl: string, wake: () => void): () => void {
+  const state = manifestState(baseUrl)
+  state.waiters.add(wake)
+  scheduleRetry(baseUrl, state)
+  return () => {
+    state.waiters.delete(wake)
+    if (state.waiters.size === 0 && state.retryTimer !== undefined) {
+      clearTimeout(state.retryTimer)
+      state.retryTimer = undefined
+    }
+  }
+}
+
+// On the default (ranged) URL, SVGs are read from the exact version the
+// manifest names: immutable, cached for a year, and guaranteed to be the art
+// that manifest was published with. A custom baseUrl is used as given.
+const EXACT_VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/
+
+function svgBaseFor(baseUrl: string, catalogue: Catalogue): string {
+  return baseUrl === DEFAULT_CATALOGUE_BASE_URL &&
+    EXACT_VERSION.test(catalogue.version)
+    ? pinnedCatalogueBaseUrl(catalogue.version)
+    : baseUrl
 }
 
 interface Target {
@@ -173,7 +251,7 @@ function targetFor(
   const hit = catalogue.resolve(value, type ? { type } : {})
   if (!hit) return null
   return {
-    url: `${baseUrl}/${catalogue.svgPath(hit, variant)}`,
+    url: `${svgBaseFor(baseUrl, catalogue)}/${catalogue.svgPath(hit, variant)}`,
     name: catalogue.getMeta(hit)?.name,
   }
 }
@@ -226,7 +304,7 @@ export function CatalogueFallback({
   const idPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const requestKey = `${baseUrl}|${iconType ?? 'auto'}|${value}|${variant}`
 
-  const loaded = loadedManifests.get(baseUrl)
+  const loaded = manifests.get(baseUrl)?.catalogue
   const initial = useMemo(
     () =>
       cachedState(
@@ -241,14 +319,25 @@ export function CatalogueFallback({
   }))
   const current =
     state.key === requestKey ? state : { key: requestKey, ...initial }
+  // Bumped when a manifest that had failed finally loads, to re-run the
+  // effect below for fallbacks mounted during the outage.
+  const [wakeups, setWakeups] = useState(0)
 
   useEffect(() => {
     if (current.content) return
 
     let cancelled = false
+    let stopWaiting: (() => void) | undefined
     loadManifest(baseUrl)
       .then(async (catalogue) => {
-        if (!catalogue) return null
+        if (!catalogue) {
+          if (!cancelled) {
+            stopWaiting = waitForManifest(baseUrl, () =>
+              setWakeups((n) => n + 1),
+            )
+          }
+          return null
+        }
         const target = targetFor(catalogue, baseUrl, value, iconType, variant)
         if (!target) return null
         const text = await fetchSvg(target.url)
@@ -271,8 +360,18 @@ export function CatalogueFallback({
 
     return () => {
       cancelled = true
+      stopWaiting?.()
     }
-  }, [current.content, baseUrl, value, iconType, variant, idPrefix, requestKey])
+  }, [
+    current.content,
+    baseUrl,
+    value,
+    iconType,
+    variant,
+    idPrefix,
+    requestKey,
+    wakeups,
+  ])
 
   if (!current.content) return <>{fallback ?? null}</>
 
