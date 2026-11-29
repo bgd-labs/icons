@@ -102,4 +102,32 @@ describe('parseDraft', () => {
   it('rejects non-objects', () => {
     expect(errorsOf(null)).toEqual(['draft must be a JSON object'])
   })
+
+  describe('on --update', () => {
+    it('accepts a draft without full', () => {
+      const { full: _full, ...noFull } = base
+      expect(parseDraft(noFull).ok).toBe(false)
+      expect(parseDraft(noFull, { update: true }).ok).toBe(true)
+    })
+
+    it('accepts an explicit-id token without a symbol', () => {
+      const { symbol: _symbol, full: _full, ...rest } = base
+      expect(parseDraft({ ...rest, id: 'ex' }, { update: true }).ok).toBe(true)
+      expect(parseDraft({ ...rest, id: 'ex' }).ok).toBe(false)
+    })
+
+    it('allows deriveMono only on update and not with mono', () => {
+      expect(errorsOf({ ...base, deriveMono: true }).join()).toMatch(
+        /only valid with --update/,
+      )
+      expect(
+        parseDraft({ ...base, deriveMono: true }, { update: true }).ok,
+      ).toBe(true)
+      const r = parseDraft(
+        { ...base, deriveMono: true, mono: 'm.svg' },
+        { update: true },
+      )
+      expect(r.ok ? [] : r.errors.join()).toMatch(/mutually exclusive/)
+    })
+  })
 })

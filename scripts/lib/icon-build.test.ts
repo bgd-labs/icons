@@ -26,15 +26,21 @@ const catalogue: MetaCatalogue = {
 const SOURCE =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" fill="#fff"/><path fill="#336699" d="M8 4h48v24H8z"/></svg>'
 
-function draft(over: Record<string, unknown> = {}): ParsedDraft {
-  const r = parseDraft({
-    type: 'token',
-    name: 'Example Coin',
-    symbol: 'EXC',
-    full: 'x.svg',
-    sources: [{ url: 'https://example.com/kit' }],
-    ...over,
-  })
+function draft(
+  over: Record<string, unknown> = {},
+  update = false,
+): ParsedDraft {
+  const r = parseDraft(
+    {
+      type: 'token',
+      name: 'Example Coin',
+      symbol: 'EXC',
+      full: 'x.svg',
+      sources: [{ url: 'https://example.com/kit' }],
+      ...over,
+    },
+    { update },
+  )
   if (!r.ok) throw new Error(r.errors.join())
   return r.value
 }
@@ -53,6 +59,11 @@ function built(over: Partial<BuildInput> = {}) {
   if (!r.ok) throw new Error(r.errors.join('; '))
   return r.built
 }
+
+const EXISTING_FULL =
+  '<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="16" fill="#369"/></svg>'
+const EXISTING_MONO =
+  '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M16 0a16 16 0 1 0 0 32 16 16 0 0 0 0-32m0 8 8 8-8 8-8-8z"/></svg>'
 
 describe('checkCollisions', () => {
   it('refuses an existing triplet unless updating', () => {
@@ -93,6 +104,71 @@ describe('checkCollisions', () => {
     const c = checkCollisions(d, catalogue, false, false)
     expect(c.crossType).toBe(true)
     expect(c.warnings.join()).toMatch(/also exists as/)
+  })
+})
+
+describe('--update keeps what the draft omits', () => {
+  const arb = (over: Record<string, unknown> = {}) =>
+    built({
+      draft: draft(
+        {
+          type: 'chain',
+          id: 'arb',
+          symbol: undefined,
+          name: 'Arbitrum One',
+          full: undefined,
+          ...over,
+        },
+        true,
+      ),
+      fullSource: undefined,
+      update: true,
+      committed: true,
+      existingFull: EXISTING_FULL,
+      existingMono: EXISTING_MONO,
+      existingMeta: {
+        name: 'Arbitrum',
+        chainId: 42161,
+        crossType: true,
+        brandColor: '#9dcced',
+        aliases: [421613, 421614],
+        bundle: true,
+      },
+    })
+
+  it('a rename-only update keeps chainId, colour, aliases, bundle and both SVGs', () => {
+    const b = arb()
+    expect(b.metadata).toEqual({
+      name: 'Arbitrum One',
+      chainId: 42161,
+      crossType: true,
+      brandColor: '#9dcced',
+      aliases: [421613, 421614],
+      bundle: true,
+    })
+    expect(b.fullSvg).toBe(EXISTING_FULL)
+    expect(b.monoSvg).toBe(EXISTING_MONO)
+    expect(b.monoAutoDerived).toBe(false)
+  })
+
+  it('keeps the hand-made mono when only the full art is replaced', () => {
+    const b = built({
+      draft: draft({ symbol: 'USDC', name: 'USD Coin' }, true),
+      update: true,
+      committed: true,
+      existingFull: EXISTING_FULL,
+      existingMono: EXISTING_MONO,
+      existingMeta: { symbol: 'USDC', name: 'USD Coin' },
+    })
+    expect(b.monoSvg).toBe(EXISTING_MONO)
+    expect(b.warnings.join()).toMatch(/existing mono was kept/)
+  })
+
+  it('re-derives the mono only when asked', () => {
+    const b = arb({ deriveMono: true })
+    expect(b.monoAutoDerived).toBe(true)
+    expect(b.monoSvg).not.toBe(EXISTING_MONO)
+    expect(b.monoSvg).toContain('currentColor')
   })
 })
 
@@ -183,6 +259,9 @@ describe('buildIcon', () => {
       draft: draft({ symbol: 'USDC', name: 'USD Coin' }),
       update: true,
       committed: true,
+      fullSource: undefined,
+      existingFull: EXISTING_FULL,
+      existingMono: EXISTING_MONO,
       existingMeta: {
         symbol: 'USDC',
         name: 'USD Coin',

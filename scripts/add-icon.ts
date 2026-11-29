@@ -123,7 +123,7 @@ async function run(draftPath: string, update: boolean) {
       `Draft is not valid JSON: ${e instanceof Error ? e.message : String(e)}`,
     )
   }
-  const parsed = parseDraft(raw)
+  const parsed = parseDraft(raw, { update })
   if (!parsed.ok) return { ok: false as const, errors: parsed.errors }
   const draft: ParsedDraft = parsed.value
 
@@ -132,16 +132,20 @@ async function run(draftPath: string, update: boolean) {
     assetDir(assetDirFor(draft.type)),
     `${draft.id}.json`,
   )
-  const baselineMeta = readBaseline(metaPath, {
-    redirected: !!process.env.ICONS_ASSETS_DIR,
-  })
+  const baseline = (file: string) =>
+    readBaseline(resolve(dirname(metaPath), file), {
+      redirected: !!process.env.ICONS_ASSETS_DIR,
+    })
+  const baselineMeta = baseline(`${draft.id}.json`)
   const result = buildIcon({
     draft,
-    fullSource: readSource(draftDir, draft.full, 'full'),
+    fullSource: draft.full && readSource(draftDir, draft.full, 'full'),
     monoSource: draft.mono && readSource(draftDir, draft.mono, 'mono'),
     catalogue: loadMetaCatalogue(),
     update,
     committed: baselineMeta !== undefined,
+    existingFull: baseline(`${draft.id}_full.svg`),
+    existingMono: baseline(`${draft.id}_mono.svg`),
     existingMeta: baselineMeta && JSON.parse(baselineMeta),
   })
   if (!result.ok) return result
