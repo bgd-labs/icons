@@ -107,10 +107,6 @@ export interface Fitted {
   rescaled: boolean
 }
 
-export function fitToCanvas(svg: string): string {
-  return fitWithReport(svg).svg
-}
-
 export function fitWithReport(svg: string): Fitted {
   for (const [tag, what] of REJECTED) {
     if (new RegExp(`<${tag}[\\s/>]`, 'i').test(svg)) {
@@ -149,7 +145,7 @@ export function fitWithReport(svg: string): Fitted {
 
 /**
  * Drop a backing rect that fills the SOURCE canvas. Must run before
- * fitToCanvas: afterwards the rect is no longer 32x32 and the repo's
+ * fitWithReport: afterwards the rect is no longer 32x32 and the repo's
  * dropFullCanvasBackgrounds cannot recognise it. Returns the input
  * unchanged when there is none.
  */
