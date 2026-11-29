@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import manifestJson from '../../catalogue/manifest.json'
+import manifestJson from '../../catalogue/v1/manifest.json'
 import pkg from '../../package.json'
 import { parseCatalogue } from '../catalogue'
 import { META } from '../generated/meta'
@@ -74,6 +74,17 @@ describe('parseCatalogue: real manifest', () => {
       catalogue.resolve('eth', { type: 'tokens' as unknown as 'token' }),
     ).toBeNull()
   })
+
+  it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty'])(
+    'misses the Object.prototype key %s',
+    (key) => {
+      expect(catalogue.resolve(key)).toBeNull()
+      expect(catalogue.resolve(key, { type: 'token' })).toBeNull()
+      expect(
+        catalogue.resolve('eth', { type: key as unknown as 'token' }),
+      ).toBeNull()
+    },
+  )
 })
 
 describe('parseCatalogue: boundary', () => {

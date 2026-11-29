@@ -59,22 +59,31 @@ import { IconProvider } from '@bgd-labs/icons-react'
 </IconProvider>
 ```
 
-| Prop             | Type      | Default                                                          | Description                                       |
-| ---------------- | --------- | ---------------------------------------------------------------- | ------------------------------------------------- |
-| `enableFallback` | `boolean` | `false`                                                          | Resolve unknown values through the catalogue      |
-| `baseUrl`        | `string`  | `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue` | Root of a catalogue (`manifest.json` + `*/*.svg`) |
+| Prop             | Type      | Default                                                             | Description                                       |
+| ---------------- | --------- | ------------------------------------------------------------------- | ------------------------------------------------- |
+| `enableFallback` | `boolean` | `false`                                                             | Resolve unknown values through the catalogue      |
+| `baseUrl`        | `string`  | `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue/v1` | Root of a catalogue (`manifest.json` + `*/*.svg`) |
 
 When `enableFallback` is on and a value is not in your installed package,
 the provider loads `${baseUrl}/manifest.json` once, resolves the value
 against it (ids, symbols, numeric chain ids and aliases, same rules as the
 bundled resolver), and fetches that one SVG. A value the manifest does not
 know renders the placeholder with no SVG request. Fetched SVGs are
-sanitized before rendering.
+sanitized before rendering. On the default `baseUrl`, SVGs are read from the
+exact release that published the manifest, so the art always matches it and
+is cached as immutable.
+
+If the manifest cannot be loaded, the placeholder stays up and one shared
+retry runs after 30 seconds, backing off to at most every 10 minutes while
+any fallback is mounted. When a retry succeeds, every waiting icon renders
+in place.
 
 The default `baseUrl` follows the latest release inside your installed major
-version, so new symbols and assets appear without an app release. To freeze
-it, pin an exact version:
-`baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.6.3/catalogue"`.
+version, so new symbols and assets appear without an app release. The
+manifest is revalidated on each page load, so a release reaches returning
+visitors within jsDelivr's edge cache time (12 hours at the time of
+writing). To freeze it, pin an exact version:
+`baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.6.3/catalogue/v1"`.
 
 > **Breaking (0.x):** `IconProvider` no longer takes `branch`, and `baseUrl`
 > now points at a catalogue root rather than a GitHub raw URL.

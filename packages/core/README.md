@@ -56,15 +56,15 @@ root, so `import { resolve } from '@bgd-labs/icons'` works too.
 
 ## Catalogue
 
-The package also publishes `catalogue/manifest.json` and every SVG under
-`catalogue/{tokens,chains,brands}/`, which is what the React runtime
+The package also publishes `catalogue/v1/manifest.json` and every SVG under
+`catalogue/v1/{tokens,chains,brands}/`, which is what the React runtime
 fallback reads from jsDelivr. `@bgd-labs/icons/catalogue` decodes a manifest
 you fetched yourself with the same resolver rules as the bundled one:
 
 ```ts
 import { parseCatalogue } from '@bgd-labs/icons/catalogue'
 
-const url = 'https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0/catalogue'
+const url = 'https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0/catalogue/v1'
 const res = await fetch(`${url}/manifest.json`)
 const catalogue = parseCatalogue(await res.json())
 const hit = catalogue?.resolve('wbnb') // { id: 'bnb', type: 'token' }
@@ -75,6 +75,8 @@ if (catalogue && hit) {
 ```
 
 `parseCatalogue` returns `null` for anything that is not a format 1 manifest.
+The format is also in the path, so a future `catalogue/v2/` ships beside
+`v1/` and older readers keep working.
 
 ## Metadata
 

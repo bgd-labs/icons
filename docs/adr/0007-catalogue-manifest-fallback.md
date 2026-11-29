@@ -23,12 +23,12 @@ file with that name existed. Three things were wrong with that:
    per URL.
 
 The fallback now reads a catalogue published with the core package. The
-build writes `packages/core/catalogue/manifest.json` (format 1) and every
-SVG under `catalogue/{tokens,chains,brands}/`. The manifest carries the
+build writes `packages/core/catalogue/v1/manifest.json` (format 1) and
+every SVG under `catalogue/v1/{tokens,chains,brands}/`. The manifest carries the
 same string tables `generate` already emits into
 `src/generated/{meta,aliases}.ts` and decodes with the same codec, so
 there is one format. It is fetched from jsDelivr, which serves the npm
-tarball: by default `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue`,
+tarball: by default `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue/v1`,
 with `<major>` derived from the core package version at generate time.
 
 `@bgd-labs/icons/catalogue` exports `parseCatalogue(raw)`, which validates
@@ -47,7 +47,7 @@ renders the placeholder with zero SVG requests.
   whatever is on `main`.
 - Default content tracks the latest release inside the major. An app that
   wants the fallback frozen sets
-  `baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.6.3/catalogue"`.
+  `baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.6.3/catalogue/v1"`.
   `baseUrl` may also point at any host serving the same layout.
 - `IconProvider` loses `branch` and its dev warning. This is a breaking
   change in a 0.x package.
@@ -55,14 +55,26 @@ renders the placeholder with zero SVG requests.
   `cdn.jsdelivr.net`; apps with a CSP must allow that origin (or their
   own `baseUrl`) in `connect-src`. Requests still reveal viewed-asset
   metadata to the host, and the fallback stays off by default.
-- Request count per page is bounded: one manifest fetch per `baseUrl`
-  (shared; a failed load is retried by a later mount, never by a timer)
-  plus at most one SVG fetch per resolved icon and variant. The manifest
+- Request count per page is bounded: one manifest fetch per `baseUrl`,
+  shared by every fallback, plus at most one SVG fetch per resolved icon
+  and variant. A failed manifest load is retried by one shared timer with
+  exponential backoff (30 s doubling to a 10 min cap) while any fallback
+  is mounted, and a success re-renders every waiting fallback.
+- The ranged manifest is fetched with `cache: 'no-cache'`: jsDelivr gives
+  range URLs a 7-day browser max-age but a 12-hour edge TTL and an ETag,
+  so revalidation keeps returning visitors within half a day of a release.
+  On the default URL, SVGs come from the exact version the manifest names,
+  which jsDelivr serves as immutable for a year, so a fresh manifest never
+  pairs with stale art. The manifest
   is about 12 kB raw and 3.3 kB brotli at 169 assets.
 - A manifest id is used as a URL path segment, so `parseCatalogue` treats
   an id that is not a plain filename as a miss. A hostile or corrupt
   manifest cannot steer the fallback to another path on the host.
 - Fetched SVGs still pass through the single sanitizer (ADR-0006).
-- The manifest `format` is the compatibility switch. A future format bump
-  makes older clients treat the new manifest as absent, so they show the
-  placeholder instead of mis-decoding.
+- The manifest `format` is the compatibility switch, and it is in the path
+  as well as the field. A future v2 ships under `catalogue/v2/` beside v1,
+  so installed v1 readers keep a working fallback after the bump; a v1
+  reader that is handed anything else treats it as absent rather than
+  mis-decoding.
+- Object.prototype keys (`constructor`, `__proto__`) miss in both the
+  bundled resolver and the catalogue: lookups check own properties.
