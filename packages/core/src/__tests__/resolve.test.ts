@@ -144,3 +144,15 @@ describe('typed resolvers', () => {
     expect(resolveBrand('eth')).toBeNull()
   })
 })
+
+describe('resolve: Object.prototype keys', () => {
+  it.each(['constructor', '__proto__', 'toString', 'valueOf'])(
+    '%s misses in every lookup mode',
+    (key) => {
+      expect(resolve(key)).toBeNull()
+      expect(resolveToken(key)).toBeNull()
+      expect(resolveOrCandidate(key).matched).toBe(false)
+      expect(resolve('eth', { type: key as unknown as 'token' })).toBeNull()
+    },
+  )
+})
