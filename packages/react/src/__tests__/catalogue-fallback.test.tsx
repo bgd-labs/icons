@@ -39,17 +39,14 @@ interface Entry {
   chainId?: number
 }
 
-function manifest(
-  entries: { token?: Entry[]; chain?: Entry[]; brand?: Entry[] },
-  overrides: Record<string, unknown> = {},
-) {
+function manifest(entries: {
+  token?: Entry[]
+  chain?: Entry[]
+  brand?: Entry[]
+}) {
   const meta = (list: Entry[] = []) =>
     list
-      .map((e) =>
-        [e.id, e.name, '', '', '', e.chainId === undefined ? '' : e.chainId]
-          .join(US)
-          .replace(/\x1F+$/, ''),
-      )
+      .map((e) => [e.id, e.name, '', '', '', e.chainId ?? ''].join(US))
       .join(RS)
   const aliases = (list: Entry[] = []) =>
     list
@@ -74,7 +71,6 @@ function manifest(
       chain: aliases(entries.chain),
       brand: aliases(entries.brand),
     },
-    ...overrides,
   }
 }
 

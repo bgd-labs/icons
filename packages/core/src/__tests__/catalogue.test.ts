@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
-import { resolve as resolvePath } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import manifestJson from '../../catalogue/manifest.json'
+import pkg from '../../package.json'
 import { parseCatalogue } from '../catalogue'
 import { META } from '../generated/meta'
 import { resolve } from '../resolve'
@@ -8,20 +8,11 @@ import { resolve } from '../resolve'
 // The manifest is produced by `pnpm generate` (a build dependency of every
 // test run via turbo); reading the real file proves the published artifact
 // round-trips, not a hand-built fixture.
-const raw: unknown = JSON.parse(
-  readFileSync(
-    resolvePath(__dirname, '../../catalogue/manifest.json'),
-    'utf-8',
-  ),
-)
-const catalogue = parseCatalogue(raw)!
+const catalogue = parseCatalogue(manifestJson)!
 
 describe('parseCatalogue: real manifest', () => {
   it('parses and carries the package version', () => {
     expect(catalogue).not.toBeNull()
-    const pkg = JSON.parse(
-      readFileSync(resolvePath(__dirname, '../../package.json'), 'utf-8'),
-    ) as { version: string }
     expect(catalogue.version).toBe(pkg.version)
   })
 

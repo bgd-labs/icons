@@ -1,0 +1,15 @@
+{
+  // Typecheck-only config for integration/ tests that need Node APIs (a real
+  // HTTP server). The main tsconfig stays Node-free: src/env.d.ts declares a
+  // minimal `process`, which would clash with @types/node, so that file is
+  // excluded here and Node's own declaration takes over.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["src", "integration"],
+  "exclude": ["src/env.d.ts"]
+}
