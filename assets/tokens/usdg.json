@@ -5,11 +5,18 @@
   "addresses": {
     "1": [
       "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
-      { "address": "0x7c0477d085ecb607cf8429f3ec91ae5e1e460f4f", "frame": "a" }
+      { "address": "0x7c0477d085ecb607cf8429f3ec91ae5e1e460f4f", "frame": "a" },
+      { "address": "0x2df6dfbd281f127a3690c87e4572076778a9eda5", "frame": "wa" }
+    ],
+    "196": [
+      "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+      { "address": "0x228765a3c18065c923f23a0ccb6c7cefb3ea2223", "frame": "a" },
+      { "address": "0x97e7620a3229b3dac7049c537b0e29da2d1021e1", "frame": "wa" }
     ],
     "57073": [
       "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
-      { "address": "0x4cd13ce4edbb5523fd4849252b5f1bf215129d10", "frame": "a" }
+      { "address": "0x4cd13ce4edbb5523fd4849252b5f1bf215129d10", "frame": "a" },
+      { "address": "0x60bb682cf04986897d3b2d8ca1dedfd88afcdfbe", "frame": "wa" }
     ]
   }
 }

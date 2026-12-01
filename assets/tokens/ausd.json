@@ -3,6 +3,11 @@
   "name": "Agora Dollar",
   "brandColor": "#989259",
   "addresses": {
+    "143": [
+      "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+      { "address": "0xdebfedf35faed5d1664e553545e144c02227a2ec", "frame": "a" },
+      { "address": "0x9e1acc5bfbf34e2e579763ce14042d957719fe76", "frame": "wa" }
+    ],
     "43114": [
       "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
       { "address": "0x724dc807b04555b71ed48a6896b6f41593b8c637", "frame": "a" },

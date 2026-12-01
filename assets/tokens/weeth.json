@@ -10,6 +10,11 @@
       { "address": "0xbe1f842e7e0afd2c2322aae5d34ba899544b29db", "frame": "a" },
       { "address": "0x867b0cdc4b39a19945e616c29639b0390b39db3b", "frame": "wa" }
     ],
+    "143": [
+      "0xa3d68b74bf0528fdd07263c60d6488749044914b",
+      { "address": "0x4fae5e2d191e012f503de53023b0710f554fcff0", "frame": "a" },
+      { "address": "0xcdc050015042701f6b3af3b87990945d415fa657", "frame": "wa" }
+    ],
     "324": [
       "0xc1fa6e2e8667d9be0ca938a54c7e0285e9df924a",
       { "address": "0xe818a67ee5c0531afaa31aa6e20bcac36227a641", "frame": "a" }
@@ -35,7 +40,8 @@
     ],
     "57073": [
       "0xa3d68b74bf0528fdd07263c60d6488749044914b",
-      { "address": "0x7789888e302bc3288a78a182efe6dfe91da756ec", "frame": "a" }
+      { "address": "0x7789888e302bc3288a78a182efe6dfe91da756ec", "frame": "a" },
+      { "address": "0xe017e2755c79f7ea23bfedaaddf6816030a9783f", "frame": "wa" }
     ],
     "59144": [
       "0x1bf74c010e6320bab11e2e5a532b5ac15e0b8aa6",

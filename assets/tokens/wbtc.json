@@ -11,6 +11,10 @@
       { "address": "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8", "frame": "a" },
       { "address": "0x9ff58f4ffb29fa2266ab25e75e2a8b3503311656", "frame": "a" },
       { "address": "0xe6d6e7da65a2c18109ff56b7cbbdc7b706fc13f8", "frame": "a" },
+      {
+        "address": "0x2a5d51e22a8010701674e0c3d45e9acf7b9c8a62",
+        "frame": "wa"
+      },
       { "address": "0xb07e357cc262e92eee03d8b81464d596b258ea7a", "frame": "wa" }
     ],
     "10": [

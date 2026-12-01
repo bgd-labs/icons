@@ -10,6 +10,11 @@
       { "address": "0xc2015641564a5914a17cb9a92ec8d8fecfa8f2d0", "frame": "a" },
       { "address": "0x54d612b000697bd8b0094889d7d6a92ba0bf2dea", "frame": "wa" }
     ],
+    "143": [
+      "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+      { "address": "0xcd11405d4a15a825b46254c42f5b5cd8c2edae09", "frame": "a" },
+      { "address": "0x4ec854a6fdf52eb64f8cabf87fafd3b1f1743a00", "frame": "wa" }
+    ],
     "324": [
       "0xad17da2f6ac76746ef261e835c50b2651ce36da8",
       { "address": "0xf3c9d58b76ac6ee6811520021e9a9318c49e4cfa", "frame": "a" }
@@ -26,6 +31,11 @@
     "43114": [
       "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
       { "address": "0x44705f578135cc5d703b4c9c122528c73eb87145", "frame": "a" }
+    ],
+    "57073": [
+      "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+      { "address": "0x24c1fac3447c45137e5f1c2c54fe9ed3f1edea61", "frame": "a" },
+      { "address": "0xf0243635e888e1c6a279189aaeffe0b622b71d35", "frame": "wa" }
     ]
   }
 }

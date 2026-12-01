@@ -50,6 +50,11 @@
       { "address": "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8", "frame": "a" },
       { "address": "0xb3d5af0a52a35692d3fcbe37669b3b8c31ddde7d", "frame": "wa" }
     ],
+    "143": [
+      "0xee8c0e9f1bffb4eb878d8f15f368a02a35481242",
+      { "address": "0x4377b53aaa8b8e3ff7aa2843832caf004f5cb8b6", "frame": "a" },
+      { "address": "0x967d427ef0eb4aeb7a1b523a98b04061f094276b", "frame": "wa" }
+    ],
     "146": [
       "0x50c42deacd8fc9773493ed674b675be577f2634b",
       { "address": "0xe18ab82c81e7eecff32b8a82b1b7d2d23f1ece96", "frame": "a" },
@@ -70,7 +75,8 @@
     ],
     "4326": [
       "0x4200000000000000000000000000000000000006",
-      { "address": "0xa31e6b433382062e8a1da41485f7b234d97c3f4d", "frame": "a" }
+      { "address": "0xa31e6b433382062e8a1da41485f7b234d97c3f4d", "frame": "a" },
+      { "address": "0x72e831e28ba5a6d55eb752981d0426b411e4dbbf", "frame": "wa" }
     ],
     "5000": [
       "0xdeaddeaddeaddeaddeaddeaddeaddeaddead1111",
@@ -115,7 +121,8 @@
     ],
     "57073": [
       "0x4200000000000000000000000000000000000006",
-      { "address": "0x2b35ef056728baffac103e3b81cb029788006ef9", "frame": "a" }
+      { "address": "0x2b35ef056728baffac103e3b81cb029788006ef9", "frame": "a" },
+      { "address": "0xcc77859570c782b842ce58cecb3cf2d84b76b367", "frame": "wa" }
     ],
     "59144": [
       "0xe5d7c2a44ffddf6b295a15c148167daaaf5cf34f",

@@ -3,6 +3,10 @@
   "name": "Bitcoin BEP2",
   "brandColor": "#2151f5",
   "addresses": {
+    "1": [
+      "0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072",
+      { "address": "0x12b70410d60f926558245f769059ea3fc7a7353e", "frame": "a" }
+    ],
     "56": [
       "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
       { "address": "0x56a7ddc4e848ebf43845854205ad71d5d5f72d3d", "frame": "a" },
@@ -10,7 +14,8 @@
     ],
     "4326": [
       "0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072",
-      { "address": "0x0889d59ea7178ee5b71da01949a5cb42aafbe337", "frame": "a" }
+      { "address": "0x0889d59ea7178ee5b71da01949a5cb42aafbe337", "frame": "a" },
+      { "address": "0x3fbe2d59f93ad0e54077861e810b2868c544c333", "frame": "wa" }
     ],
     "43114": [
       "0x152b9d0fdc40c096757f570a51e494bd4b943e50",

@@ -24,7 +24,8 @@
     ],
     "57073": [
       "0x2416092f143378750bb29b79ed961ab195cceea5",
-      { "address": "0xd596b3c15e28795aabf0481daa0ff4ebaa42c5f2", "frame": "a" }
+      { "address": "0xd596b3c15e28795aabf0481daa0ff4ebaa42c5f2", "frame": "a" },
+      { "address": "0xfcf4c905dab903b7a602e57e2a399ae733cbe0d1", "frame": "wa" }
     ],
     "59144": [
       "0x2416092f143378750bb29b79ed961ab195cceea5",
