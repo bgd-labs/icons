@@ -2,6 +2,7 @@
   "symbol": "cbBTC",
   "name": "Coinbase Wrapped BTC",
   "brandColor": "#f7931a",
+  "bundle": true,
   "addresses": {
     "1": [
       "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
