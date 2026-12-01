@@ -1,0 +1,13 @@
+{
+  "symbol": "CELO",
+  "name": "Celo",
+  "crossType": true,
+  "brandColor": "#fcff52",
+  "addresses": {
+    "42220": [
+      "0x471ece3750da237f93b8e339c536989b8978a438",
+      { "address": "0xc3e77dc389537db1eec7c33b95cf3beeca71a209", "frame": "a" },
+      { "address": "0xfdf1911c72760cea0d06d368d44b38c61acf1b50", "frame": "wa" }
+    ]
+  }
+}
