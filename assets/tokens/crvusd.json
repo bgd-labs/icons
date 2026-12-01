@@ -1,5 +1,12 @@
 {
   "symbol": "crvUSD",
   "name": "Curve USD",
-  "brandColor": "#578650"
+  "brandColor": "#578650",
+  "addresses": {
+    "1": [
+      "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+      { "address": "0xb82fa9f31612989525992fcfbb09ab22eff5c85a", "frame": "a" },
+      { "address": "0x848107491e029afde0ac543779c7790382f15929", "frame": "wa" }
+    ]
+  }
 }

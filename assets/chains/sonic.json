@@ -1,5 +1,6 @@
 {
   "name": "Sonic",
   "chainId": 146,
-  "crossType": true
+  "crossType": true,
+  "aliases": [57054]
 }

@@ -1,5 +1,13 @@
 {
   "symbol": "wS",
   "name": "Wrapped Sonic",
-  "brandColor": "#141416"
+  "brandColor": "#141416",
+  "addresses": {
+    "146": [
+      "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      { "address": "0x6c5e14a212c1c3e4baf6f871ac9b1a969918c131", "frame": "a" },
+      { "address": "0x18b7b8695165290f2767bc63c36d3dfea4c0f9bb", "frame": "wa" }
+    ]
+  }
 }

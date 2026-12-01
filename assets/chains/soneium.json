@@ -1,4 +1,5 @@
 {
   "name": "Soneium",
-  "chainId": 1868
+  "chainId": 1868,
+  "aliases": [1946]
 }

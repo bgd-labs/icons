@@ -1,5 +1,16 @@
 {
   "symbol": "EURe",
   "name": "Monerium EURe",
-  "brandColor": "#0095d7"
+  "brandColor": "#0095d7",
+  "addresses": {
+    "100": [
+      "0xcb444e90d8198415266c6a2724b7900fb12fc56e",
+      { "address": "0xedbc7449a9b594ca4e053d9737ec5dc4cbccbfb2", "frame": "a" },
+      {
+        "address": "0x417bc5b940475203a18c2f320a5ba470d6c5e463",
+        "frame": "wa"
+      },
+      { "address": "0x8418d17640a74f1614ac3e1826f29e78714488a1", "frame": "wa" }
+    ]
+  }
 }

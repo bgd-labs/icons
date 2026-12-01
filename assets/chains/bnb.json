@@ -2,5 +2,6 @@
   "name": "BNB Smart Chain",
   "chainId": 56,
   "crossType": true,
-  "brandColor": "#f0b90b"
+  "brandColor": "#f0b90b",
+  "aliases": [97]
 }

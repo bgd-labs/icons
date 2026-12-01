@@ -1,5 +1,12 @@
 {
   "symbol": "syrupUSDC",
   "name": "Syrup USDC",
-  "brandColor": "#ea9460"
+  "brandColor": "#ea9460",
+  "addresses": {
+    "8453": [
+      "0x660975730059246a68521a3e2fbd4740173100f5",
+      { "address": "0xd7424238ccbe7b7198ab3cfe232e0271e22da7bd", "frame": "a" },
+      { "address": "0xad785bd1666c582fcab74088ce73bdf4c9da1f20", "frame": "wa" }
+    ]
+  }
 }

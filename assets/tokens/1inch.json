@@ -1,5 +1,13 @@
 {
   "symbol": "1INCH",
   "name": "1inch",
-  "brandColor": "#000000"
+  "brandColor": "#000000",
+  "addresses": {
+    "1": [
+      "0x111111111117dc0aa78b770fa6a738034120c302",
+      { "address": "0x71aef7b30728b9bb371578f36c5a1f1502a5723e", "frame": "a" },
+      { "address": "0xb29130cbcc3f791f077eade0266168e808e5151e", "frame": "a" },
+      { "address": "0xb490ff18e55b8881c9527fe7e358dd363780449f", "frame": "wa" }
+    ]
+  }
 }

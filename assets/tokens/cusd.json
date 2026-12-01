@@ -1,5 +1,11 @@
 {
   "symbol": "cUSD",
   "name": "Celo Dollar",
-  "brandColor": "#46c380"
+  "brandColor": "#46c380",
+  "addresses": {
+    "42220": [
+      "0x765de816845861e75a25fca122bb6898b8b1282a",
+      { "address": "0xbba98352628b0b0c4b40583f593ffcb630935a45", "frame": "a" }
+    ]
+  }
 }

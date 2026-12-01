@@ -1,5 +1,11 @@
 {
   "symbol": "RAI",
   "name": "Rai Reflex Index",
-  "brandColor": "#b2e5da"
+  "brandColor": "#b2e5da",
+  "addresses": {
+    "1": [
+      "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+      { "address": "0xc9bc48c72154ef3e5425641a3c747242112a46af", "frame": "a" }
+    ]
+  }
 }

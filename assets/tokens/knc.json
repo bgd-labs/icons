@@ -1,5 +1,13 @@
 {
   "symbol": "KNC",
   "name": "Kyber Network Crystal",
-  "brandColor": "#31cb9e"
+  "brandColor": "#31cb9e",
+  "addresses": {
+    "1": [
+      "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+      "0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202",
+      { "address": "0x39c6b3e42d6a679d7d776778fe880bc9487c2eda", "frame": "a" },
+      { "address": "0x5b502e3796385e1e9755d7043b9c945c3accec9c", "frame": "a" }
+    ]
+  }
 }

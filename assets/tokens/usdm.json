@@ -1,5 +1,11 @@
 {
   "symbol": "USDM",
   "name": "Mountain Protocol USD",
-  "brandColor": "#345941"
+  "brandColor": "#345941",
+  "addresses": {
+    "4326": [
+      "0xfafddbb3fc7688494971a79cc65dca3ef82079e7",
+      { "address": "0x5df82810cb4b8f3e0da3c031ccc9208ee9cf9500", "frame": "a" }
+    ]
+  }
 }

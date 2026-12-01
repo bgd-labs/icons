@@ -1,5 +1,25 @@
 {
   "symbol": "BTCB",
   "name": "Bitcoin BEP2",
-  "brandColor": "#2e50eb"
+  "brandColor": "#2e50eb",
+  "addresses": {
+    "56": [
+      "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
+      { "address": "0x56a7ddc4e848ebf43845854205ad71d5d5f72d3d", "frame": "a" },
+      { "address": "0x1f66b530084079d35478a069d9c4424f9c9c320c", "frame": "wa" }
+    ],
+    "4326": [
+      "0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072",
+      { "address": "0x0889d59ea7178ee5b71da01949a5cb42aafbe337", "frame": "a" }
+    ],
+    "43114": [
+      "0x152b9d0fdc40c096757f570a51e494bd4b943e50",
+      { "address": "0x8ffdf2de812095b1d19cb146e4c004587c0a0692", "frame": "a" },
+      {
+        "address": "0x2d324fd1ca86d90f61b0965d2db2f86d22ea4b74",
+        "frame": "wa"
+      },
+      { "address": "0x34d768cc830c32dcd743321c09a2a702651bf9a2", "frame": "wa" }
+    ]
+  }
 }

@@ -1,4 +1,5 @@
 {
   "name": "Celo",
-  "chainId": 42220
+  "chainId": 42220,
+  "aliases": [44787]
 }

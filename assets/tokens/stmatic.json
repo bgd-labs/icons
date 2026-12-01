@@ -1,5 +1,12 @@
 {
   "symbol": "stMATIC",
   "name": "Staked MATIC",
-  "brandColor": "#70d8fa"
+  "brandColor": "#70d8fa",
+  "addresses": {
+    "137": [
+      "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+      { "address": "0xea1132120ddcdda2f119e99fa7a27a0d036f7ac9", "frame": "a" },
+      { "address": "0x867a180b7060fdc27610dc9096e93534f638a315", "frame": "wa" }
+    ]
+  }
 }

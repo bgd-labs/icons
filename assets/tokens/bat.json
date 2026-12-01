@@ -1,5 +1,11 @@
 {
   "symbol": "BAT",
   "name": "Basic Attention Token",
-  "brandColor": "#ff5000"
+  "brandColor": "#ff5000",
+  "addresses": {
+    "1": [
+      "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+      { "address": "0x05ec93c0365baaeabf7aeffb0972ea7ecdd39cf1", "frame": "a" }
+    ]
+  }
 }

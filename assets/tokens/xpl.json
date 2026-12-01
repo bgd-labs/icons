@@ -1,5 +1,12 @@
 {
   "symbol": "XPL",
   "name": "Plasma",
-  "brandColor": "#202e29"
+  "brandColor": "#202e29",
+  "addresses": {
+    "9745": [
+      "0x6100e367285b01f48d07953803a2d8dca5d19873",
+      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      { "address": "0x5aa4bc74811d672da5308019da4779f673e60b47", "frame": "a" }
+    ]
+  }
 }

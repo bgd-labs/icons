@@ -1,5 +1,16 @@
 {
   "symbol": "sAVAX",
   "name": "BENQI Liquid Staked AVAX",
-  "brandColor": "#50afe7"
+  "brandColor": "#50afe7",
+  "addresses": {
+    "43114": [
+      "0x2b2c81e08f1af8835a78bb2a90ae924ace0ea4be",
+      { "address": "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff", "frame": "a" },
+      {
+        "address": "0x4f059ca8a2a5bf8895ee731f2e901ccb769fb95f",
+        "frame": "wa"
+      },
+      { "address": "0x7d0394f8898fba73836bf12bd606228887705895", "frame": "wa" }
+    ]
+  }
 }

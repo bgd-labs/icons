@@ -1,4 +1,5 @@
 {
   "name": "zkSync Era",
-  "chainId": 324
+  "chainId": 324,
+  "aliases": [300]
 }

@@ -1,5 +1,12 @@
 {
   "symbol": "osETH",
   "name": "Staked ETH",
-  "brandColor": "#8aa4f7"
+  "brandColor": "#8aa4f7",
+  "addresses": {
+    "1": [
+      "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+      { "address": "0x927709711794f3de5ddbf1d176bee2d55ba13c21", "frame": "a" },
+      { "address": "0xe5248968166206d14ab57345971e32facd839ada", "frame": "wa" }
+    ]
+  }
 }

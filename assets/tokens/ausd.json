@@ -1,5 +1,12 @@
 {
   "symbol": "AUSD",
   "name": "Agora Dollar",
-  "brandColor": "#989259"
+  "brandColor": "#989259",
+  "addresses": {
+    "43114": [
+      "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+      { "address": "0x724dc807b04555b71ed48a6896b6f41593b8c637", "frame": "a" },
+      { "address": "0x45cf39eeb437fa95bb9b52c0105254a6bd25d01e", "frame": "wa" }
+    ]
+  }
 }

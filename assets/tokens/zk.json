@@ -1,5 +1,11 @@
 {
   "symbol": "ZK",
   "name": "ZKsync",
-  "brandColor": "#000000"
+  "brandColor": "#000000",
+  "addresses": {
+    "324": [
+      "0x5a7d6b2f92c77fad6ccabd7ee0624e64907eaf3e",
+      { "address": "0xd6cd2c0fc55936498726cacc497832052a9b2d1b", "frame": "a" }
+    ]
+  }
 }

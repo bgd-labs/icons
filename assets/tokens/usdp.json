@@ -1,5 +1,11 @@
 {
   "symbol": "USDP",
   "name": "Pax Dollar",
-  "brandColor": "#b8d053"
+  "brandColor": "#b8d053",
+  "addresses": {
+    "1": [
+      "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+      { "address": "0x2e8f4bdbe3d47d7d7de490437aea9915d930f1a3", "frame": "a" }
+    ]
+  }
 }

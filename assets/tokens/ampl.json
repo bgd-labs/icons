@@ -1,5 +1,11 @@
 {
   "symbol": "AMPL",
   "name": "Ampleforth",
-  "brandColor": "#383d51"
+  "brandColor": "#383d51",
+  "addresses": {
+    "1": [
+      "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+      { "address": "0x1e6bb68acec8fefbd87d192be09bb274170a0548", "frame": "a" }
+    ]
+  }
 }

@@ -1,5 +1,25 @@
 {
   "symbol": "PT-USDe",
   "name": "PT Ethena USDe",
-  "brandColor": "#6adfc2"
+  "brandColor": "#6adfc2",
+  "addresses": {
+    "1": [
+      "0x1f84a51296691320478c98b8d77f2bbd17d34350",
+      "0x62c6e813b9589c3631ba0cdb013acdb8544038b7",
+      "0x917459337caac939d41d7493b3999f571d20d667",
+      "0xaebf0bb9f57e89260d57f31af34eb58657d96ce0",
+      "0xbc6736d346a5ebc0debc997397912cd9b8fae10a",
+      { "address": "0x312ffc57778cefa11989733e6e08143e7e229c1c", "frame": "a" },
+      { "address": "0x38a5357ce55c81add62abc84fb32981e2626adef", "frame": "a" },
+      { "address": "0x38c503a438185cde29b5cf4dc1442fd6f074f1cc", "frame": "a" },
+      { "address": "0xe036478da9a7ed89b56fe39a06e1fc1a4b38d4ea", "frame": "a" },
+      { "address": "0xe728577e9a1fe7032bc309b4541f58f45443866e", "frame": "a" }
+    ],
+    "9745": [
+      "0x54dc267be2839303ff1e323584a16e86cec4aa44",
+      "0x93b544c330f60a2aa05ced87aeeffb8d38fd8c9a",
+      { "address": "0x9326fa5a71c93d5de313c91c3b80d74d0c3a0f5a", "frame": "a" },
+      { "address": "0xea601a9fecf80bfc529f08a51bd8cb0d72fc862a", "frame": "a" }
+    ]
+  }
 }

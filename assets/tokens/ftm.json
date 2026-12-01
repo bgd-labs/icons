@@ -2,5 +2,6 @@
   "symbol": "FTM",
   "name": "Fantom",
   "aliases": ["WFTM"],
-  "brandColor": "#1969ff"
+  "brandColor": "#1969ff",
+  "addresses": { "250": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"] }
 }

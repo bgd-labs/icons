@@ -1,5 +1,17 @@
 {
   "symbol": "EURS",
   "name": "STASIS EURO",
-  "brandColor": "#15bcff"
+  "brandColor": "#15bcff",
+  "addresses": {
+    "137": [
+      "0xe111178a87a3bff0c8d18decba5798827539ae99",
+      { "address": "0x38d693ce1df5aadf7bc62595a37d667ad57922e5", "frame": "a" },
+      { "address": "0x02e26888ed3240bb38f26a2adf96af9b52b167ea", "frame": "wa" }
+    ],
+    "42161": [
+      "0xd22a58f79e9481d1a88e00c343885a588b34b68b",
+      { "address": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97", "frame": "a" },
+      { "address": "0x9a40747be51185a416b181789b671e78a8d045dd", "frame": "wa" }
+    ]
+  }
 }

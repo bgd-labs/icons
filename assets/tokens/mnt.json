@@ -2,5 +2,12 @@
   "symbol": "MNT",
   "name": "Mantle",
   "aliases": ["WMNT"],
-  "brandColor": "#38ffc7"
+  "brandColor": "#38ffc7",
+  "addresses": {
+    "5000": [
+      "0x78c1b0c915c4faa5fffa6cabf0219da63d7f4cb8",
+      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      { "address": "0x85d86061e94ce01d3da0f9efa289c86ff136125a", "frame": "a" }
+    ]
+  }
 }

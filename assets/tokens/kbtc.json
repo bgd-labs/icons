@@ -1,5 +1,11 @@
 {
   "symbol": "kBTC",
   "name": "Kraken BTC",
-  "brandColor": "#7240ec"
+  "brandColor": "#7240ec",
+  "addresses": {
+    "57073": [
+      "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+      { "address": "0xc712c3a5624de08ea593fb23270804b47942564e", "frame": "a" }
+    ]
+  }
 }

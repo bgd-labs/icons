@@ -3,5 +3,80 @@
   "name": "Tether USDT",
   "brandColor": "#509e7d",
   "aliases": ["USDT.e", "m.USDT", "musdt"],
-  "bundle": true
+  "bundle": true,
+  "addresses": {
+    "1": [
+      "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      { "address": "0x17a79792fe6fe5c95dfe95fe3fcee3caf4fe4cb7", "frame": "a" },
+      { "address": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a", "frame": "a" },
+      { "address": "0x3ed3b47dd13ec9a98b44e6204a523e766b225811", "frame": "a" },
+      {
+        "address": "0xa484ab92fe32b143aee7019fc1502b1daa522d31",
+        "frame": "stkwa"
+      },
+      {
+        "address": "0x7bc3485026ac48b6cf9baf0a377477fff5703af8",
+        "frame": "wa"
+      },
+      { "address": "0x862c57d48becb45583aeba3f489696d22466ca1b", "frame": "wa" }
+    ],
+    "10": [
+      "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+      { "address": "0x6ab707aca953edaefbc4fd23ba73294241490620", "frame": "a" },
+      {
+        "address": "0x035c93db04e5aaea54e6cd0261c492a3e0638b37",
+        "frame": "wa"
+      },
+      { "address": "0x927cff131fd5b43fc992d071929b2c095d6e4b70", "frame": "wa" }
+    ],
+    "56": [
+      "0x55d398326f99059ff775485246999027b3197955",
+      { "address": "0xa9251ca9de909cb71783723713b21e4233fbf1b1", "frame": "a" },
+      { "address": "0x0471d185cc7be61e154277cab2396cd397663da6", "frame": "wa" }
+    ],
+    "137": [
+      "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+      { "address": "0x60d55f02a771d515e077c9c2403a1ef324885cec", "frame": "a" },
+      { "address": "0x6ab707aca953edaefbc4fd23ba73294241490620", "frame": "a" },
+      {
+        "address": "0x2ead203c5c1c00612b1ddbbb20e4180da822d6ff",
+        "frame": "wa"
+      },
+      { "address": "0x87a1fdc4c726c459f597282be639a045062c0e46", "frame": "wa" }
+    ],
+    "324": [
+      "0x493257fd37edb34451f62edf8d2a0c418852ba4c",
+      { "address": "0xc48574bc5358c967d9447e7df70230fdb469e4e7", "frame": "a" }
+    ],
+    "1088": [
+      "0xbb06dca3ae6887fabf931640f67cab3e3a16f4dc",
+      { "address": "0xd9fa75d14c26720d5ce7ee2530793a823e8f07b9", "frame": "a" },
+      { "address": "0xaaea6f041425b813760da201d08d46487034a266", "frame": "wa" }
+    ],
+    "1868": [
+      "0x3a337a6ada9d885b6ad95ec48f9b75f197b5ae35",
+      { "address": "0xbab0366adda6d2845c6bb5db4339a824350d24f7", "frame": "a" }
+    ],
+    "42220": [
+      "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+      { "address": "0xdee98402a302e4d707fb9bf2bac66faeec31e8df", "frame": "a" },
+      { "address": "0x5264b1f45616db619bb3c8dcebd86fb33fa0e53f", "frame": "wa" }
+    ],
+    "43114": [
+      "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7",
+      "0xc7198437980c041c805a1edcba50c1ce5db95118",
+      { "address": "0x532e6537fea298397212f09a61e03311686f548e", "frame": "a" },
+      { "address": "0x6ab707aca953edaefbc4fd23ba73294241490620", "frame": "a" },
+      {
+        "address": "0x5525ee69bc1e354b356864187de486fab5ad67d7",
+        "frame": "wa"
+      },
+      { "address": "0x59933c571d200dc6a7fd1cda22495db442082e34", "frame": "wa" }
+    ],
+    "59144": [
+      "0xa219439258ca9da29e9cc4ce5596924745e12b93",
+      { "address": "0x88231dfec71d4ff5c1e466d08c321944a7adc673", "frame": "a" },
+      { "address": "0x4d11f27b1c4a5d232a200d2256a4e3d9baaccf05", "frame": "wa" }
+    ]
+  }
 }

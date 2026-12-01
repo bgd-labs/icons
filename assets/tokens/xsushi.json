@@ -1,5 +1,11 @@
 {
   "symbol": "xSUSHI",
   "name": "SushiBar",
-  "brandColor": "#f3b46e"
+  "brandColor": "#f3b46e",
+  "addresses": {
+    "1": [
+      "0x8798249c2e607446efb7ad49ec89dd1865ff4272",
+      { "address": "0xf256cc7847e919fac9b808cc216cac87ccf2f47a", "frame": "a" }
+    ]
+  }
 }

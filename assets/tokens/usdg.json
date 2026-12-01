@@ -1,5 +1,15 @@
 {
   "symbol": "USDG",
   "name": "Global Dollar",
-  "brandColor": "#cce27c"
+  "brandColor": "#cce27c",
+  "addresses": {
+    "1": [
+      "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+      { "address": "0x7c0477d085ecb607cf8429f3ec91ae5e1e460f4f", "frame": "a" }
+    ],
+    "57073": [
+      "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+      { "address": "0x4cd13ce4edbb5523fd4849252b5f1bf215129d10", "frame": "a" }
+    ]
+  }
 }

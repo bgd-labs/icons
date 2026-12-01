@@ -2,5 +2,18 @@
   "symbol": "AVAX",
   "name": "Avalanche",
   "aliases": ["WAVAX"],
-  "brandColor": "#e84142"
+  "brandColor": "#e84142",
+  "addresses": {
+    "43114": [
+      "0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7",
+      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      { "address": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97", "frame": "a" },
+      { "address": "0xdfe521292ece2a4f44242efbcd66bc594ca9714b", "frame": "a" },
+      {
+        "address": "0x6a02c7a974f1f13a67980c80f774ec1d2ed8f98d",
+        "frame": "wa"
+      },
+      { "address": "0xd7da0de6ef4f51d6206bf2a35fcd2030f54c3f7b", "frame": "wa" }
+    ]
+  }
 }

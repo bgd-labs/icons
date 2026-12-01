@@ -1,5 +1,30 @@
 {
   "symbol": "rETH",
   "name": "Rocket Pool ETH",
-  "brandColor": "#cc4521"
+  "brandColor": "#cc4521",
+  "addresses": {
+    "1": [
+      "0xae78736cd615f374d3085123a210448e74fc6393",
+      { "address": "0xcc9ee9483f662091a1de4795249e24ac0ac2630f", "frame": "a" },
+      { "address": "0x867cf025b5da438c4e215c60b59bbb3afe896fda", "frame": "wa" }
+    ],
+    "10": [
+      "0x9bcef72be871e61ed4fbbc7630889bee758eb81d",
+      { "address": "0x724dc807b04555b71ed48a6896b6f41593b8c637", "frame": "a" },
+      {
+        "address": "0x8e6a81b9d541a0cea090818b62c4b2de7f2a2cf7",
+        "frame": "wa"
+      },
+      { "address": "0xf9ce3c97b4b54f3d16861420f4816d9f68190b7b", "frame": "wa" }
+    ],
+    "42161": [
+      "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+      { "address": "0x8eb270e296023e9d92081fdf967ddd7878724424", "frame": "a" },
+      {
+        "address": "0x68235105d6d33a19369d24b746cb7481fb2b34fd",
+        "frame": "wa"
+      },
+      { "address": "0xbb8a61425dfe172aa3a6f882aafaba00b32b7d59", "frame": "wa" }
+    ]
+  }
 }
