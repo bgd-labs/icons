@@ -10,6 +10,7 @@ import type { IconType } from '../../packages/core/src/types'
 import { optimizeSvg } from '../svg-optimizer.ts'
 import { toIdentityAssets } from './catalogue.ts'
 import type { AssetDirName, MetaCatalogue } from './catalogue.ts'
+import { checkAddressCollisions, type TokenAddresses } from './addresses.ts'
 import { dominantColor } from './dominant-color.ts'
 import { DeriveError, deriveMono } from './mono-derive.ts'
 import { checkMonoSeparation } from './mono-gate.ts'
@@ -178,6 +179,20 @@ export function checkCollisions(
       )
     }
   }
+  if (type === 'token' && draft.addresses) {
+    const addrCollisions = checkAddressCollisions([
+      ...cat.tokens.filter((t) => t.id !== id),
+      { id, addresses: draft.addresses },
+    ])
+    for (const c of addrCollisions) {
+      if (c.dropped.id === id || c.kept.id === id) {
+        const other = c.kept.id === id ? c.dropped.id : c.kept.id
+        out.errors.push(
+          `Address ${c.address} on chain ${c.chainId} collides with token:${other}`,
+        )
+      }
+    }
+  }
   return out
 }
 
@@ -320,6 +335,13 @@ function buildMetadata(
     meta.aliases = aliases.map((a) => toNumber(a, d.type))
   }
   if (existing?.bundle !== undefined) meta.bundle = existing.bundle
+  if (d.type === 'token') {
+    const addresses =
+      d.addresses ?? (existing?.addresses as TokenAddresses | undefined)
+    if (addresses && Object.keys(addresses).length > 0) {
+      meta.addresses = addresses
+    }
+  }
   return meta
 }
 
@@ -332,6 +354,9 @@ function withExisting(
   const out = { ...d }
   if (d.type === 'token' && out.symbol === undefined) {
     out.symbol = existing.symbol as string | undefined
+  }
+  if (d.type === 'token' && out.addresses === undefined) {
+    out.addresses = existing.addresses as TokenAddresses | undefined
   }
   if (d.type === 'chain' && out.chainId === undefined) {
     out.chainId = existing.chainId as number | undefined

@@ -27,6 +27,7 @@ import {
   type ValidationError,
   type ValidationWarning,
 } from './lib/validate-svg'
+import { checkAddressCollisions, validateTokenAddresses } from './lib/addresses'
 
 const CHECK_MODE = process.argv.includes('--check')
 const MUTATE = !CHECK_MODE
@@ -66,10 +67,12 @@ const VALID_ASSET_ID = /^[a-z0-9]+$/
 // making an icon lazy must be an error, not a mystery.
 const COMMON_KEYS = ['name', 'brandColor', 'bundle', 'aliases', 'crossType']
 const KNOWN_KEYS: Record<AssetDirName, Set<string>> = {
-  tokens: new Set([...COMMON_KEYS, 'symbol']),
+  tokens: new Set([...COMMON_KEYS, 'symbol', 'addresses']),
   chains: new Set([...COMMON_KEYS, 'chainId']),
   brands: new Set(COMMON_KEYS),
 }
+
+let knownFrames: Set<string> = new Set()
 
 function checkUnknownKeys(
   raw: Record<string, unknown>,
@@ -152,6 +155,9 @@ function validateTokenMeta(jsonPath: string) {
   }
   if (raw.brandColor && !HEX_COLOR_RE.test(raw.brandColor)) {
     addError(jsonPath, `Invalid brandColor "${raw.brandColor}"`)
+  }
+  for (const err of validateTokenAddresses(raw.addresses, knownFrames)) {
+    addError(jsonPath, err)
   }
   validateCommonFields(raw, jsonPath)
   checkUnknownKeys(raw, jsonPath, 'tokens')
@@ -470,6 +476,10 @@ async function main() {
     `Validating SVG assets${CHECK_MODE ? ' (check mode — no files will be modified)' : ''}...\n`,
   )
 
+  // Populate known frame IDs before validating token metadata (tokens may
+  // reference frame names in `addresses`).
+  knownFrames = new Set(listFrameDirs().map((f) => f.id))
+
   // Structural + metadata checks (main thread), queueing SVG content tasks.
   validateAssetDir('tokens', validateTokenMeta)
   validateAssetDir('chains', validateChainMeta)
@@ -487,6 +497,12 @@ async function main() {
     checkCrossTypeDuplicates(metaCatalogue)
     checkWithinTypeNormalisationCollisions(metaCatalogue)
     checkAliasCollisions(metaCatalogue)
+    for (const collision of checkAddressCollisions(metaCatalogue.tokens)) {
+      addError(
+        `assets/tokens/${collision.dropped.id}.json`,
+        `Address ${collision.address} on chain ${collision.chainId} collides with token:${collision.kept.id}`,
+      )
+    }
   }
 
   // The CPU-bound per-SVG pipeline: inline at seed scale, pooled at bulk

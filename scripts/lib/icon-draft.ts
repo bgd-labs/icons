@@ -4,6 +4,15 @@
 
 import type { IconType } from '../../packages/core/src/types'
 import { normalizeAlias } from '../../packages/core/src/internal/identity'
+import {
+  VALID_CHAIN_ID_KEY,
+  extractAddressAndFrame,
+  mergeTokenAddresses,
+  validateTokenAddresses,
+  type NormalizedAddressRecord,
+  type TokenAddressEntry,
+  type TokenAddresses,
+} from './addresses.ts'
 
 export interface IconSource {
   url: string
@@ -19,6 +28,8 @@ export interface IconDraft {
   chainId?: number
   /** Numeric aliases (testnet chain ids) are valid on chains only. */
   aliases?: (string | number)[]
+  /** Optional chainId -> address list (tokens only). */
+  addresses?: TokenAddresses
   brandColor?: string
   /** Path to the source SVG, relative to the draft file. Optional on --update. */
   full?: string
@@ -42,6 +53,7 @@ const KNOWN_KEYS = new Set([
   'symbol',
   'chainId',
   'aliases',
+  'addresses',
   'brandColor',
   'full',
   'mono',
@@ -83,6 +95,63 @@ function parseAliases(
     }
   })
   return [...new Set(out)]
+}
+
+const KNOWN_FRAMES = new Set(['a', 'stk', 'stkwa', 'wa'])
+
+function parseAddresses(
+  raw: unknown,
+  type: IconType,
+  errors: string[],
+): TokenAddresses | undefined {
+  if (raw === undefined) return undefined
+  if (type !== 'token') {
+    errors.push('addresses is only valid for tokens')
+    return undefined
+  }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    errors.push('"addresses" must be an object keyed by numeric chainId')
+    return undefined
+  }
+  // Normalize checksummed/uppercase hex to lowercase before validating so
+  // authors/agents can paste EIP-55 addresses directly into drafts.
+  const lowered: Record<string, unknown> = {}
+  const incoming: NormalizedAddressRecord[] = []
+  for (const [chainKey, list] of Object.entries(
+    raw as Record<string, unknown>,
+  )) {
+    if (!Array.isArray(list)) {
+      lowered[chainKey] = list
+      continue
+    }
+    lowered[chainKey] = list.map((item) => {
+      if (typeof item === 'string') return item.trim().toLowerCase()
+      if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
+        const obj = item as Record<string, unknown>
+        return {
+          ...obj,
+          ...(typeof obj.address === 'string'
+            ? { address: obj.address.trim().toLowerCase() }
+            : {}),
+        }
+      }
+      return item
+    })
+  }
+  const addrErrors = validateTokenAddresses(lowered, KNOWN_FRAMES)
+  if (addrErrors.length > 0) {
+    errors.push(...addrErrors)
+    return undefined
+  }
+  for (const [chainKey, list] of Object.entries(lowered as TokenAddresses)) {
+    if (!VALID_CHAIN_ID_KEY.test(chainKey)) continue
+    const chainId = Number(chainKey)
+    for (const entry of list as TokenAddressEntry[]) {
+      const { address, frame } = extractAddressAndFrame(entry)
+      incoming.push(frame ? { chainId, address, frame } : { chainId, address })
+    }
+  }
+  return mergeTokenAddresses(undefined, incoming)
 }
 
 function parseSources(raw: unknown, errors: string[]): IconSource[] {
@@ -181,6 +250,7 @@ export function parseDraft(
   }
 
   const aliases = parseAliases(input.aliases, type, errors)
+  const addresses = parseAddresses(input.addresses, type, errors)
 
   let brandColor: string | undefined
   if (input.brandColor !== undefined) {
@@ -221,6 +291,7 @@ export function parseDraft(
       ...(symbol && { symbol }),
       ...(chainId !== undefined && { chainId }),
       ...(aliases && { aliases }),
+      ...(addresses && { addresses }),
       ...(brandColor && { brandColor }),
       ...(full && { full }),
       ...(mono && { mono }),
