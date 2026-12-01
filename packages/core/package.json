@@ -103,6 +103,16 @@
         "default": "./dist/catalogue.cjs"
       }
     },
+    "./cdn": {
+      "import": {
+        "types": "./dist/cdn.d.ts",
+        "default": "./dist/cdn.js"
+      },
+      "require": {
+        "types": "./dist/cdn.d.cts",
+        "default": "./dist/cdn.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [

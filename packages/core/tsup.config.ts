@@ -5,6 +5,7 @@ const entry = {
   resolve: 'src/resolve.ts',
   svg: 'src/svg.ts',
   catalogue: 'src/catalogue.ts',
+  cdn: 'src/cdn.ts',
   'svg-tokens': 'src/generated/svg/tokens.ts',
   'svg-chains': 'src/generated/svg/chains.ts',
   'svg-brands': 'src/generated/svg/brands.ts',

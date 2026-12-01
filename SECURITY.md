@@ -40,5 +40,16 @@ A few notes on the runtime surface, so reports can be scoped accurately:
   the appropriate area to scrutinize. See
   `docs/adr/0007-catalogue-manifest-fallback.md`.
 
+- **Static address CDN (`icons.bgdlabs.com/v1/`).** Pure static files hosted on
+  Cloudflare Pages with no runtime Worker/server code. Always load CDN URLs via
+  `<img src="…">` (or CSS `background-image` / `mask-image`) with
+  `referrerpolicy="no-referrer"` — never `fetch()` + `innerHTML`. Served `.svg`
+  files include `Content-Security-Policy: sandbox` and
+  `X-Content-Type-Options: nosniff`; `.png` (256×256) is provided alongside
+  every `.svg` for wallets, mobile apps, and policies that disallow SVG
+  altogether. Consumers that cannot rely on any third-party image host at
+  runtime can self-host the verified `cdn-v1.tar.gz` release archive from their
+  own origin. See `docs/adr/0008-static-address-cdn.md`.
+
 If you believe sanitization can be bypassed, that is a valid and welcome
 report.
