@@ -123,6 +123,12 @@ module.exports = [
     path: 'packages/core/dist/catalogue.js',
     limit: kb(BASE_CATALOGUE),
   },
+  // Pure URL builder for the static CDN — zero asset data shipped.
+  {
+    name: '@bgd-labs/icons/cdn',
+    path: 'packages/core/dist/cdn.js',
+    limit: kb(1024),
+  },
   {
     name: '@bgd-labs/icons/svg (all SVGs)',
     path: 'packages/core/dist/svg.js',

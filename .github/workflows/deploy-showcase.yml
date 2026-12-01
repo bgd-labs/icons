@@ -1,29 +1,30 @@
-name: Deploy showcase
+name: Deploy showcase and CDN
 
-# Deploys the showcase to GitHub Pages. Triggered two ways:
-#  - workflow_dispatch: deploy on demand (e.g. the first deploy, or a docs fix)
+# Deploys the showcase and static `/v1/*` address-keyed icon CDN to Cloudflare
+# Pages (serving https://icons.bgdlabs.com/). Triggered two ways:
+#  - workflow_dispatch: deploy on demand (e.g. first deploy, or a docs fix)
 #  - workflow_call: chained from release.yml after a package publish
+#
+# Required repository secrets:
+#  - CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit)
+#  - CLOUDFLARE_ACCOUNT_ID
+# Optional repository variable:
+#  - CF_PAGES_PROJECT (defaults to `bgd-icons`)
 on:
   workflow_dispatch:
   workflow_call:
 
-# Pages deploys must not run concurrently; let an in-flight deploy finish.
 concurrency:
-  group: pages
+  group: cloudflare-pages
   cancel-in-progress: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -36,20 +37,22 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Turbo builds core + react (codegen/validation included) before the
+      # Turbo builds core + react (codegen/validation included) and the
       # showcase. BASE_PATH is '/' because the site is served from the custom
-      # domain root (https://icons.bgdlabs.com/); bgd-labs.github.io/icons
-      # redirects there.
+      # domain root (https://icons.bgdlabs.com/).
       - name: Build showcase
         run: pnpm build
         env:
           BASE_PATH: /
 
-      - uses: actions/configure-pages@v6
+      # Generate the static /v1/* CDN (.svg + 256px .png + index.json +
+      # SHA256SUMS + Cloudflare _headers) and stage it into apps/showcase/dist/.
+      - name: Build and stage static CDN
+        run: pnpm cdn:build --stage apps/showcase/dist
 
-      - uses: actions/upload-pages-artifact@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: apps/showcase/dist
-
-      - id: deploy
-        uses: actions/deploy-pages@v5
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/showcase/dist --project-name=${{ vars.CF_PAGES_PROJECT || 'bgd-icons' }} --branch=main

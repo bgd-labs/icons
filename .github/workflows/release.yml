@@ -104,17 +104,35 @@ jobs:
           # package is configured on npmjs.com as: repo bgd-labs/icons,
           # workflow release.yml, action `npm publish`.
 
-  # Deploy the showcase to GitHub Pages whenever a release was published.
-  # This is chained off the release job (rather than an `on: release`
-  # workflow) because changesets creates the release/tags with GITHUB_TOKEN,
-  # and GITHUB_TOKEN events do not trigger separate workflow runs. The deploy
-  # itself lives in a reusable workflow so it can also be run on demand via
-  # workflow_dispatch.
+      # Attach the self-hosting static CDN tarball + checksum to the
+      # `@bgd-labs/icons@<version>` GitHub Release whenever core was published.
+      - name: Attach self-hosting CDN archive to GitHub Release
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
+        run: |
+          CORE_VERSION=$(node -e "
+            const pkgs = JSON.parse(process.env.PUBLISHED_PACKAGES || '[]');
+            const core = pkgs.find((p) => p.name === '@bgd-labs/icons');
+            if (core) process.stdout.write(core.version);
+          ")
+          if [ -n "$CORE_VERSION" ]; then
+            pnpm cdn:archive
+            gh release upload "@bgd-labs/icons@${CORE_VERSION}" \
+              dist/cdn-v1.tar.gz \
+              dist/cdn-v1.tar.gz.sha256 \
+              --clobber
+          fi
+
+  # Deploy the showcase and static `/v1/*` CDN to Cloudflare Pages whenever a
+  # release was published. Chained off the release job because changesets
+  # creates releases/tags with GITHUB_TOKEN, which does not trigger separate
+  # workflow runs.
   deploy-showcase:
     needs: release
     if: needs.release.outputs.published == 'true'
     permissions:
       contents: read
-      pages: write
-      id-token: write
+    secrets: inherit
     uses: ./.github/workflows/deploy-showcase.yml

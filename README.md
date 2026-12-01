@@ -63,6 +63,43 @@ See the individual package READMEs for full API documentation:
 - [Core API docs](./packages/core/README.md)
 - [React API docs](./packages/react/README.md)
 
+### Zero-Dependency Address CDN
+
+For apps that prefer no JavaScript dependency (or want address-keyed anti-spoofing), every release publishes static `.svg`, `_mono.svg`, and 256×256 `.png` files at `https://icons.bgdlabs.com/v1/`:
+
+```html
+<!-- Token by (chainId, lowercase address) — aTokens/waTokens/stkTokens are pre-framed -->
+<img
+  src="https://icons.bgdlabs.com/v1/tokens/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.svg"
+  alt="USDC"
+  width="32"
+  height="32"
+  referrerpolicy="no-referrer"
+/>
+
+<!-- 256x256 PNG (for wallets, tokenlists, mobile apps, OG cards, or strict no-SVG policies) -->
+<img
+  src="https://icons.bgdlabs.com/v1/tokens/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.png"
+  alt="USDC"
+  width="32"
+  height="32"
+  referrerpolicy="no-referrer"
+/>
+
+<!-- Chain by numeric chainId (mainnets and supported testnets) -->
+<img
+  src="https://icons.bgdlabs.com/v1/chains/1.svg"
+  alt="Ethereum"
+  width="32"
+  height="32"
+  referrerpolicy="no-referrer"
+/>
+```
+
+Native gas tokens use the ERC-7528 sentinel address `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`. If you already install `@bgd-labs/icons`, `@bgd-labs/icons/cdn` provides validated URL builders (`tokenIconUrl`, `chainIconUrl`, `symbolIconUrl`, `brandIconUrl`) that normalize EIP-55 addresses to lowercase.
+
+For air-gapped or strictly self-hosted deployments, each `@bgd-labs/icons` GitHub Release attaches `cdn-v1.tar.gz` and `cdn-v1.tar.gz.sha256` (`v1/SHA256SUMS` inside) so you can serve a verified snapshot from your own origin.
+
 ## Migrating from `@bgd-labs/react-web3-icons`
 
 This library supersedes `@bgd-labs/react-web3-icons`. A drop-in `Web3Icon`
