@@ -1,5 +1,6 @@
 {
   "name": "Mantle",
   "chainId": 5000,
-  "aliases": [5003]
+  "aliases": [5003],
+  "brandColor": "#0b0b0b"
 }

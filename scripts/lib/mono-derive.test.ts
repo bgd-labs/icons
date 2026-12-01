@@ -95,7 +95,8 @@ describe('buildIcon with a light glyph', () => {
   it('derives a mono whose glyph stays a knockout and passes every id rule', () => {
     const r = build(svg(DISC + TRIANGLE))
     if (!r.ok) throw new Error(r.errors.join())
-    expect(r.built.monoSvg).toContain('blb_mono__knockout1')
+    expect(r.built.monoSvg).toMatch(/<mask id="blb_mono__[a-zA-Z0-9_-]+"/)
+    expect(r.built.monoSvg).toMatch(/mask="url\(#blb_mono__[a-zA-Z0-9_-]+\)"/)
     expect(alphaAt(r.built.monoSvg, 16, 18)).toBe(0)
     expect(alphaAt(r.built.monoSvg, 3, 16)).toBe(255)
     expect(r.built.fixes.join()).toMatch(/derived the mono/)

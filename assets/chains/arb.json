@@ -3,5 +3,5 @@
   "chainId": 42161,
   "crossType": true,
   "brandColor": "#9dcced",
-  "aliases": [421613, 421614]
+  "aliases": ["arbitrum", "arbitrumone", 421613, 421614]
 }

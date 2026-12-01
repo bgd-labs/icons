@@ -1,4 +1,1 @@
-{
-  "name": "X Layer",
-  "chainId": 196
-}
+{ "name": "X Layer", "chainId": 196, "brandColor": "#000000" }

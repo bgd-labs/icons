@@ -3,5 +3,5 @@
   "chainId": 250,
   "crossType": true,
   "brandColor": "#1969ff",
-  "aliases": [4002]
+  "aliases": ["fantom", 4002]
 }

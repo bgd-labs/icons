@@ -1,7 +1,7 @@
 {
   "symbol": "BTCB",
   "name": "Bitcoin BEP2",
-  "brandColor": "#2e50eb",
+  "brandColor": "#2151f5",
   "addresses": {
     "56": [
       "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",

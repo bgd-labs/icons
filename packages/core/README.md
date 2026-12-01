@@ -94,7 +94,7 @@ import {
 // chainId, or a punctuated/cased string equivalent to any of the above —
 // "it resolves there, it resolves everywhere".
 getMeta('eth')
-// { id: 'eth', name: 'Ether', type: 'token', brandColor: '#9391f7', symbol: 'ETH', ... }
+// { id: 'eth', name: 'Ether', type: 'token', brandColor: '#627eea', symbol: 'ETH', ... }
 getMeta('wbnb') // same meta as getMeta('bnb') — note meta.id === 'bnb'
 getMeta(1) // same meta as getMeta('ethereum')
 getMeta('PT-eUSDe') // same meta as getMeta('pteusde')

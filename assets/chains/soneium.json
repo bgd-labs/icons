@@ -1,5 +1,6 @@
 {
   "name": "Soneium",
   "chainId": 1868,
-  "aliases": [1946]
+  "aliases": [1946],
+  "brandColor": "#000000"
 }
