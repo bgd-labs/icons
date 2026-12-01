@@ -5,6 +5,6 @@ import { defineConfig } from 'vitest/config'
 // per file via `// @vitest-environment jsdom`.
 export default defineConfig({
   test: {
-    projects: ['packages/*', 'apps/*', 'scripts', 'tools/*'],
+    projects: ['packages/*', 'apps/*', 'scripts'],
   },
 })

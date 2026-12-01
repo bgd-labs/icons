@@ -24,9 +24,7 @@
     "icon:add": "tsx scripts/add-icon.ts",
     "icons:sync-addresses": "tsx scripts/sync-addresses.ts",
     "cdn:build": "tsx scripts/generate-cdn.ts",
-    "cdn:archive": "tsx scripts/generate-cdn.ts --archive",
-    "figma:build": "pnpm --filter @bgd-labs/icons-figma-mirror run build:plugin",
-    "figma:bundle": "tsx tools/figma-mirror/bundle.ts"
+    "cdn:archive": "tsx scripts/generate-cdn.ts --archive"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.0",

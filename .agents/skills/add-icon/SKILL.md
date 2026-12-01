@@ -5,7 +5,7 @@ description: Adds or fixes a token, chain, or brand icon in this repo end to end
 
 # Add or update an icon
 
-Goal: turn "add icon X" into a pull request the maintainer can review from the rendered SVG diff, with no manual asset work. `assets/` is the source of truth. Figma is a generated mirror and is never an input.
+Goal: turn "add icon X" into a pull request the maintainer can review from the rendered SVG diff, with no manual asset work. `assets/` is the source of truth.
 
 Run from the repo root of a local session. Never push to `main`. Never invent or alter a mark.
 
@@ -102,16 +102,6 @@ gh pr create --title "feat: add <name> <type> icon" --body-file .icon-previews/<
 
 Use `fix: update <name> <type> icon` for updates. Do not add AI attribution trailers to commits or the PR. The body is already filled in: sources table, metadata, auto-fixes, warnings, the attestation, and the maintainer checklist. Leave the attestation box unchecked. Only the maintainer can attest to the right to contribute the mark. The reviewer sees both SVGs rendered in GitHub's file diff; mention in your reply that the preview PNG is local and not part of the PR.
 
-## 7. Figma mirror
-
-The mirror shows what is on `main`, so it follows the merge. After the PR merges, or on the PR branch when the maintainer wants an early look:
-
-```bash
-pnpm figma:build && pnpm figma:bundle
-```
-
-Then tell the maintainer to run the plugin once in Figma desktop (Plugins, Development, "BGD Icons mirror"), load `tools/figma-mirror/dist/catalogue.json`, and press Rebuild. See `tools/figma-mirror/README.md`. Rebuilding is idempotent and touches only plugin-owned nodes. If a Figma write tool is available in the session, use it only to run that same plugin flow, never to edit icons by hand.
-
 ## Report back
 
-State the icon, the sources used, whether the mono was hand-made or derived, any warnings, the PR link, and the bundle path. If you stopped because only raster art exists, say which URLs you checked.
+State the icon, the sources used, whether the mono was hand-made or derived, any warnings, and the PR link. If you stopped because only raster art exists, say which URLs you checked.

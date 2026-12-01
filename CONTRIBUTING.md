@@ -93,9 +93,7 @@ Maintainers can skip the steps above: ask an agent in a local session to "add
 icon X". The `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, picked up by
 Claude Code and Codex) finds the official vector artwork, writes the draft,
 runs `pnpm icon:add`, checks the preview, and opens the PR. It stops and
-reports when only raster artwork exists. After a merge, `pnpm figma:bundle` and
-the plugin in [`tools/figma-mirror`](./tools/figma-mirror/README.md) refresh
-the Figma mirror, which is generated from `assets/` and never edited by hand.
+reports when only raster artwork exists.
 
 ### By hand
 
