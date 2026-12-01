@@ -1,0 +1,13 @@
+{
+  "symbol": "METIS",
+  "name": "Metis",
+  "crossType": true,
+  "brandColor": "#00dacc",
+  "addresses": {
+    "1088": [
+      "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0000",
+      { "address": "0x7314ef2ca509490f65f52cc8fc9e0675c66390b8", "frame": "a" },
+      { "address": "0x5de732a094a0cef0ebfecf0a916bdab29650a784", "frame": "wa" }
+    ]
+  }
+}
