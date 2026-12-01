@@ -1,0 +1,11 @@
+{
+  // Static-assets-only Cloudflare Worker (no `main` script — zero runtime JS).
+  // Serves the showcase and `/v1/*` address-keyed icon CDN from `./dist` with
+  // `_headers` and nearest `404.html` (`v1/404.html` for missing CDN assets).
+  "name": "bgd-icons",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

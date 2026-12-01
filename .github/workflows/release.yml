@@ -125,7 +125,7 @@ jobs:
               --clobber
           fi
 
-  # Deploy the showcase and static `/v1/*` CDN to Cloudflare Pages whenever a
+  # Deploy the showcase and static `/v1/*` CDN to Cloudflare whenever a
   # release was published. Chained off the release job because changesets
   # creates releases/tags with GITHUB_TOKEN, which does not trigger separate
   # workflow runs.

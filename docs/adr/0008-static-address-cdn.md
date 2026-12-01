@@ -1,4 +1,4 @@
-# Static address-keyed icon CDN on Cloudflare Pages
+# Static address-keyed icon CDN on Cloudflare
 
 ## Context
 
@@ -16,8 +16,9 @@ opposite direction:
 ## Decision
 
 Publish a purely static, address-keyed CDN tree under `https://icons.bgdlabs.com/v1/`
-deployed alongside the showcase on **Cloudflare Pages** (zero server or Worker
-code):
+deployed alongside the showcase on **Cloudflare Workers Static Assets** (configured
+in `apps/showcase/wrangler.jsonc` with no `main` entry point — zero server or
+Worker code):
 
 - **URL layout (canonical lowercase `0x…` addresses):**
   - `v1/tokens/{chainId}/{address}.svg` — full 32×32 SVG (pre-composed with
@@ -41,13 +42,15 @@ code):
 - **Keep per-address files out of npm:** `@bgd-labs/icons` on npm stays lean
   (no per-address SVG/PNG duplication in `node_modules`). Only a tiny pure URL
   helper subpath (`@bgd-labs/icons/cdn`, <1 kB) ships in core.
-- **Cloudflare Pages instead of GitHub Pages:** GitHub Pages imposes a 100 GB/mo
-  soft bandwidth cap, fixed `max-age=600`, and no custom security headers.
-  Cloudflare Pages gives unlimited static bandwidth and version-controlled
-  `_headers` (`Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: no-referrer`, `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`,
-  and `Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'none'`
-  on `/v1/*.svg`), plus a script-free `v1/404.html`.
+- **Cloudflare Static Assets instead of GitHub Pages:** GitHub Pages imposes a
+  100 GB/mo soft bandwidth cap, fixed `max-age=600`, and no custom security
+  headers. Cloudflare Workers Static Assets gives unlimited static bandwidth and
+  version-controlled `_headers` (`Access-Control-Allow-Origin: *`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+  `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`, and
+  `Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'none'`
+  on `/v1/*.svg`), plus `not_found_handling: "404-page"` serving a script-free
+  `v1/404.html`.
 - **Self-hosting:** Every `@bgd-labs/icons` GitHub Release attaches
   `cdn-v1.tar.gz` and `cdn-v1.tar.gz.sha256` so ultra-sensitive apps can vendor
   a verified snapshot onto their own origin with zero third-party runtime traffic.
@@ -58,6 +61,7 @@ code):
   using either `.svg` or 256×256 `.png`.
 - Framed Aave tokens (`aToken`, `wa`/`stataToken`, Umbrella `stk`/`stkwa`) render
   correctly by contract address without runtime React wrappers.
-- Moving showcase + CDN hosting from GitHub Pages to Cloudflare Pages requires
-  pointing `icons.bgdlabs.com` DNS to the Cloudflare Pages project and ensuring
-  `CLOUDFLARE_API_TOKEN` has `Cloudflare Pages: Edit`.
+- Moving showcase + CDN hosting from GitHub Pages to Cloudflare requires
+  attaching `icons.bgdlabs.com` as a custom domain on the `bgd-icons` static
+  assets app (reusing the existing `CLOUDFLARE_API_TOKEN` Workers deploy
+  permission).

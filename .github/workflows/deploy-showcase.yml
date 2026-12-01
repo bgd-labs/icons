@@ -1,21 +1,20 @@
 name: Deploy showcase and CDN
 
 # Deploys the showcase and static `/v1/*` address-keyed icon CDN to Cloudflare
-# Pages (serving https://icons.bgdlabs.com/). Triggered two ways:
+# Workers Static Assets (serving https://icons.bgdlabs.com/, zero runtime JS).
+# Triggered two ways:
 #  - workflow_dispatch: deploy on demand (e.g. first deploy, or a docs fix)
 #  - workflow_call: chained from release.yml after a package publish
 #
 # Required repository secrets:
-#  - CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit)
+#  - CLOUDFLARE_API_TOKEN (Workers Scripts: Edit)
 #  - CLOUDFLARE_ACCOUNT_ID
-# Optional repository variable:
-#  - CF_PAGES_PROJECT (defaults to `bgd-icons`)
 on:
   workflow_dispatch:
   workflow_call:
 
 concurrency:
-  group: cloudflare-pages
+  group: cloudflare-static-deploy
   cancel-in-progress: false
 
 permissions:
@@ -50,9 +49,10 @@ jobs:
       - name: Build and stage static CDN
         run: pnpm cdn:build --stage apps/showcase/dist
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy static assets to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/showcase/dist --project-name=${{ vars.CF_PAGES_PROJECT || 'bgd-icons' }} --branch=main
+          workingDirectory: apps/showcase
+          command: deploy
