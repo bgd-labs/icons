@@ -2,6 +2,7 @@
   "symbol": "EURC",
   "name": "EURC",
   "brandColor": "#3e73c4",
+  "bundle": true,
   "addresses": {
     "1": [
       "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",

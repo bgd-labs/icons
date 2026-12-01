@@ -2,6 +2,7 @@
   "symbol": "PYUSD",
   "name": "PayPal USD",
   "brandColor": "#306fea",
+  "bundle": true,
   "addresses": {
     "1": [
       "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
