@@ -112,7 +112,7 @@ function checkMonoCurrentColor(
   return svgContent
 }
 
-// Full-colour SVGs carry the same Figma export artifact as mono: a full-canvas
+// Full-colour SVGs can carry the same vector-editor export artifact as mono: a full-canvas
 // backing rect/square-path behind the real art. It's invisible on a white page
 // but shows as a solid block (e.g. white corners around a circular glyph) on
 // any other surface. `dropFullCanvasBackgrounds` only removes full-bleed

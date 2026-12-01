@@ -183,18 +183,6 @@ importers:
         specifier: ^5.7.0
         version: 5.9.3
 
-  tools/figma-mirror:
-    devDependencies:
-      '@figma/plugin-typings':
-        specifier: ^1.100.0
-        version: 1.143.0
-      tsup:
-        specifier: ^8.0.0
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.15)(tsx@4.21.0)(typescript@5.9.3)
-      typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
-
 packages:
 
   '@acemir/cssom@0.9.31':
@@ -779,9 +767,6 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
-
-  '@figma/plugin-typings@1.143.0':
-    resolution: {integrity: sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg==}
 
   '@humanfs/core@0.19.1':
     resolution: {integrity: sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA==}
@@ -3444,8 +3429,6 @@ snapshots:
   '@exodus/bytes@1.12.0(@noble/hashes@1.8.0)':
     optionalDependencies:
       '@noble/hashes': 1.8.0
-
-  '@figma/plugin-typings@1.143.0': {}
 
   '@humanfs/core@0.19.1': {}
 

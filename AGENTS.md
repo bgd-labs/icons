@@ -27,7 +27,7 @@ Monorepo with two packages:
 
 ## Adding Icons
 
-"Add icon X" / "fix the X icon" requests follow the `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, linked from `.claude/skills/add-icon`). It drives `pnpm icon:add <draft.json> [--update]`, which writes the triplet, changeset, preview PNG and PR body under the same validation `pnpm validate` uses. Only official vector artwork is used; never trace or redraw a mark. Figma is a generated mirror (`tools/figma-mirror/`), not a source.
+"Add icon X" / "fix the X icon" requests follow the `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, linked from `.claude/skills/add-icon`). It drives `pnpm icon:add <draft.json> [--update]`, which writes the triplet, changeset, preview PNG and PR body under the same validation `pnpm validate` uses. Only official vector artwork is used; never trace or redraw a mark.
 
 ## React Prop Conventions
 
