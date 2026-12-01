@@ -2,5 +2,6 @@
   "symbol": "ONE",
   "name": "Harmony ONE",
   "aliases": ["WONE"],
-  "brandColor": "#6ae4a6"
+  "brandColor": "#6ae4a6",
+  "addresses": { "1666600000": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"] }
 }

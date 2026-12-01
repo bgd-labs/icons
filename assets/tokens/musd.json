@@ -1,5 +1,15 @@
 {
   "symbol": "mUSD",
   "name": "mStable USD",
-  "brandColor": "#eb6732"
+  "brandColor": "#eb6732",
+  "addresses": {
+    "1": [
+      "0xaca92e438df0b2401ff60da7e4337b687a2435da",
+      { "address": "0xaa0200d169ff3ba9385c12e073c5d1d30434ae7b", "frame": "a" }
+    ],
+    "59144": [
+      "0xaca92e438df0b2401ff60da7e4337b687a2435da",
+      { "address": "0x61b19879f4033c2b5682a969cccc9141e022823c", "frame": "a" }
+    ]
+  }
 }

@@ -1,5 +1,19 @@
 {
   "symbol": "CRV",
   "name": "Curve DAO Token",
-  "brandColor": "#80ff77"
+  "brandColor": "#80ff77",
+  "addresses": {
+    "1": [
+      "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      { "address": "0x7b95ec873268a6bfc6427e7a28e396db9d0ebc65", "frame": "a" },
+      { "address": "0x8dae6cb04688c62d939ed9b68d32bc62e49970b1", "frame": "a" },
+      { "address": "0x149ee12310d499f701b6a5714edad2c832008fd2", "frame": "wa" }
+    ],
+    "137": [
+      "0x172370d5cd63279efa6d502dab29171933a610af",
+      { "address": "0x3df8f92b7e798820ddcca2ebea7babda2c90c4ad", "frame": "a" },
+      { "address": "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff", "frame": "a" },
+      { "address": "0x4356941463ed4d75381ac23c9ef799b5d7c52ad8", "frame": "wa" }
+    ]
+  }
 }

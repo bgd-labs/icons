@@ -1,5 +1,11 @@
 {
   "symbol": "stS",
   "name": "Staked S",
-  "brandColor": "#ea3323"
+  "brandColor": "#ea3323",
+  "addresses": {
+    "146": [
+      "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+      { "address": "0xeaa74d7f42267eb907092af4bc700f667eed0b8b", "frame": "a" }
+    ]
+  }
 }

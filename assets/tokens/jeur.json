@@ -1,5 +1,12 @@
 {
   "symbol": "jEUR",
   "name": "Jarvis Synthetic Euro",
-  "brandColor": "#ffcc00"
+  "brandColor": "#ffcc00",
+  "addresses": {
+    "137": [
+      "0x4e3decbb3645551b8a19f0ea1678079fcb33fb4c",
+      { "address": "0x6533afac2e7bccb20dca161449a13a32d391fb00", "frame": "a" },
+      { "address": "0xd992dac78ef3f34614e6a7d325b7b6a320fc0ab5", "frame": "wa" }
+    ]
+  }
 }

@@ -1,5 +1,11 @@
 {
   "symbol": "STG",
   "name": "Stargate Finance",
-  "brandColor": "#a5a5a5"
+  "brandColor": "#a5a5a5",
+  "addresses": {
+    "1": [
+      "0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6",
+      { "address": "0x1ba9843bd4327c6c77011406de5fa8749f7e3479", "frame": "a" }
+    ]
+  }
 }

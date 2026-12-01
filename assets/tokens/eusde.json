@@ -1,5 +1,11 @@
 {
   "symbol": "eUSDe",
   "name": "eUSDe",
-  "brandColor": "#1c1c1c"
+  "brandColor": "#1c1c1c",
+  "addresses": {
+    "1": [
+      "0x90d2af7d622ca3141efa4d8f1f24d86e5974cc8f",
+      { "address": "0x5f9190496e0dfc831c3bd307978de4a245e2f5cd", "frame": "a" }
+    ]
+  }
 }

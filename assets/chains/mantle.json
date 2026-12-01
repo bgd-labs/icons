@@ -1,4 +1,5 @@
 {
   "name": "Mantle",
-  "chainId": 5000
+  "chainId": 5000,
+  "aliases": [5003]
 }

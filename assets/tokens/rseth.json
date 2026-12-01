@@ -1,5 +1,16 @@
 {
   "symbol": "rsETH",
   "name": "Kelp DAO Restaked ETH",
-  "brandColor": "#c8eced"
+  "brandColor": "#c8eced",
+  "addresses": {
+    "1": [
+      "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+      { "address": "0x2d62109243b87c4ba3ee7ba1d91b0dd0a074d7b1", "frame": "a" },
+      { "address": "0x56d919e7b25aa42f3f8a4bc77b8982048f2e84b4", "frame": "a" }
+    ],
+    "42161": [
+      "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+      { "address": "0x6b030ff3fb9956b1b69f475b77ae0d3cf2cc5afa", "frame": "a" }
+    ]
+  }
 }

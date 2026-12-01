@@ -3,5 +3,5 @@
   "chainId": 137,
   "crossType": true,
   "brandColor": "#7342db",
-  "aliases": [80001]
+  "aliases": [80001, 80002]
 }

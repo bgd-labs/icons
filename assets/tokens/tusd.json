@@ -1,5 +1,11 @@
 {
   "symbol": "TUSD",
   "name": "TrueUSD",
-  "brandColor": "#0c2764"
+  "brandColor": "#0c2764",
+  "addresses": {
+    "1": [
+      "0x0000000000085d4780b73119b644ae5ecd22b376",
+      { "address": "0x101cc05f4a51c0319f570d5e146a8c625198e636", "frame": "a" }
+    ]
+  }
 }

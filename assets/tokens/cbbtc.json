@@ -1,5 +1,20 @@
 {
   "symbol": "cbBTC",
   "name": "Coinbase Wrapped BTC",
-  "brandColor": "#f7931a"
+  "brandColor": "#f7931a",
+  "addresses": {
+    "1": [
+      "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      { "address": "0x5c647ce0ae10658ec44fa4e11a51c96e94efd1dd", "frame": "a" }
+    ],
+    "8453": [
+      "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      { "address": "0xbdb9300b7cde636d9cd4aff00f6f009ffbbc8ee6", "frame": "a" },
+      {
+        "address": "0xeacfa728623d0958e3c386baced79138bcafc50f",
+        "frame": "wa"
+      },
+      { "address": "0xfa2a03b6f4a65fb1af64f7d935fdbf78693df9af", "frame": "wa" }
+    ]
+  }
 }

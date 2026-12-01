@@ -1,5 +1,17 @@
 {
   "symbol": "PYUSD",
   "name": "PayPal USD",
-  "brandColor": "#306fea"
+  "brandColor": "#306fea",
+  "addresses": {
+    "1": [
+      "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+      { "address": "0x0c0d01abf3e6adfca0989ebba9d6e85dd58eab1e", "frame": "a" },
+      { "address": "0xdf7f48892244c6106ea784609f7de10ab36f9c7e", "frame": "a" },
+      {
+        "address": "0x00f2a835758b33f3ac53516ebd69f3dc77b0d152",
+        "frame": "wa"
+      },
+      { "address": "0xb51edddd8c47856d81c8681ea71404cec93e92c6", "frame": "wa" }
+    ]
+  }
 }

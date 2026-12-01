@@ -1,5 +1,48 @@
 {
   "symbol": "weETH",
   "name": "Wrapped eETH",
-  "brandColor": "#5cb8f3"
+  "brandColor": "#5cb8f3",
+  "addresses": {
+    "1": [
+      "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+      { "address": "0xbdfa7b7893081b35fb54027489e2bc7a38275129", "frame": "a" },
+      { "address": "0xbe1f842e7e0afd2c2322aae5d34ba899544b29db", "frame": "a" },
+      { "address": "0x867b0cdc4b39a19945e616c29639b0390b39db3b", "frame": "wa" }
+    ],
+    "324": [
+      "0xc1fa6e2e8667d9be0ca938a54c7e0285e9df924a",
+      { "address": "0xe818a67ee5c0531afaa31aa6e20bcac36227a641", "frame": "a" }
+    ],
+    "8453": [
+      "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+      { "address": "0x7c307e128efa31f540f2e2d976c995e0b65f51f6", "frame": "a" },
+      {
+        "address": "0x588159e0d360ffaa978330812f9234818ab46e8e",
+        "frame": "wa"
+      },
+      { "address": "0x6acd0a165fd70a84b6b50d955ff3628700baaf4b", "frame": "wa" }
+    ],
+    "9745": [
+      "0xa3d68b74bf0528fdd07263c60d6488749044914b",
+      { "address": "0xaf1a7a488c8348b41d5860c04162af7d3d38a996", "frame": "a" },
+      { "address": "0x893df8f4bbfebc313fc52a53e2e23487acb28181", "frame": "wa" }
+    ],
+    "42161": [
+      "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+      { "address": "0x8437d7c167dfb82ed4cb79cd44b7a32a1dd95c77", "frame": "a" },
+      { "address": "0xd9e3ef2c12de90e3b03f7b7e3964956a71920d40", "frame": "wa" }
+    ],
+    "57073": [
+      "0xa3d68b74bf0528fdd07263c60d6488749044914b",
+      { "address": "0x7789888e302bc3288a78a182efe6dfe91da756ec", "frame": "a" }
+    ],
+    "59144": [
+      "0x1bf74c010e6320bab11e2e5a532b5ac15e0b8aa6",
+      { "address": "0x0c7921ab4888fd06731898b3ffffeb06781d5f4f", "frame": "a" }
+    ],
+    "534352": [
+      "0x01f0a31698c4d065659b9bdc21b3610292a1c506",
+      { "address": "0xd80a5e16dbdc52bd1c947cedfa22c562be9129c8", "frame": "a" }
+    ]
+  }
 }

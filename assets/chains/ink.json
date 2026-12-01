@@ -1,5 +1,6 @@
 {
   "name": "Ink",
   "chainId": 57073,
-  "brandColor": "#7446d7"
+  "brandColor": "#7446d7",
+  "aliases": [763373]
 }

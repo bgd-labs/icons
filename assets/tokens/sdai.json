@@ -1,5 +1,17 @@
 {
   "symbol": "sDAI",
   "name": "Savings Dai",
-  "brandColor": "#91be5c"
+  "brandColor": "#91be5c",
+  "addresses": {
+    "1": [
+      "0x83f20f44975d03b1b09e64809b757c47f942beea",
+      { "address": "0x4c612e3b15b96ff9a6faed838f8d07d479a8dd4c", "frame": "a" },
+      { "address": "0xfa7e3571786ce9489bbc58d9cb8ece8aae6b56f3", "frame": "wa" }
+    ],
+    "100": [
+      "0xaf204776c7245bf4147c2612bf6e5972ee483701",
+      { "address": "0x7a5c3860a77a8dc1b225bd46d0fb2ac1c6d191bc", "frame": "a" },
+      { "address": "0xf3f45960f8de00d8ed614d445a5a268c6f6dec4f", "frame": "wa" }
+    ]
+  }
 }

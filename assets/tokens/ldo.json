@@ -1,5 +1,12 @@
 {
   "symbol": "LDO",
   "name": "Lido DAO",
-  "brandColor": "#f69988"
+  "brandColor": "#f69988",
+  "addresses": {
+    "1": [
+      "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      { "address": "0x9a44fd41566876a39655f74971a3a6ea0a17a454", "frame": "a" },
+      { "address": "0x1ea6e1ba21601258401d0b9db24ea0a07948458e", "frame": "wa" }
+    ]
+  }
 }

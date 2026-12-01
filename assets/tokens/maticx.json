@@ -1,5 +1,12 @@
 {
   "symbol": "MaticX",
   "name": "MaticX",
-  "brandColor": "#7a4adc"
+  "brandColor": "#7a4adc",
+  "addresses": {
+    "137": [
+      "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+      { "address": "0x80ca0d8c38d2e2bcbab66aa1648bd1c7160500fe", "frame": "a" },
+      { "address": "0xbcdd5709641af4be99b1470a2b3a5203539132ec", "frame": "wa" }
+    ]
+  }
 }

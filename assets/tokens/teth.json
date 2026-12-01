@@ -1,5 +1,12 @@
 {
   "symbol": "tETH",
   "name": "Treehouse ETH",
-  "brandColor": "#2c67d7"
+  "brandColor": "#2c67d7",
+  "addresses": {
+    "1": [
+      "0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8",
+      { "address": "0x481a2acf3a72ffdc602a9541896ca1db87f86cf7", "frame": "a" },
+      { "address": "0xce8c60fd8390efcc3fc66a3f0bd64beb969e750e", "frame": "a" }
+    ]
+  }
 }

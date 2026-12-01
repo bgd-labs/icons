@@ -3,5 +3,49 @@
   "name": "Wrapped BTC",
   "aliases": ["WBTC.e"],
   "brandColor": "#595563",
-  "bundle": true
+  "bundle": true,
+  "addresses": {
+    "1": [
+      "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      { "address": "0x13b2f6928d7204328b0e8e4bcd0379aa06ea21fa", "frame": "a" },
+      { "address": "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8", "frame": "a" },
+      { "address": "0x9ff58f4ffb29fa2266ab25e75e2a8b3503311656", "frame": "a" },
+      { "address": "0xe6d6e7da65a2c18109ff56b7cbbdc7b706fc13f8", "frame": "a" },
+      { "address": "0xb07e357cc262e92eee03d8b81464d596b258ea7a", "frame": "wa" }
+    ],
+    "10": [
+      "0x68f180fcce6836688e9084f035309e29bf0a2095",
+      { "address": "0x078f358208685046a11c85e8ad32895ded33a249", "frame": "a" },
+      {
+        "address": "0x6d998feefc7b3664ead09caf02b5a0fc2e365f18",
+        "frame": "wa"
+      },
+      { "address": "0xea9020a9e04c557478dad749a1aad242b443042c", "frame": "wa" }
+    ],
+    "137": [
+      "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+      { "address": "0x078f358208685046a11c85e8ad32895ded33a249", "frame": "a" },
+      { "address": "0x5c2ed810328349100a66b82b78a1791b101c9d61", "frame": "a" },
+      { "address": "0xbc0f50ccb8514aa7dfeb297521c4bdebc9c7d22d", "frame": "wa" }
+    ],
+    "42161": [
+      "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+      { "address": "0x078f358208685046a11c85e8ad32895ded33a249", "frame": "a" },
+      {
+        "address": "0x32b95fbe04e5a51cf99feef4e57cf7e3fc9c5a93",
+        "frame": "wa"
+      },
+      { "address": "0x52dc1feefa4f9a99221f93d79da46ae89b8c0967", "frame": "wa" }
+    ],
+    "43114": [
+      "0x50b7545627a5162f82a992c33b87adc75187b218",
+      { "address": "0x078f358208685046a11c85e8ad32895ded33a249", "frame": "a" },
+      { "address": "0x686bef2417b6dc32c50a3cbfbcc3bb60e1e9a15d", "frame": "a" },
+      { "address": "0xe3c0f42eaf1a4bfe37cba105e5463564ba7730ae", "frame": "wa" }
+    ],
+    "59144": [
+      "0x3aab2285ddcddad8edf438c1bab47e1a9d05a9b4",
+      { "address": "0x37f7e06359f98162615e016d0008023d910bb576", "frame": "a" }
+    ]
+  }
 }

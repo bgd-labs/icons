@@ -1,5 +1,6 @@
 {
   "name": "Gnosis",
   "chainId": 100,
-  "brandColor": "#04795b"
+  "brandColor": "#04795b",
+  "aliases": [10200]
 }
