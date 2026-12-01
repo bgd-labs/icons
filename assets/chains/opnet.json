@@ -2,5 +2,5 @@
   "name": "OP Mainnet",
   "chainId": 10,
   "brandColor": "#e93431",
-  "aliases": [420, 11155420]
+  "aliases": ["optimism", 420, 11155420]
 }

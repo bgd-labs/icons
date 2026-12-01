@@ -1,7 +1,6 @@
 {
   "symbol": "PT-eUSDe",
-  "name": "PT Ethena eUSDe",
-  "aliases": ["PT-eUSDe"],
+  "name": "PT Ethereal eUSDe",
   "brandColor": "#6adfc2",
   "addresses": {
     "1": [

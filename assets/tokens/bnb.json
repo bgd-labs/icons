@@ -2,7 +2,7 @@
   "symbol": "BNB",
   "name": "BNB",
   "aliases": ["WBNB"],
-  "brandColor": "#e7bb41",
+  "brandColor": "#f0b90b",
   "addresses": {
     "56": [
       "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",

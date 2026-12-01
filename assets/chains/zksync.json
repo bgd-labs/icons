@@ -1,5 +1,6 @@
 {
   "name": "zkSync Era",
   "chainId": 324,
-  "aliases": [300]
+  "aliases": ["zksyncera", 300],
+  "brandColor": "#000000"
 }

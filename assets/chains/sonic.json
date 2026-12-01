@@ -1,6 +1,1 @@
-{
-  "name": "Sonic",
-  "chainId": 146,
-  "crossType": true,
-  "aliases": [57054]
-}
+{ "name": "Sonic", "chainId": 146, "aliases": [57054], "brandColor": "#131315" }

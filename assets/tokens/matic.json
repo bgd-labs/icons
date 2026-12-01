@@ -1,7 +1,7 @@
 {
   "symbol": "MATIC",
   "name": "Polygon",
-  "aliases": ["WMATIC"],
+  "aliases": ["WMATIC", "POL", "WPOL"],
   "brandColor": "#7342db",
   "addresses": {
     "137": [

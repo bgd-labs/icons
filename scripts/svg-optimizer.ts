@@ -2,13 +2,14 @@ import { optimize } from 'svgo'
 
 export function optimizeSvg(svgContent: string, prefixName: string): string {
   const result = optimize(svgContent, {
+    multipass: true,
     plugins: [
       {
         name: 'preset-default',
         params: {
           overrides: {
-            cleanupIds: false,
-            collapseGroups: false,
+            cleanupIds: { minify: true },
+            convertPathData: { makeArcs: false },
           },
         },
       },

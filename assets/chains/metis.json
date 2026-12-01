@@ -1,6 +1,1 @@
-{
-  "name": "Metis",
-  "chainId": 1088,
-  "crossType": true,
-  "brandColor": "#00dacc"
-}
+{ "name": "Metis", "chainId": 1088, "brandColor": "#00dacc" }
