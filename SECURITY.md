@@ -41,7 +41,7 @@ A few notes on the runtime surface, so reports can be scoped accurately:
   `docs/adr/0007-catalogue-manifest-fallback.md`.
 
 - **Static address CDN (`icons.bgdlabs.com/v1/`).** Pure static files hosted on
-  Cloudflare Pages with no runtime Worker/server code. Always load CDN URLs via
+  Cloudflare Workers Static Assets with no `main` script (zero runtime JS). Always load CDN URLs via
   `<img src="…">` (or CSS `background-image` / `mask-image`) with
   `referrerpolicy="no-referrer"` — never `fetch()` + `innerHTML`. Served `.svg`
   files include `Content-Security-Policy: sandbox` and
