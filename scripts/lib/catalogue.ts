@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs'
 import { basename, dirname, resolve } from 'path'
 import type { IdentityAsset } from '../../packages/core/src/internal/identity'
+import type { TokenAddresses } from './addresses'
 
 // ICONS_ASSETS_DIR points the whole pipeline (validate, generate,
 // size-limit budgets) at an alternate asset tree — used by scripts/stress.ts
@@ -29,6 +30,7 @@ export interface TokenMeta {
   // one type (the cross-type duplicate check reads it).
   crossType: boolean
   aliases: string[]
+  addresses?: TokenAddresses
 }
 
 export interface ChainMeta {
@@ -172,6 +174,9 @@ function tokenMeta(jsonPath: string): TokenMeta {
     bundle: meta.bundle === true,
     crossType: meta.crossType === true,
     aliases: ((meta.aliases as (string | number)[]) || []).map(String),
+    ...(meta.addresses !== undefined
+      ? { addresses: meta.addresses as TokenAddresses }
+      : {}),
   }
 }
 
