@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 /**
- * Hash routing — works on static Pages with no server rewrite, and matches
- * the `#/docs` convention. No router dependency: just parse
- * `location.hash` and re-render on `hashchange`.
+ * Hash routing — works on static hosting with no server rewrite. No router
+ * dependency: parse `location.hash` and notify subscribers on change.
+ * `navigate(route, { replace: true })` lets keyboard grid navigation move the
+ * selection without stacking a history entry per arrow press.
  */
 export type Route =
   | { name: 'gallery' }
@@ -25,16 +26,6 @@ export function parseHash(hash: string): Route {
   return { name: 'gallery' }
 }
 
-export function useRoute(): Route {
-  const [route, setRoute] = useState(() => parseHash(window.location.hash))
-  useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash))
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-  return route
-}
-
 export function href(route: Route): string {
   switch (route.name) {
     case 'gallery':
@@ -44,4 +35,56 @@ export function href(route: Route): string {
     case 'docs':
       return '#/docs'
   }
+}
+
+const listeners = new Set<() => void>()
+let current = typeof window === 'undefined' ? '' : window.location.hash
+let cached: Route = parseHash(current)
+// True while the current route came from a keyboard step through the grid.
+// The stage reads it to skip the draft-in animation, which should play when
+// someone picks an icon, not on every arrow press.
+let instant = false
+
+function emit() {
+  const next = window.location.hash
+  if (next === current) return
+  current = next
+  cached = parseHash(next)
+  listeners.forEach((l) => l())
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => {
+    instant = false
+    emit()
+  })
+}
+
+export const isInstantNavigation = () => instant
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function navigate(
+  route: Route,
+  { replace = false, instant: quiet = false } = {},
+) {
+  const target = href(route)
+  if (replace) {
+    history.replaceState(history.state, '', target)
+    instant = quiet
+    emit()
+  } else {
+    window.location.hash = target
+  }
+}
+
+export function useRoute(): Route {
+  return useSyncExternalStore(
+    subscribe,
+    () => cached,
+    () => cached,
+  )
 }

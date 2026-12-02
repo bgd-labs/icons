@@ -1,37 +1,50 @@
 import type { ReactNode } from 'react'
 import { CopyButton } from './CopyButton'
+import { CheckGlyph, CopyGlyph } from './ui-icons'
 
 /**
- * Dark, horizontally-scrollable code block shared by the docs + detail pages.
- * Pass `copyText` to overlay a copy button in the top-right corner.
+ * Code panel shared by the inspector and docs: a graphite plate in mono type,
+ * wrapping long lines. Pass `copyText` to add a copy control.
  */
 export function CodeBlock({
   children,
   copyText,
+  label,
 }: {
   children: string
   copyText?: string
+  label?: ReactNode
 }) {
   return (
-    <div className="relative">
-      <pre className="bg-gray-900 text-gray-100 text-sm p-4 overflow-x-auto">
+    <figure className="group/code relative bg-code text-code-ink">
+      {label && (
+        <figcaption className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[12.5px] font-medium text-code-ink-2">
+          {label}
+        </figcaption>
+      )}
+      <pre
+        className={`overflow-x-auto whitespace-pre-wrap px-5 py-4.5 font-mono text-[13px] leading-[1.7] [overflow-wrap:anywhere] ${copyText != null && !label ? 'pr-14' : ''}`}
+      >
         <code>{children}</code>
       </pre>
       {copyText != null && (
         <CopyButton
           text={copyText}
-          label="Copy"
-          className="absolute top-2 right-2 text-xs font-medium px-2.5 py-1 text-gray-400 border border-white/10 bg-gray-900/80 backdrop-blur-sm hover:text-white hover:border-white/25 transition-[color,border-color,scale] active:scale-[0.96] cursor-pointer"
-        />
+          aria-label="Copy code"
+          copied={<CheckGlyph />}
+          className={`absolute grid size-8 place-items-center bg-code text-code-ink-2 transition-[color,background-color,scale] hover:bg-white/10 hover:text-code-ink before:absolute before:-inset-1 active:scale-[0.97] ${label ? 'top-1.5' : 'top-2.5'} right-2.5`}
+        >
+          <CopyGlyph />
+        </CopyButton>
       )}
-    </div>
+    </figure>
   )
 }
 
 /** Inline monospace token for prose. */
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
-    <code className="font-mono text-[0.85em] text-gray-800 bg-gray-100 px-1 py-0.5 rounded">
+    <code className="bg-paper-3 px-1 py-px font-mono text-[0.86em] text-ink">
       {children}
     </code>
   )
