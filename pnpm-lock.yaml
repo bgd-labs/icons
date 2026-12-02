@@ -24,8 +24,8 @@ importers:
   .:
     devDependencies:
       '@aave-dao/aave-address-book':
-        specifier: ^4.78.1
-        version: 4.78.1(viem@2.58.8(typescript@5.9.3))
+        specifier: ^4.81.0
+        version: 4.81.0(viem@2.58.8(typescript@5.9.3))
       '@arethetypeswrong/cli':
         specifier: ^0.18.0
         version: 0.18.3
@@ -185,8 +185,8 @@ importers:
 
 packages:
 
-  '@aave-dao/aave-address-book@4.78.1':
-    resolution: {integrity: sha512-3Hs+ujXRG50n9BlVGzZcb0l5UGrlVj6sBYV6uJowhXZsxH1eM/XF1oxOQlVJuXF1pB2KaB+u8emS55J5L6+DLA==}
+  '@aave-dao/aave-address-book@4.81.0':
+    resolution: {integrity: sha512-7zWzN+Kx0vnB/S+f4OEco4sD1qpddMcYGkfdLcOih6mdoPUSc6oG4OSCprdG/3UKO1Go3WIX39CGC/Z88zTMbg==}
     peerDependencies:
       viem: ^2.23.5
 
@@ -2880,7 +2880,7 @@ packages:
 
 snapshots:
 
-  '@aave-dao/aave-address-book@4.78.1(viem@2.58.8(typescript@5.9.3))':
+  '@aave-dao/aave-address-book@4.81.0(viem@2.58.8(typescript@5.9.3))':
     dependencies:
       viem: 2.58.8(typescript@5.9.3)
 
