@@ -195,7 +195,7 @@ export default function Gallery({
           )}
 
           <div
-            className={`${GUTTER} flex items-baseline justify-between pb-5 pt-7 ${addressMode && icons.length === 0 ? 'hidden' : ''}`}
+            className={`${GUTTER} flex h-14 items-center justify-between border-b border-rule ${addressMode && icons.length === 0 ? 'hidden' : ''}`}
           >
             <p className="nums text-[13px] text-ink-3" aria-live="polite">
               {icons.length === COUNTS[view.type]
@@ -226,7 +226,7 @@ export default function Gallery({
               ref={gridRef}
               onKeyDown={onGridKeyDown}
               aria-label="Icons"
-              className="-mr-px grid border-t border-rule [&>li]:border-b [&>li]:border-r [&>li]:border-rule"
+              className="-mr-px grid [&>li]:border-b [&>li]:border-r [&>li]:border-rule"
               style={{
                 gridTemplateColumns: `repeat(auto-fill, minmax(${cell.min}px, 1fr))`,
               }}
@@ -342,7 +342,7 @@ function EmptyState({
   onReset: () => void
 }) {
   return (
-    <div className="mx-5 mb-10 grid place-items-center border border-dashed border-rule-2 px-6 py-20 text-center sm:mx-8">
+    <div className="mx-5 mb-10 mt-8 grid place-items-center border border-dashed border-rule-2 px-6 py-20 text-center sm:mx-8">
       <div className="max-w-sm">
         <p className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
           No {type === 'all' ? 'icon' : type} matches “{query}”
