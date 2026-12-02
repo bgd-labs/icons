@@ -39,6 +39,31 @@ manifest per `baseUrl`, resolves the caller's raw value against it with
 the explicit type if given, and fetches the SVG only on a hit. A miss
 renders the placeholder with zero SVG requests.
 
+## Why jsDelivr and not icons.bgdlabs.com
+
+We run our own CDN at `icons.bgdlabs.com/v1`. It has a different job, and
+it does not fit the fallback:
+
+- **It is unversioned.** `/v1` is the URL format, and its contents are
+  whatever the last deploy wrote. The fallback needs a manifest and art
+  that belong to one published release, a default that tracks the latest
+  release in the installed major, and a way to pin an exact version.
+  jsDelivr serves every npm version at its own URL, so all three come for
+  free, with immutable caching on exact versions.
+- **It has a different layout.** The address CDN is keyed by chain id and
+  contract address for plain `<img>` use. It does not serve the catalogue
+  layout (`manifest.json` plus `{tokens,chains,brands}/{id}_{variant}.svg`).
+- **It only carries released content.** The catalogue is in the npm
+  tarball, so the fallback cannot serve anything that was not published.
+  It needs no deploy step and keeps working if ours breaks.
+
+The costs are a third-party runtime origin (see Consequences) and up to
+12 hours of edge cache before a release reaches the default URL. Teams
+that would rather not depend on jsDelivr can mirror `catalogue/v1` from
+the npm package to their own host and set `baseUrl`. Copying the
+catalogue onto `icons.bgdlabs.com` as well remains possible, but it would
+offer no version pinning unless every release were kept.
+
 ## Consequences
 
 - The fallback can now render icons the installed package does not ship:

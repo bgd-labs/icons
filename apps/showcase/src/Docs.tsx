@@ -21,6 +21,7 @@ const TOC = [
   'Frames',
   'Without React',
   'Address CDN',
+  'Runtime fallback',
   'Adding an icon',
   'SVG rules',
   'Metadata',
@@ -227,6 +228,40 @@ getMeta('wbnb')         // → resolves alias → bnb metadata`}</CodeBlock>
 tokenIconUrl(1, '0xA0b8…eB48')            // EIP-55 in, lowercase out
 tokenIconUrl(1, '0xA0b8…eB48', { format: 'png' })
 chainIconUrl(8453, { mono: true })`}</CodeBlock>
+            </Section>
+
+            <Section title="Runtime fallback">
+              <P>
+                Off by default. With <InlineCode>enableFallback</InlineCode>,{' '}
+                <InlineCode>{'<Icon>'}</InlineCode> can render an icon, symbol,
+                alias or chain id that shipped in a release newer than the one
+                you installed. It loads one catalogue manifest, resolves the
+                value against it, and fetches only that SVG. Anything else
+                renders the placeholder.
+              </P>
+              <CodeBlock>{`import { IconProvider } from '@bgd-labs/icons-react'
+
+<IconProvider enableFallback>
+  <App />
+</IconProvider>`}</CodeBlock>
+              <P>
+                The catalogue ships inside the npm package and is served by
+                jsDelivr, not by <InlineCode>icons.bgdlabs.com</InlineCode>.
+                jsDelivr serves every published version at its own URL. The
+                default tracks the latest release in your major version, and the
+                SVGs come from the exact release the manifest names, cached as
+                immutable. The address CDN only holds the latest deploy, so it
+                has no versions to pin. Allow{' '}
+                <InlineCode>cdn.jsdelivr.net</InlineCode> in{' '}
+                <InlineCode>connect-src</InlineCode> if you use a CSP. To freeze
+                the content, pin an exact version:
+              </P>
+              <CodeBlock>{`<IconProvider
+  enableFallback
+  baseUrl="https://cdn.jsdelivr.net/npm/@bgd-labs/icons@0.7.0/catalogue/v1"
+>
+  <App />
+</IconProvider>`}</CodeBlock>
             </Section>
 
             <hr className="border-rule" />
