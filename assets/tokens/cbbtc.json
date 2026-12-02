@@ -8,6 +8,11 @@
       "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
       { "address": "0x5c647ce0ae10658ec44fa4e11a51c96e94efd1dd", "frame": "a" }
     ],
+    "143": [
+      "0xd18b7ec58cdf4876f6afebd3ed1730e4ce10414b",
+      { "address": "0x1f5e388861a32226c716e922ce748a6fee5e8e57", "frame": "a" },
+      { "address": "0xd46d988c0055eff66eeaad582e985d3805ad6d2b", "frame": "wa" }
+    ],
     "8453": [
       "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
       { "address": "0xbdb9300b7cde636d9cd4aff00f6f009ffbbc8ee6", "frame": "a" },

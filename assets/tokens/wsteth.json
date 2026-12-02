@@ -41,13 +41,19 @@
       { "address": "0xf59036caebea7dc4b86638dfa2e3c97da9fccd40", "frame": "a" },
       { "address": "0x5274453f4cd5dd7280011a1cca3b9e1b78ec59a6", "frame": "wa" }
     ],
+    "143": [
+      "0x10aeaf63194db8d453d4d85a06e5efe1dd0b5417",
+      { "address": "0xc31e3a273a93d238ce49b053f801e8f385375df7", "frame": "a" },
+      { "address": "0x50591a9f86972c591b6fe858b465f5b65d5c24ee", "frame": "wa" }
+    ],
     "324": [
       "0x703b52f2b28febcb60e1372858af5b18849fe867",
       { "address": "0xd4e607633f3d984633e946aea4eb71f92564c1c9", "frame": "a" }
     ],
     "4326": [
       "0x601ac63637933d88285a025c685ac4e9a92a98da",
-      { "address": "0xad2de503b5c723371d6b38a5224a2e12e103dfb8", "frame": "a" }
+      { "address": "0xad2de503b5c723371d6b38a5224a2e12e103dfb8", "frame": "a" },
+      { "address": "0x03a53f1fabc40d548198ecd79997600982b0a36e", "frame": "wa" }
     ],
     "8453": [
       "0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452",

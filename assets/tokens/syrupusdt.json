@@ -14,6 +14,11 @@
     "9745": [
       "0xc4374775489cb9c56003bf2c9b12495fc64f0771",
       { "address": "0xd4ee376c40edc83832aaafc18fc0272660f5e90b", "frame": "a" }
+    ],
+    "57073": [
+      "0x8a76fe7fa6da27f85a626c5c53730b38d13603d7",
+      { "address": "0x9d97196e7e6652e82c2f0fe93a9b3876e3d8528e", "frame": "a" },
+      { "address": "0x6a157d504548c6b20a3d2635dafe8b5fe7cc9483", "frame": "wa" }
     ]
   }
 }

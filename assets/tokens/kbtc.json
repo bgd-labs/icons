@@ -5,7 +5,8 @@
   "addresses": {
     "57073": [
       "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
-      { "address": "0xc712c3a5624de08ea593fb23270804b47942564e", "frame": "a" }
+      { "address": "0xc712c3a5624de08ea593fb23270804b47942564e", "frame": "a" },
+      { "address": "0x82547f1435b6c8ff00ead830b94f169a02f642f0", "frame": "wa" }
     ]
   }
 }

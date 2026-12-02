@@ -33,7 +33,11 @@
     "42161": [
       "0xba5ddd1f9d7f570dc94a51479a000e3bce967196",
       { "address": "0xf329e36c7bf6e5e86ce2150875a84ce77f477375", "frame": "a" },
-      { "address": "0x1c0c8eced17ae093b3c1a1a8ffebe2e9513a9346", "frame": "wa" }
+      {
+        "address": "0x1c0c8eced17ae093b3c1a1a8ffebe2e9513a9346",
+        "frame": "wa"
+      },
+      { "address": "0xd3642a6e9fa95961130497727dc3ae6c38d625e7", "frame": "wa" }
     ],
     "43114": [
       "0x63a72806098bd3d9520cc43356dd78afe5d386d9",

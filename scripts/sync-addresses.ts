@@ -3,7 +3,7 @@
 // pnpm icons:sync-addresses [--check]
 //
 // Seeds/updates the optional `addresses` map in `assets/tokens/*.json` from
-// `@bgd-labs/aave-address-book/tokenlist` plus the standard ERC-7528 native
+// `@aave-dao/aave-address-book/tokenlist` plus the standard ERC-7528 native
 // gas-token sentinel (`0xeeee...eeee`) for chains present in `assets/chains/`.
 //
 // Existing manually authored addresses are preserved; output is canonically
@@ -31,7 +31,7 @@ import { bold, cyan, dim, green, padLabel, yellow } from './lib/ansi'
 const CHECK_ONLY = process.argv.includes('--check')
 
 async function loadTokenlist(): Promise<TokenlistEntry[]> {
-  const mod = (await import('@bgd-labs/aave-address-book/tokenlist')) as {
+  const mod = (await import('@aave-dao/aave-address-book/tokenlist')) as {
     tokens?: TokenlistEntry[]
     default?: {
       tokens?: TokenlistEntry[]
@@ -42,7 +42,7 @@ async function loadTokenlist(): Promise<TokenlistEntry[]> {
     mod.tokens ?? mod.default?.tokens ?? mod.default?.default?.tokens
   if (!Array.isArray(tokens)) {
     throw new Error(
-      'Could not read tokens array from @bgd-labs/aave-address-book/tokenlist',
+      'Could not read tokens array from @aave-dao/aave-address-book/tokenlist',
     )
   }
   return tokens

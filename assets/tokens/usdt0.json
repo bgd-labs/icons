@@ -3,9 +3,19 @@
   "name": "USDT0",
   "brandColor": "#53b58a",
   "addresses": {
+    "143": [
+      "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
+      { "address": "0x9531e6bc99d7f7f0596ed7ba5b846ba9eb60468c", "frame": "a" },
+      { "address": "0x5e7109a755fd2b86361f95065cde07fbab50ca1d", "frame": "wa" }
+    ],
+    "196": [
+      "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+      { "address": "0xf356ae412db5df43bd3a10746f7ad4e1c4de4297", "frame": "a" }
+    ],
     "4326": [
       "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
-      { "address": "0xe2283e01a667b512c340f19b499d86fbc885d5ef", "frame": "a" }
+      { "address": "0xe2283e01a667b512c340f19b499d86fbc885d5ef", "frame": "a" },
+      { "address": "0x31552822e76a991ceb44de047a26441e530d6510", "frame": "wa" }
     ],
     "5000": [
       "0x779ded0c9e1022225f8e0630b35a9b54be713736",
@@ -27,7 +37,8 @@
     ],
     "57073": [
       "0x0200c29006150606b650577bbe7b6248f58470c1",
-      { "address": "0x99cbf1ff4527675ed3301671105c9f7748fb8a04", "frame": "a" }
+      { "address": "0x99cbf1ff4527675ed3301671105c9f7748fb8a04", "frame": "a" },
+      { "address": "0x977cc5164a4e618d830a84dda2cb01354c2ebe7e", "frame": "wa" }
     ]
   }
 }

@@ -16,9 +16,11 @@
       { "address": "0xe728577e9a1fe7032bc309b4541f58f45443866e", "frame": "a" }
     ],
     "9745": [
+      "0x23b17d3944742ace3d0c71586fcb320d1e4a1ed2",
       "0x54dc267be2839303ff1e323584a16e86cec4aa44",
       "0x93b544c330f60a2aa05ced87aeeffb8d38fd8c9a",
       { "address": "0x9326fa5a71c93d5de313c91c3b80d74d0c3a0f5a", "frame": "a" },
+      { "address": "0xdedff537fcba1169e673f78ee23d109885741016", "frame": "a" },
       { "address": "0xea601a9fecf80bfc529f08a51bd8cb0d72fc862a", "frame": "a" }
     ]
   }

@@ -36,7 +36,7 @@ Worker code):
 - **Native gas tokens:** Seeded at the ERC-7528 sentinel address
   `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` on each supported chain.
 - **Source of truth:** Optional `addresses` map on `assets/tokens/*.json`,
-  seeded from `@bgd-labs/aave-address-book/tokenlist` (`devDependency` only)
+  seeded from `@aave-dao/aave-address-book/tokenlist` (`devDependency` only)
   via `pnpm icons:sync-addresses` and validated for lowercase hex format,
   known frame IDs, and strict cross-token `(chainId, address)` uniqueness.
 - **Keep per-address files out of npm:** `@bgd-labs/icons` on npm stays lean

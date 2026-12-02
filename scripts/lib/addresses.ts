@@ -1,5 +1,5 @@
 // Pure helpers for token contract addresses: validation, collision detection,
-// deterministic merging, and mapping @bgd-labs/aave-address-book tokenlist
+// deterministic merging, and mapping @aave-dao/aave-address-book tokenlist
 // entries to canonical token ids + frame overlays.
 
 export const NATIVE_TOKEN_ADDRESS = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
@@ -350,7 +350,7 @@ function frameForDerivedToken(
 }
 
 /**
- * Maps entries from `@bgd-labs/aave-address-book/tokenlist` onto canonical
+ * Maps entries from `@aave-dao/aave-address-book/tokenlist` onto canonical
  * token ids (with optional frame overlays for aTokens, wa/stataTokens, and
  * Umbrella staked tokens).
  */
