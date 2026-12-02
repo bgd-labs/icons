@@ -1,39 +1,38 @@
-import { BGD_LABS_URL, REPO_URL } from './links'
+import { version as coreVersion } from '../../../packages/core/package.json'
+import { version as reactVersion } from '../../../packages/react/package.json'
+import { BGD_LABS_URL, CONTRIBUTING_URL, REPO_URL } from './links'
+import { COLUMN, GUTTER } from './layout'
 import { href } from './router'
 
-const linkClass =
-  'text-xs text-gray-400 font-medium hover:text-gray-800 transition-colors'
+const link = 'text-ink-2 transition-colors hover:text-ink'
 
-function Dot() {
-  return <div className="size-1 bg-stone-200 rounded-full" />
-}
-
-/**
- * Shared footer nav. It doubles as the site's only navigation, so the internal
- * route (Docs) lives here alongside the external links, so every page gets the
- * same, correct set.
- */
 export function Footer() {
   return (
-    <div className="border-t border-gray-100">
-      <div className="container max-w-5xl border-x border-gray-100 mx-auto py-3 px-4 flex items-center justify-center gap-3 flex-wrap">
-        <a href={BGD_LABS_URL} className={linkClass}>
+    <footer className="border-t border-rule">
+      <div
+        className={`${COLUMN} ${GUTTER} flex flex-wrap items-center gap-x-6 gap-y-3 border-rule bg-paper py-7 text-[13px]`}
+      >
+        <a href={BGD_LABS_URL} className={link}>
           BGD Labs
         </a>
-        <Dot />
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
-          className={linkClass}
-        >
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className={link}>
           GitHub
         </a>
-        <Dot />
-        <a href={href({ name: 'docs' })} className={linkClass}>
+        <a href={href({ name: 'docs' })} className={link}>
           Docs
         </a>
+        <a
+          href={CONTRIBUTING_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={link}
+        >
+          Add an icon
+        </a>
+        <span className="nums ml-auto font-mono text-[11px] text-ink-3">
+          icons {coreVersion} · icons-react {reactVersion} · MIT
+        </span>
       </div>
-    </div>
+    </footer>
   )
 }

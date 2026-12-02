@@ -1,63 +1,72 @@
-import { useState, type ComponentPropsWithoutRef } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 
-interface CopyButtonProps extends ComponentPropsWithoutRef<'button'> {
-  /** Text written to the clipboard on click. */
-  text: string
-  /** Idle label. */
-  label?: string
-  /** Label shown briefly after a successful copy. */
-  copiedLabel?: string
+interface CopyButtonProps extends Omit<
+  ComponentPropsWithoutRef<'button'>,
+  'children'
+> {
+  /** Text written to the clipboard on click (or a thunk, for lazy payloads). */
+  text: string | (() => string | null | undefined)
+  /** Idle content. */
+  children: ReactNode
+  /** Content shown briefly after a successful copy. */
+  copied?: ReactNode
 }
 
 /**
- * Copies `text` to the clipboard and flips its label to `copiedLabel` for
- * ~1.2s. Unstyled on purpose — pass className/style to skin it.
- *
- * The two labels are stacked in a single grid cell so the button sizes to the
- * wider of them and never reflows its neighbours when the text swaps; they
- * cross-fade (opacity + a hair of scale/blur) rather than hard-cut.
+ * Copies `text` and swaps to `copied` for ~1.2s. Both states share one grid
+ * cell so the button keeps the width of the wider one and never reflows its
+ * neighbours; they cross-fade rather than hard-cut.
  */
 export function CopyButton({
   text,
-  label = 'Copy',
-  copiedLabel = 'Copied',
+  children,
+  copied: copiedContent = 'Copied',
   ...rest
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false)
+  const timer = useRef<number>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const onClick = () => {
-    if (!text) return
-    navigator.clipboard.writeText(text).then(() => {
+    const value = typeof text === 'function' ? text() : text
+    if (!value) return
+    navigator.clipboard.writeText(value).then(() => {
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 1200)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => setCopied(false), 1200)
     })
   }
 
+  const swap =
+    'col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-[opacity,scale,filter] duration-200 ease-out'
+  const hidden = { opacity: 0, scale: '0.92', filter: 'blur(2px)' }
+
   return (
-    <button type="button" onClick={onClick} disabled={!text} {...rest}>
-      <span className="grid [grid-template-areas:'stack'] place-items-center">
+    <button type="button" onClick={onClick} {...rest}>
+      <span className="grid">
         <span
           aria-hidden={copied}
-          className="[grid-area:stack] transition-[opacity,scale,filter] duration-200 ease-out"
-          style={
-            copied
-              ? { opacity: 0, scale: '0.9', filter: 'blur(2px)' }
-              : undefined
-          }
+          className={swap}
+          style={copied ? hidden : undefined}
         >
-          {label}
+          {children}
         </span>
         <span
           aria-hidden={!copied}
-          className="[grid-area:stack] transition-[opacity,scale,filter] duration-200 ease-out"
-          style={
-            copied
-              ? undefined
-              : { opacity: 0, scale: '0.9', filter: 'blur(2px)' }
-          }
+          className={swap}
+          style={copied ? undefined : hidden}
         >
-          {copiedLabel}
+          {copiedContent}
         </span>
+      </span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Copied to clipboard' : ''}
       </span>
     </button>
   )
