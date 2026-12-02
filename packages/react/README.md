@@ -88,6 +88,17 @@ writing). To freeze it, pin an exact version:
 > **Breaking (0.x):** `IconProvider` no longer takes `branch`, and `baseUrl`
 > now points at a catalogue root rather than a GitHub raw URL.
 
+### Why jsDelivr?
+
+The catalogue ships inside the `@bgd-labs/icons` npm package, and jsDelivr
+serves every published version at its own URL. That is what makes the
+default track your major version, keeps the manifest and SVGs from the
+same release, and lets you pin an exact version. The address CDN at
+`icons.bgdlabs.com` holds only the latest deploy, in a different layout,
+so it cannot do that. To avoid the third-party origin, copy
+`node_modules/@bgd-labs/icons/catalogue/v1` to your own host and point
+`baseUrl` at it. See [ADR-0007](https://github.com/bgd-labs/icons/blob/main/docs/adr/0007-catalogue-manifest-fallback.md).
+
 ### Why opt-in?
 
 The fallback fetches from `cdn.jsdelivr.net` at runtime. That is a runtime
