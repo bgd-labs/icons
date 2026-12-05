@@ -46,6 +46,11 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ['**/dist/', '**/generated/', '**/node_modules/'],
+    ignores: [
+      '**/dist/',
+      '**/generated/',
+      '**/node_modules/',
+      '.claude/worktrees/',
+    ],
   },
 )

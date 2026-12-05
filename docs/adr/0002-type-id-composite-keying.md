@@ -17,7 +17,7 @@ that the resolver eventually discards.
 
 - Lazy-loaded React components are the structural exception: they live
   behind per-type shard dispatchers reached by dynamic import, so the
-  type is carried by the shard rather than the key (see CONTEXT.md).
+  type is carried by the shard rather than the key (see ADR-0005).
 - The generated alias maps live only in `@bgd-labs/icons`; the React
   package imports the core map instead of shipping a second copy.
 - The cost is one string concatenation per lookup. The maps remain O(1).

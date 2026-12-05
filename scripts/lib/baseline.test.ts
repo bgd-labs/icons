@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { readBaseline } from './baseline.ts'
+import { branchWarnings, readBaseline } from './baseline.ts'
 
 let repo: string
 let plain: string
@@ -117,5 +117,71 @@ describe('readBaseline', () => {
     expect(readBaseline(join(plain, 'x.json'), { redirected: false })).toBe(
       'plain',
     )
+  })
+})
+
+describe('branchWarnings', () => {
+  function repoWithMain() {
+    const dir = mkdtempSync(join(tmpdir(), 'branch-warn-'))
+    const run = (...a: string[]) =>
+      execFileSync(
+        'git',
+        ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a],
+        { stdio: 'ignore' },
+      )
+    run('init', '-q', '-b', 'main')
+    mkdirSync(join(dir, 'assets'))
+    writeFileSync(join(dir, 'assets/a.json'), 'a')
+    run('add', '.')
+    run('commit', '-qm', 'main')
+    run('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    return { dir, run }
+  }
+
+  it('flags running on main', () => {
+    const { dir } = repoWithMain()
+    try {
+      const w = branchWarnings(dir, 'icon/token-x')
+      expect(w).toHaveLength(1)
+      expect(w[0]).toMatch(
+        /^On main: .*git switch -c icon\/token-x origin\/main/,
+      )
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('is quiet on an icon branch that only touches assets and changesets', () => {
+    const { dir, run } = repoWithMain()
+    try {
+      run('switch', '-qc', 'icon/token-x')
+      mkdirSync(join(dir, '.changeset'))
+      writeFileSync(join(dir, 'assets/x.json'), 'x')
+      writeFileSync(join(dir, '.changeset/icon-token-x.md'), 'x')
+      run('add', '.')
+      run('commit', '-qm', 'icon')
+      expect(branchWarnings(dir, 'icon/token-x')).toEqual([])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('flags a branch that carries unrelated commits since origin/main', () => {
+    const { dir, run } = repoWithMain()
+    try {
+      run('switch', '-qc', 'feat/other')
+      writeFileSync(join(dir, 'README.md'), 'x')
+      run('add', '.')
+      run('commit', '-qm', 'other')
+      const w = branchWarnings(dir, 'icon/token-x')
+      expect(w).toHaveLength(1)
+      expect(w[0]).toMatch(/changes 1 file\(s\) outside .*\(README\.md\)/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('is empty outside a work tree', () => {
+    expect(branchWarnings(plain, 'icon/token-x')).toEqual([])
   })
 })
