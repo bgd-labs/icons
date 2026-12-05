@@ -150,8 +150,6 @@ non-mutating `validate:check`, so commit what `pnpm validate` fixes.
 
 - `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm test` must all pass.
 - Add a changeset for any consumer-visible change: `pnpm changeset`.
-- No `CHANGELOG.md` files are kept (changesets runs with `changelog:
-false`) — release notes live on the GitHub releases page.
 
 ## Releasing
 

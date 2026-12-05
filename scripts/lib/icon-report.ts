@@ -129,3 +129,29 @@ export function composePreviewSheet(pngs: string[][][]): {
     height,
   }
 }
+
+/**
+ * The follow-up steps printed in the `pnpm icon:add` report, filled in for
+ * this icon. Kept here, next to the PR body, so the commands cannot drift
+ * from the files the tool writes.
+ */
+export function nextSteps(
+  draft: ParsedDraft,
+  built: BuiltIcon,
+  paths: { preview: string; prBody: string },
+): string[] {
+  const slug = `${built.type}-${built.id}`
+  const title =
+    built.mode === 'create'
+      ? `feat: add ${draft.name} ${built.type} icon`
+      : `fix: update ${draft.name} ${built.type} icon`
+  const look = built.monoAutoDerived
+    ? 'The mono was derived mechanically (gradients averaged, fine detail can vanish at 16px, and its polarity is not checked): compare the mono row with the full row detail by detail, and if it reads badly supply an official single-colour logo as "mono" and re-run.'
+    : 'Compare the mono row with the full row detail by detail.'
+  return [
+    `Open ${paths.preview} and look at it: light panel left, dark right; full row on top, mono below, at 16/32/64 px. Check the full art is not cropped, off-centre or on a visible square. ${look}`,
+    'pnpm build && pnpm exec vitest run && pnpm format:check',
+    `git add assets .changeset && git commit -m ${JSON.stringify(title)}`,
+    `git push -u origin icon/${slug} && gh pr create --title ${JSON.stringify(title)} --body-file ${paths.prBody}  (leave the attestation box unchecked: only the maintainer can attest; the preview PNG stays local)`,
+  ]
+}

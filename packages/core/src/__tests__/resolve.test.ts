@@ -6,6 +6,7 @@ import {
   resolveOrCandidate,
   resolveToken,
 } from '../resolve'
+import { listIcons } from '../index'
 
 describe('resolve', () => {
   it('resolves a known token alias', () => {
@@ -153,6 +154,37 @@ describe('resolve: Object.prototype keys', () => {
       expect(resolveToken(key)).toBeNull()
       expect(resolveOrCandidate(key).matched).toBe(false)
       expect(resolve('eth', { type: key as unknown as 'token' })).toBeNull()
+    },
+  )
+})
+
+// docs/adr/0001: an id shipped as both a token and a chain resolves to the
+// token unless the caller asks for the chain. Data-driven, so every future
+// collision is covered without editing this test.
+describe('resolve: token-first across types', () => {
+  const chainIds = new Set(listIcons('chain').map((m) => m.id))
+  const shared = listIcons('token')
+    .map((m) => m.id)
+    .filter((id) => chainIds.has(id))
+
+  it('has at least one cross-type id to check', () => {
+    expect(shared).toContain('celo')
+  })
+
+  it.each(shared)('%s', (id) => {
+    expect(resolve(id)).toEqual({ id, type: 'token' })
+    expect(resolve(id, { type: 'chain' })).toEqual({ id, type: 'chain' })
+    expect(resolveChain(id)).toEqual({ id, type: 'chain' })
+  })
+})
+
+// docs/adr/0004: one normalisation rule and one map lookup. Near-misses must
+// stay misses: no prefix, fuzzy or edit-distance matching.
+describe('resolve: no heuristic matching', () => {
+  it.each(['etherium', 'eth2x', 'usdcc', 'wbtcx', 'metamaskk', 'ethereu'])(
+    '%s is a miss',
+    (near) => {
+      expect(resolve(near)).toBeNull()
     },
   )
 })

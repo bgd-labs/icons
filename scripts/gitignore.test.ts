@@ -17,4 +17,17 @@ describe('.gitignore', () => {
       expect(ignored(path)).toBe(true)
     },
   )
+
+  it.each([
+    'packages/core/src/generated/ids.ts',
+    'packages/react/src/generated/tokens/eth.tsx',
+    'packages/core/catalogue/v1/manifest.json',
+    '.icon-previews/token-eth.png',
+  ])('keeps build output out of git: %s', (path) => {
+    expect(ignored(path)).toBe(true)
+  })
+
+  it('keeps agent worktrees out of git', () => {
+    expect(ignored('.claude/worktrees/x/AGENTS.md')).toBe(true)
+  })
 })
