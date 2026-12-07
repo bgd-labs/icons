@@ -1,145 +1,98 @@
 @import 'tailwindcss';
 
-/* ─────────────────────────────────────────────────────────────────────────
- * BLUEPRINT, IN GRAPHITE
- * Light is drafting paper and pencil; dark is the same sheet in graphite.
- * Everything is neutral grey: the catalogue's icons are the only colour, plus
- * the drafter's redline for dimensions and construction lines.
- * ───────────────────────────────────────────────────────────────────────── */
+/* Colours are tokens so the same classes work in light and dark. Light is the
+   original gallery palette: a white column on a gray-50 page, gray-100
+   hairlines, gray-400 labels. */
 :root {
   color-scheme: light;
-  --paper: oklch(0.985 0 0);
-  --paper-2: oklch(0.97 0.001 286);
-  --paper-3: oklch(0.945 0.002 286);
-  --ink: oklch(0.21 0.005 286);
-  --ink-2: oklch(0.44 0.006 286);
-  --ink-3: oklch(0.55 0.007 286);
-  --rule: oklch(0.925 0.002 286);
-  --rule-2: oklch(0.86 0.004 286);
-  --accent: oklch(0.21 0.005 286);
-  --accent-wash: oklch(0.955 0.001 286);
-  --red: oklch(0.58 0.2 27);
-  --code: oklch(0.21 0.005 286);
-  --code-ink: oklch(0.94 0.002 286);
-  --code-ink-2: oklch(0.7 0.006 286);
+  --page: oklch(0.985 0.002 247.839);
+  --paper: #fff;
+  --paper-2: oklch(0.985 0.002 247.839);
+  --paper-3: oklch(0.967 0.003 264.542);
+  --rule: oklch(0.967 0.003 264.542);
+  --rule-2: oklch(0.928 0.006 264.531);
+  --ink: oklch(0.21 0.034 264.665);
+  --ink-2: oklch(0.446 0.03 256.802);
+  --ink-3: oklch(0.551 0.027 264.364);
+  --ink-4: oklch(0.707 0.022 261.325);
+  --code: oklch(0.21 0.034 264.665);
+  --code-ink: oklch(0.967 0.003 264.542);
+  --code-ink-2: oklch(0.707 0.022 261.325);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: oklch(0.2 0.004 286);
-    --paper-2: oklch(0.228 0.005 286);
-    --paper-3: oklch(0.262 0.006 286);
-    --ink: oklch(0.965 0 0);
-    --ink-2: oklch(0.82 0.004 286);
-    --ink-3: oklch(0.68 0.006 286);
-    --rule: oklch(0.285 0.005 286);
-    --rule-2: oklch(0.37 0.006 286);
-    --accent: oklch(0.965 0 0);
-    --accent-wash: oklch(0.255 0.005 286);
-    --red: oklch(0.72 0.16 30);
-    --code: oklch(0.16 0.004 286);
-    --code-ink: oklch(0.93 0.002 286);
-    --code-ink-2: oklch(0.68 0.006 286);
+    --page: oklch(0.17 0.006 264);
+    --paper: oklch(0.205 0.008 264);
+    --paper-2: oklch(0.225 0.009 264);
+    --paper-3: oklch(0.26 0.01 264);
+    --rule: oklch(0.27 0.01 264);
+    --rule-2: oklch(0.34 0.012 264);
+    --ink: oklch(0.967 0.003 264.542);
+    --ink-2: oklch(0.82 0.01 264);
+    --ink-3: oklch(0.7 0.015 264);
+    --ink-4: oklch(0.58 0.018 264);
+    --code: oklch(0.15 0.006 264);
+    --code-ink: oklch(0.93 0.004 264);
+    --code-ink-2: oklch(0.68 0.015 264);
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: oklch(0.2 0.004 286);
-  --paper-2: oklch(0.228 0.005 286);
-  --paper-3: oklch(0.262 0.006 286);
-  --ink: oklch(0.965 0 0);
-  --ink-2: oklch(0.82 0.004 286);
-  --ink-3: oklch(0.68 0.006 286);
-  --rule: oklch(0.285 0.005 286);
-  --rule-2: oklch(0.37 0.006 286);
-  --accent: oklch(0.965 0 0);
-  --accent-wash: oklch(0.255 0.005 286);
-  --red: oklch(0.72 0.16 30);
-  --code: oklch(0.16 0.004 286);
-  --code-ink: oklch(0.93 0.002 286);
-  --code-ink-2: oklch(0.68 0.006 286);
+  --page: oklch(0.17 0.006 264);
+  --paper: oklch(0.205 0.008 264);
+  --paper-2: oklch(0.225 0.009 264);
+  --paper-3: oklch(0.26 0.01 264);
+  --rule: oklch(0.27 0.01 264);
+  --rule-2: oklch(0.34 0.012 264);
+  --ink: oklch(0.967 0.003 264.542);
+  --ink-2: oklch(0.82 0.01 264);
+  --ink-3: oklch(0.7 0.015 264);
+  --ink-4: oklch(0.58 0.018 264);
+  --code: oklch(0.15 0.006 264);
+  --code-ink: oklch(0.93 0.004 264);
+  --code-ink-2: oklch(0.68 0.015 264);
 }
 
 @theme inline {
+  --color-page: var(--page);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-paper-3: var(--paper-3);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
-  --color-rule: var(--rule);
-  --color-rule-2: var(--rule-2);
-  --color-accent: var(--accent);
-  --color-accent-wash: var(--accent-wash);
-  --color-red: var(--red);
+  --color-ink-4: var(--ink-4);
   --color-code: var(--code);
   --color-code-ink: var(--code-ink);
   --color-code-ink-2: var(--code-ink-2);
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  /* ── Browser surfaces ─────────────────────────────────────────────────── */
-  html {
-    background: var(--paper-2);
+  html,
+  body {
+    background: var(--page);
     color: var(--ink);
-    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
-    text-rendering: optimizeLegibility;
-  }
-  body {
-    background: var(--paper-2);
-    caret-color: var(--accent);
-  }
-  ::selection {
-    background: var(--accent);
-    color: var(--paper);
   }
   :focus-visible {
-    outline: 1.5px solid var(--accent);
+    outline: 1.5px solid var(--ink-3);
     outline-offset: 2px;
   }
-  /* Everything that acts on a click shows the hand; Tailwind v4's preflight
-     leaves buttons on the arrow. Disabled controls say so instead. */
-  :is(
-    a[href],
-    button,
-    summary,
-    select,
-    [role='button'],
-    [role='tab'],
-    [role='radio'],
-    [role='option'],
-    input:is(
-      [type='checkbox'],
-      [type='radio'],
-      [type='button'],
-      [type='submit']
-    )
-  ):not(:disabled, [aria-disabled='true']) {
+  /* Tailwind v4's preflight leaves buttons on the arrow cursor. */
+  :is(a[href], button, [role='tab'], [role='radio']):not(
+    :disabled,
+    [aria-disabled='true']
+  ) {
     cursor: pointer;
   }
-  /* No double-tap zoom delay on anything you tap. */
-  :is(
-    a,
-    button,
-    input,
-    select,
-    textarea,
-    summary,
-    [role='button'],
-    [role='tab'],
-    [role='radio']
-  ) {
-    touch-action: manipulation;
-  }
-  :is(button, input, select):disabled,
-  [aria-disabled='true'] {
+  :is(button, input):disabled {
     cursor: not-allowed;
   }
   h1,
@@ -151,185 +104,156 @@
     text-wrap: pretty;
   }
   .nums {
-    font-variant-numeric: tabular-nums slashed-zero;
-  }
-  /* The page keeps the platform scrollbar; only inner scrollers (the
-     inspector, code blocks) get the thin hairline one. */
-  body * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--rule-2) transparent;
-  }
-  @supports not (scrollbar-color: auto) {
-    body *::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    body *::-webkit-scrollbar-thumb {
-      background: var(--rule-2);
-      border: 2px solid transparent;
-      background-clip: content-box;
-    }
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@layer components {
-  /* ── Gallery cell: drafting registration marks ───────────────────────────
- * Four corner brackets drawn with backgrounds, so the cell keeps a single box
- * and the hairline grid stays intact. Hover shows them in rule ink, the
- * selected cell in accent. */
-  .cell {
-    --mark: transparent;
-    --len: 10px;
-    background:
-      linear-gradient(var(--mark), var(--mark)) top 8px left 8px / var(--len)
-        1.5px,
-      linear-gradient(var(--mark), var(--mark)) top 8px left 8px / 1.5px
-        var(--len),
-      linear-gradient(var(--mark), var(--mark)) top 8px right 8px / var(--len)
-        1.5px,
-      linear-gradient(var(--mark), var(--mark)) top 8px right 8px / 1.5px
-        var(--len),
-      linear-gradient(var(--mark), var(--mark)) bottom 8px left 8px / var(--len)
-        1.5px,
-      linear-gradient(var(--mark), var(--mark)) bottom 8px left 8px / 1.5px
-        var(--len),
-      linear-gradient(var(--mark), var(--mark)) bottom 8px right 8px /
-        var(--len) 1.5px,
-      linear-gradient(var(--mark), var(--mark)) bottom 8px right 8px / 1.5px
-        var(--len);
-    background-repeat: no-repeat;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 136px;
-  }
-  @media (hover: hover) {
-    .cell:hover {
-      --mark: var(--rule-2);
-    }
-  }
-  .cell:focus-visible {
-    outline: none;
-    --mark: var(--accent);
-  }
-  .cell[aria-selected='true'] {
-    --mark: var(--accent);
-    background-color: var(--accent-wash);
-  }
+/* Set for the single frame in which the theme changes (see theme.ts). */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
 }
 
-/* ── Inspector stage: the 32-unit drawing grid ──────────────────────────── */
-.drafting {
-  --u: calc(100% / 32);
-  background-image:
-    linear-gradient(to right, var(--rule-2) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule-2) 1px, transparent 1px),
-    linear-gradient(to right, var(--rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
-  background-size:
-    calc(var(--u) * 8) calc(var(--u) * 8),
-    calc(var(--u) * 8) calc(var(--u) * 8),
-    var(--u) var(--u),
-    var(--u) var(--u);
-  box-shadow:
-    inset -1px 0 var(--rule-2),
-    inset 0 -1px var(--rule-2);
-  pointer-events: none;
+/* The header art is drawn for a light page. On dark it is repainted as the
+   same scene in low light rather than inverted: outlines stay darker than
+   every surface, lit tops stay the lightest faces, ground shadows stay dark,
+   and the coins keep their colours. Only the lettering's front faces turn
+   light, so the words stay readable. Every structural shape carries the
+   #111827 outline; the coin glyphs have none, so they are left alone. */
+.header-art {
+  --art-line: #111827;
+  --art-face: #111827;
+  --art-top: #fff;
+  --art-side: #f3f4f6;
+  --art-shade: #d1d5db;
+  --art-flag-text: #fff;
+  --art-shine: #9ca3af;
 }
-
-/* Wireframe: every shape as hairline geometry. Masks and clips are dropped so
-   the construction underneath shows; fills go transparent. */
-.wire svg * {
-  fill: none !important;
-  stroke: currentColor !important;
-  /* user units: ~1px at the stage's size, and dash lengths stay in
-     pathLength space (non-scaling-stroke would break the draft-in dash) */
-  stroke-width: 0.075px !important;
-  mask: none !important;
-  clip-path: none !important;
-}
-.wire svg :is(defs, clipPath, mask, linearGradient, radialGradient) {
-  display: none;
-}
-
-/* The one authored moment: picking an icon drafts it. Linework is drawn in
-   (pathLength=1 on every shape), then the ink floods in underneath. */
-@media (prefers-reduced-motion: no-preference) {
-  .draft-in svg * {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draft 620ms var(--ease-out-expo) forwards;
-  }
-  .ink-in {
-    animation: ink 420ms var(--ease-out-expo) 260ms both;
-  }
-  .wire-fade {
-    animation: wire-out 500ms ease-out 520ms forwards;
-  }
-}
-@keyframes draft {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes ink {
-  from {
-    opacity: 0;
-    filter: blur(3px);
-  }
-}
-@keyframes wire-out {
-  to {
-    opacity: 0;
-  }
-}
-
-/* Phone inspector sheet: rises in, and drops back out the same way, on a
-   steep drawer curve so the shorter exit still reads as one motion. Scoped
-   to phone widths, where the inspector is a sheet; on desktop it's a pinned
-   panel and must not move. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
-  .sheet-in {
-    animation: sheet 380ms var(--ease-out-expo);
-  }
-  .sheet-out {
-    animation: sheet 220ms cubic-bezier(0.32, 0.72, 0, 1) reverse forwards;
-  }
-}
-
-/* Address matches arrive once when a query becomes an address, so the grid
-   shifting down reads as caused rather than as a jump. */
-@media (prefers-reduced-motion: no-preference) {
-  .panel-in {
-    animation: panel-in 180ms var(--ease-out-expo);
-  }
-}
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-@keyframes sheet {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-}
-
-.hairline-x {
-  background-image: linear-gradient(var(--rule), var(--rule));
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-/* The isometric BGD lettering, inverted onto graphite in dark mode. */
 :root[data-theme='dark'] .header-art {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
+  --art-line: oklch(0.12 0.006 264);
+  --art-face: oklch(0.92 0.005 264);
+  --art-top: oklch(0.54 0.012 264);
+  --art-side: oklch(0.45 0.012 264);
+  --art-shade: oklch(0.37 0.01 264);
+  --art-shadow: #000;
+  --art-flat: oklch(0.64 0.012 264);
+  --art-flag-text: oklch(0.205 0.008 264);
+  --art-shine: oklch(0.76 0.012 264);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .header-art {
-    filter: invert(1) hue-rotate(180deg);
-    mix-blend-mode: screen;
+    --art-line: oklch(0.12 0.006 264);
+    --art-face: oklch(0.92 0.005 264);
+    --art-top: oklch(0.54 0.012 264);
+    --art-side: oklch(0.45 0.012 264);
+    --art-shade: oklch(0.37 0.01 264);
+    --art-shadow: #000;
+    --art-flat: oklch(0.64 0.012 264);
+    --art-flag-text: oklch(0.205 0.008 264);
+    --art-shine: oklch(0.76 0.012 264);
+  }
+}
+.header-art [stroke='#111827'] {
+  stroke: var(--art-line);
+}
+.header-art [fill='#111827'][stroke] {
+  fill: var(--art-face);
+}
+.header-art [fill='white'][stroke] {
+  fill: var(--art-top);
+}
+.header-art [fill='#f3f4f6'] {
+  fill: var(--art-side);
+}
+.header-art [fill='#d1d5db'] {
+  fill: var(--art-shade);
+}
+/* Faces lying flat (tops of the blocks, letters and the big S, V and G),
+   tagged in HeaderArt.tsx. The drawing doesn't separate them by colour, so on
+   dark they're picked out by class and take the lightest grey, as the faces
+   catching the light from above. */
+:root[data-theme='dark'] .header-art .art-flat {
+  fill: var(--art-flat);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .header-art .art-flat {
+    fill: var(--art-flat);
+  }
+}
+/* The soft shadows under the mascots are the art's only radial gradients.
+   Their tinted stops are left as drawn on light. */
+:root[data-theme='dark'] .header-art radialGradient stop {
+  stop-color: var(--art-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .header-art radialGradient stop {
+    stop-color: var(--art-shadow);
+  }
+}
+/* The glints on the blocks' top faces: the only white shapes drawn with an
+   opacity. White barely shows on the near-white tops, so they take a tone
+   that reads against the face in either theme. */
+.header-art [fill='white'][opacity]:not([stroke]) {
+  fill: var(--art-shine);
+}
+/* The flag follows the lettering, so its BGD stays readable on it. */
+.header-art .flag-wave [fill='white'] {
+  fill: var(--art-flag-text);
+}
+/* The flag stands against the page, not a block, so its outline and pole
+   follow the lettering too: the dark outline colour would vanish into a dark
+   page, and the cloth's edge runs on above the top of the pole. */
+.header-art .flag-wave [stroke] {
+  stroke: var(--art-face);
+}
+
+/* GitHub corner: the octocat arm waves on hover (Tim Holman). */
+.github-corner:hover .octo-arm {
+  animation: octocat-wave 560ms ease-in-out;
+}
+@keyframes octocat-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-25deg);
+  }
+  40%,
+  80% {
+    transform: rotate(10deg);
+  }
+}
+
+/* The flag on the header art furls from its pole. */
+@media (prefers-reduced-motion: no-preference) {
+  .flag-wave {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: flag-wave 2s ease-in-out infinite alternate;
+  }
+}
+@keyframes flag-wave {
+  0% {
+    transform: rotateY(0deg);
+  }
+  16.67% {
+    transform: rotateY(30deg);
+  }
+  33.33% {
+    transform: rotateY(10deg);
+  }
+  50% {
+    transform: rotateY(30deg);
+  }
+  66.67% {
+    transform: rotateY(20deg);
+  }
+  83.33% {
+    transform: rotateY(5deg);
+  }
+  100% {
+    transform: rotateY(40deg);
   }
 }

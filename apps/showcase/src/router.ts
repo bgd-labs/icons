@@ -1,10 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Hash routing — works on static hosting with no server rewrite. No router
- * dependency: parse `location.hash` and notify subscribers on change.
- * `navigate(route, { replace: true })` lets keyboard grid navigation move the
- * selection without stacking a history entry per arrow press.
+ * Hash routing: works on static hosting with no server rewrite. No router
+ * dependency, just `location.hash` and a `hashchange` subscription.
  */
 export type Route =
   | { name: 'gallery' }
@@ -37,48 +35,25 @@ export function href(route: Route): string {
   }
 }
 
-const listeners = new Set<() => void>()
-let current = typeof window === 'undefined' ? '' : window.location.hash
-let cached: Route = parseHash(current)
-// True while the current route came from a keyboard step through the grid.
-// The stage reads it to skip the draft-in animation, which should play when
-// someone picks an icon, not on every arrow press.
-let instant = false
-
-function emit() {
-  const next = window.location.hash
-  if (next === current) return
-  current = next
-  cached = parseHash(next)
-  listeners.forEach((l) => l())
+export function navigate(route: Route) {
+  window.location.hash = href(route)
 }
+
+const listeners = new Set<() => void>()
+let cached: Route = parseHash(
+  typeof window === 'undefined' ? '' : window.location.hash,
+)
 
 if (typeof window !== 'undefined') {
   window.addEventListener('hashchange', () => {
-    instant = false
-    emit()
+    cached = parseHash(window.location.hash)
+    listeners.forEach((l) => l())
   })
 }
-
-export const isInstantNavigation = () => instant
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
   return () => listeners.delete(listener)
-}
-
-export function navigate(
-  route: Route,
-  { replace = false, instant: quiet = false } = {},
-) {
-  const target = href(route)
-  if (replace) {
-    history.replaceState(history.state, '', target)
-    instant = quiet
-    emit()
-  } else {
-    window.location.hash = target
-  }
 }
 
 export function useRoute(): Route {

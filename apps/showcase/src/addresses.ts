@@ -5,8 +5,7 @@
  * ever loaded through a dynamic import, so the ~80 KB of addresses stays out of
  * the first paint and arrives as one chunk.
  */
-type RawEntry = string | { address: string; frame?: string }
-type RawAddresses = Record<string, RawEntry[]>
+type RawAddresses = Record<string, string[]>
 
 const files = import.meta.glob<{ addresses?: RawAddresses }>(
   '../../../assets/tokens/*.json',
@@ -19,7 +18,6 @@ export interface AddressRecord {
   chainId: number
   /** Lowercase 0x address. */
   address: string
-  frame?: string
 }
 
 const byToken = new Map<string, AddressRecord[]>()
@@ -30,26 +28,13 @@ for (const [path, { addresses }] of Object.entries(files)) {
   const id = path.slice(path.lastIndexOf('/') + 1, -'.json'.length)
   const list: AddressRecord[] = []
   for (const [chain, entries] of Object.entries(addresses)) {
-    for (const entry of entries) {
-      const rec: AddressRecord =
-        typeof entry === 'string'
-          ? { id, chainId: Number(chain), address: entry.toLowerCase() }
-          : {
-              id,
-              chainId: Number(chain),
-              address: entry.address.toLowerCase(),
-              frame: entry.frame,
-            }
+    for (const address of entries) {
+      const rec = { id, chainId: Number(chain), address: address.toLowerCase() }
       list.push(rec)
       all.push(rec)
     }
   }
-  list.sort(
-    (a, b) =>
-      a.chainId - b.chainId ||
-      Number(!!a.frame) - Number(!!b.frame) ||
-      (a.frame ?? '').localeCompare(b.frame ?? ''),
-  )
+  list.sort((a, b) => a.chainId - b.chainId)
   byToken.set(id, list)
 }
 

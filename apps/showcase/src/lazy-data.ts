@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 
 /**
  * Two heavy, non-critical payloads load behind the first paint and are shared
- * by everything that needs them: the raw SVG strings (~160 KB gz, for the
- * wireframe stage, copy and download) and the on-chain address book (for
- * address search and the inspector's address list). Both are prefetched on
+ * by everything that needs them: the raw SVG strings (~160 KB gz, for copy
+ * and download) and the on-chain address book (for
+ * address search and the icon page's address list). Both are prefetched on
  * idle, so by the time someone clicks an icon they're usually already here.
  */
 function lazyModule<T>(load: () => Promise<T>) {
