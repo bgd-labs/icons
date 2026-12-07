@@ -12,15 +12,15 @@ describe('public prop vocabulary', () => {
     const els = [
       <Icon value="eth" mono />,
       <EthIcon mono />,
-      <FrameWrapper frame="a" mono />,
       // @ts-expect-error — `variant` is not a React prop; use `mono`
       <Icon value="eth" variant="mono" />,
       // @ts-expect-error — `variant` is not a React prop; use `mono`
       <EthIcon variant="mono" />,
-      // @ts-expect-error — `variant` is not a React prop; use `mono`
-      <FrameWrapper frame="a" variant="mono" />,
+      // @ts-expect-error — FrameWrapper has no colouring prop: the caller
+      // colours its own frame artwork
+      <FrameWrapper frame={<svg />} variant="mono" />,
     ]
-    expect(els).toHaveLength(6)
+    expect(els).toHaveLength(5)
   })
 
   it('takes the alias as `value` and the namespace as `type`', () => {
