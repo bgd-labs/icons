@@ -562,6 +562,12 @@ function report() {
       console.log(`  ERROR: ${rel} - ${e.message}`)
     }
     console.log()
+    if (CHECK_MODE && autoFixed.length > 0) {
+      console.log(
+        `${autoFixed.length} of these are auto-fixable: run \`pnpm validate\` (it rewrites assets/) and commit the result.`,
+      )
+      console.log()
+    }
     process.exit(1)
   }
 

@@ -58,7 +58,15 @@ export function colorLuminance(hex: string): number {
   return 0.2126 * sRGB[0] + 0.7152 * sRGB[1] + 0.0722 * sRGB[2]
 }
 
-export function dominantColor(svgContent: string): string | undefined {
+/**
+ * `luminanceGate: false` keeps very dark and very light brand colours (a
+ * navy mark is still the brand's colour). Only placeholderColor needs the
+ * gate, so a placeholder stays visible on both themes.
+ */
+export function dominantColor(
+  svgContent: string,
+  { luminanceGate = true }: { luminanceGate?: boolean } = {},
+): string | undefined {
   const counts = new Map<string, number>()
   for (const c of extractColorsFromSvg(svgContent)) {
     if (!SKIP_COLORS.has(c)) counts.set(c, (counts.get(c) || 0) + 1)
@@ -68,7 +76,7 @@ export function dominantColor(svgContent: string): string | undefined {
     hex,
     freq,
     lum: colorLuminance(hex),
-  })).filter(({ lum }) => lum >= 0.05 && lum <= 0.9)
+  })).filter(({ lum }) => !luminanceGate || (lum >= 0.05 && lum <= 0.9))
 
   candidates.sort(
     (a, b) => b.freq - a.freq || Math.abs(a.lum - 0.5) - Math.abs(b.lum - 0.5),

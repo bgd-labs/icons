@@ -87,14 +87,6 @@ values; set `"deriveMono": true` to rebuild the mono from the full art.
 Finish with `pnpm build && pnpm exec vitest run && pnpm format:check`, then
 open the PR (`gh pr create --body-file .icon-previews/<type>-<id>.pr.md`).
 
-### With an agent
-
-Maintainers can skip the steps above: ask an agent in a local session to "add
-icon X". The `add-icon` skill (`.agents/skills/add-icon/SKILL.md`, picked up by
-Claude Code and Codex) finds the official vector artwork, writes the draft,
-runs `pnpm icon:add`, checks the preview, and opens the PR. It stops and
-reports when only raster artwork exists.
-
 ### By hand
 
 Create the three files yourself and follow the rules below. `pnpm validate`
@@ -150,8 +142,6 @@ non-mutating `validate:check`, so commit what `pnpm validate` fixes.
 
 - `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm test` must all pass.
 - Add a changeset for any consumer-visible change: `pnpm changeset`.
-- No `CHANGELOG.md` files are kept (changesets runs with `changelog:
-false`) — release notes live on the GitHub releases page.
 
 ## Releasing
 

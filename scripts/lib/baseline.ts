@@ -80,3 +80,33 @@ export function readBaseline(
   }
   return existsSync(path) ? readFileSync(path, 'utf-8') : undefined
 }
+
+const PR_PATHS = /^(assets|\.changeset)\//
+
+/**
+ * What is wrong with opening an icon PR from the current branch: being on the
+ * default branch, or carrying commits outside assets/ and .changeset/ since
+ * the fork point (the PR would ship them too). Empty outside a work tree.
+ */
+export function branchWarnings(dir: string, prBranch: string): string[] {
+  if (!inWorkTree(dir)) return []
+  const warnings: string[] = []
+  const current = git(dir, ['branch', '--show-current'])
+  if (current === '' || current === 'main' || current === 'master') {
+    warnings.push(
+      `On ${current || 'a detached HEAD'}: move to a PR branch before committing: git switch -c ${prBranch} origin/main (the written icon files come along).`,
+    )
+  }
+  const base = baseRef(dir)
+  if (base !== 'HEAD') {
+    const foreign = git(dir, ['diff', '--name-only', base, 'HEAD'])
+      .split('\n')
+      .filter((f) => f && !PR_PATHS.test(f))
+    if (foreign.length > 0) {
+      warnings.push(
+        `This branch already changes ${foreign.length} file(s) outside assets/ and .changeset/ since origin/main (${foreign.slice(0, 3).join(', ')}), so its PR would carry them. Start the icon branch from origin/main: git switch -c ${prBranch} origin/main.`,
+      )
+    }
+  }
+  return warnings
+}

@@ -478,7 +478,7 @@ export function buildIcon(input: BuildInput): BuildResult {
 
   let brandColor = draft.brandColor
   if (!brandColor) {
-    brandColor = dominantColor(fullSvg)
+    brandColor = dominantColor(fullSvg, { luminanceGate: false })
     if (brandColor)
       fixes.push(`brandColor ${brandColor} taken from the artwork`)
     else warnings.push('no brandColor given and none could be derived')

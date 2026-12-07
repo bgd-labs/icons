@@ -24,7 +24,7 @@ import { basename, dirname, relative, resolve } from 'path'
 import { fileURLToPath } from 'url'
 import { Resvg } from '@resvg/resvg-js'
 import { format, resolveConfig } from 'prettier'
-import { readBaseline } from './lib/baseline.ts'
+import { branchWarnings, readBaseline } from './lib/baseline.ts'
 import { ASSETS_DIR, assetDir, loadMetaCatalogue } from './lib/catalogue.ts'
 import { assetDirFor, buildIcon } from './lib/icon-build.ts'
 import type { BuiltIcon } from './lib/icon-build.ts'
@@ -32,6 +32,7 @@ import { parseDraft } from './lib/icon-draft.ts'
 import type { ParsedDraft } from './lib/icon-draft.ts'
 import {
   composePreviewSheet,
+  nextSteps,
   PREVIEW_PANELS,
   PREVIEW_SIZES,
   previewInk,
@@ -169,6 +170,10 @@ async function run(draftPath: string, update: boolean) {
     renderPrBody(draft, built),
   )
 
+  const branch = process.env.ICONS_ASSETS_DIR
+    ? []
+    : branchWarnings(TOOL_ROOT, `icon/${slug}`)
+
   return {
     ok: true as const,
     type: built.type,
@@ -176,10 +181,11 @@ async function run(draftPath: string, update: boolean) {
     mode: built.mode,
     files,
     fixes: built.fixes,
-    warnings: built.warnings,
+    warnings: [...built.warnings, ...branch],
     monoAutoDerived: built.monoAutoDerived,
     preview,
     prBody,
+    next: nextSteps(draft, built, { preview, prBody }),
   }
 }
 
