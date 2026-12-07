@@ -2,15 +2,5 @@
   "symbol": "USDbC",
   "name": "USD Base Coin",
   "brandColor": "#2151f4",
-  "addresses": {
-    "8453": [
-      "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
-      { "address": "0x0a1d576f3efef75b330424287a95a366e8281d54", "frame": "a" },
-      {
-        "address": "0x6fce2756794128b1771324caa860965801dcbcdb",
-        "frame": "wa"
-      },
-      { "address": "0x74d4d1d440c9679b1013999bd91507eaa2fff651", "frame": "wa" }
-    ]
-  }
+  "addresses": { "8453": ["0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"] }
 }

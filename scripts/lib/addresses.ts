@@ -1,32 +1,25 @@
 // Pure helpers for token contract addresses: validation, collision detection,
 // deterministic merging, and mapping @aave-dao/aave-address-book tokenlist
-// entries to canonical token ids + frame overlays.
+// entries to canonical token ids.
 
 export const NATIVE_TOKEN_ADDRESS = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
 
 export const VALID_CHAIN_ID_KEY = /^[1-9]\d*$/
 export const VALID_LOWERCASE_ADDRESS = /^0x[0-9a-f]{40}$/
 
-export type TokenAddressEntry =
-  | string
-  | {
-      address: string
-      frame: string
-    }
-
-export type TokenAddresses = Record<string, TokenAddressEntry[]>
+/** Chain id (as a string key) -> lowercase contract addresses. */
+export type TokenAddresses = Record<string, string[]>
 
 export interface NormalizedAddressRecord {
   chainId: number
   address: string
-  frame?: string
 }
 
 export interface AddressCollision {
   chainId: number
   address: string
-  kept: { id: string; frame?: string }
-  dropped: { id: string; frame?: string }
+  kept: { id: string }
+  dropped: { id: string }
 }
 
 export interface TokenlistEntry {
@@ -36,12 +29,6 @@ export interface TokenlistEntry {
   name?: string
   tags?: string[]
   logoURI?: string
-  extensions?: {
-    underlying?: string
-    underlyingAToken?: string
-    pool?: string
-    umbrella?: string
-  }
 }
 
 export interface TokenlistSyncResult {
@@ -53,13 +40,6 @@ export interface TokenlistSyncResult {
     address: string
     symbol: string
     name?: string
-  }>
-  /** Derived/framed tokens whose underlying address could not be resolved. */
-  unmatchedDerived: Array<{
-    chainId: number
-    address: string
-    symbol: string
-    tags: string[]
   }>
   matchedCount: number
 }
@@ -100,22 +80,11 @@ export const NATIVE_TOKEN_BY_CHAIN: Record<number, string> = {
   1666600000: 'one', // Harmony One
 }
 
-export function extractAddressAndFrame(entry: TokenAddressEntry): {
-  address: string
-  frame?: string
-} {
-  if (typeof entry === 'string') return { address: entry }
-  return { address: entry.address, frame: entry.frame }
-}
-
 /**
  * Validates the `addresses` field of a token metadata JSON file.
  * Returns human-readable error strings (empty when valid).
  */
-export function validateTokenAddresses(
-  raw: unknown,
-  knownFrames: ReadonlySet<string>,
-): string[] {
+export function validateTokenAddresses(raw: unknown): string[] {
   const errors: string[] = []
   if (raw === undefined) return errors
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
@@ -140,39 +109,9 @@ export function validateTokenAddresses(
 
     const seenInChain = new Set<string>()
     for (let i = 0; i < list.length; i++) {
-      const entry = list[i]
       const loc = `addresses["${chainKey}"][${i}]`
 
-      let address: unknown
-      let frame: unknown
-
-      if (typeof entry === 'string') {
-        address = entry
-      } else if (
-        typeof entry === 'object' &&
-        entry !== null &&
-        !Array.isArray(entry)
-      ) {
-        const obj = entry as Record<string, unknown>
-        for (const k of Object.keys(obj)) {
-          if (k !== 'address' && k !== 'frame') {
-            errors.push(`${loc}: unknown field "${k}" (known: address, frame)`)
-          }
-        }
-        address = obj.address
-        frame = obj.frame
-        if (typeof frame !== 'string' || !knownFrames.has(frame)) {
-          errors.push(
-            `${loc}: invalid frame "${String(frame)}" (known: ${[...knownFrames].sort().join(', ')})`,
-          )
-        }
-      } else {
-        errors.push(
-          `${loc}: must be a lowercase 0x address string or { address, frame }`,
-        )
-        continue
-      }
-
+      const address: unknown = list[i]
       if (
         typeof address !== 'string' ||
         !VALID_LOWERCASE_ADDRESS.test(address)
@@ -205,8 +144,7 @@ export function flattenTokenAddresses(
   for (const chainKey of chainKeys) {
     const chainId = Number(chainKey)
     for (const entry of addresses[chainKey] ?? []) {
-      const { address, frame } = extractAddressAndFrame(entry)
-      out.push(frame ? { chainId, address, frame } : { chainId, address })
+      out.push({ chainId, address: entry })
     }
   }
   return out
@@ -218,7 +156,7 @@ export function flattenTokenAddresses(
 export function checkAddressCollisions(
   tokens: readonly { id: string; addresses?: TokenAddresses }[],
 ): AddressCollision[] {
-  const owners = new Map<string, { id: string; frame?: string }>()
+  const owners = new Map<string, { id: string }>()
   const collisions: AddressCollision[] = []
 
   for (const token of tokens) {
@@ -230,24 +168,15 @@ export function checkAddressCollisions(
           chainId: rec.chainId,
           address: rec.address,
           kept: prior,
-          dropped: { id: token.id, frame: rec.frame },
+          dropped: { id: token.id },
         })
       } else {
-        owners.set(key, { id: token.id, frame: rec.frame })
+        owners.set(key, { id: token.id })
       }
     }
   }
 
   return collisions
-}
-
-function compareEntries(a: TokenAddressEntry, b: TokenAddressEntry): number {
-  const ea = extractAddressAndFrame(a)
-  const eb = extractAddressAndFrame(b)
-  const fa = ea.frame ?? ''
-  const fb = eb.frame ?? ''
-  if (fa !== fb) return fa < fb ? -1 : 1
-  return ea.address < eb.address ? -1 : ea.address > eb.address ? 1 : 0
 }
 
 /**
@@ -259,36 +188,27 @@ export function mergeTokenAddresses(
   existing: TokenAddresses | undefined,
   incoming: readonly NormalizedAddressRecord[],
 ): TokenAddresses {
-  const byChain = new Map<number, Map<string, TokenAddressEntry>>()
+  const byChain = new Map<number, Set<string>>()
 
-  const put = (
-    chainId: number,
-    address: string,
-    frame: string | undefined,
-    preserveExisting: boolean,
-  ) => {
+  const put = (chainId: number, address: string) => {
     const lower = address.toLowerCase()
     if (!VALID_LOWERCASE_ADDRESS.test(lower)) return
-    let chainMap = byChain.get(chainId)
-    if (!chainMap) {
-      chainMap = new Map()
-      byChain.set(chainId, chainMap)
+    let chain = byChain.get(chainId)
+    if (!chain) {
+      chain = new Set()
+      byChain.set(chainId, chain)
     }
-    if (preserveExisting && chainMap.has(lower)) return
-    chainMap.set(lower, frame ? { address: lower, frame } : lower)
+    chain.add(lower)
   }
 
-  for (const rec of flattenTokenAddresses(existing)) {
-    put(rec.chainId, rec.address, rec.frame, false)
-  }
-  for (const rec of incoming) {
-    put(rec.chainId, rec.address, rec.frame, true)
-  }
+  for (const rec of flattenTokenAddresses(existing))
+    put(rec.chainId, rec.address)
+  for (const rec of incoming) put(rec.chainId, rec.address)
 
   const result: TokenAddresses = {}
   const sortedChains = [...byChain.keys()].sort((a, b) => a - b)
   for (const chainId of sortedChains) {
-    const entries = [...byChain.get(chainId)!.values()].sort(compareEntries)
+    const entries = [...byChain.get(chainId)!].sort()
     if (entries.length > 0) {
       result[String(chainId)] = entries
     }
@@ -338,21 +258,10 @@ function resolveUnderlyingTokenId(
   return null
 }
 
-function frameForDerivedToken(
-  entry: TokenlistEntry,
-  underlyingIsWrappedAave: boolean,
-): string | null {
-  const tags = new Set(entry.tags ?? [])
-  if (tags.has('aTokenV2') || tags.has('aTokenV3')) return 'a'
-  if (tags.has('staticAT') || tags.has('stataToken')) return 'wa'
-  if (tags.has('uStkToken')) return underlyingIsWrappedAave ? 'stkwa' : 'stk'
-  return null
-}
-
 /**
- * Maps entries from `@aave-dao/aave-address-book/tokenlist` onto canonical
- * token ids (with optional frame overlays for aTokens, wa/stataTokens, and
- * Umbrella staked tokens).
+ * Maps the underlying tokens in `@aave-dao/aave-address-book/tokenlist` onto
+ * canonical token ids. Derived entries (aTokens, stataTokens, staked tokens)
+ * are skipped: the library has no icons for them.
  */
 export function parseTokenlistAddresses(
   entries: readonly TokenlistEntry[],
@@ -360,7 +269,6 @@ export function parseTokenlistAddresses(
 ): TokenlistSyncResult {
   const byTokenId = new Map<string, NormalizedAddressRecord[]>()
   const unmatchedUnderlyings: TokenlistSyncResult['unmatchedUnderlyings'] = []
-  const unmatchedDerived: TokenlistSyncResult['unmatchedDerived'] = []
 
   const pushRecord = (tokenId: string, rec: NormalizedAddressRecord) => {
     let list = byTokenId.get(tokenId)
@@ -371,23 +279,12 @@ export function parseTokenlistAddresses(
     list.push(rec)
   }
 
-  // Index every entry by (chainId, lowercase address) so derived tokens can
-  // follow extensions.underlying (1 or 2 hops for stkwa tokens).
-  const entryByKey = new Map<string, TokenlistEntry>()
-  for (const e of entries) {
-    entryByKey.set(`${e.chainId}:${e.address.toLowerCase()}`, e)
-  }
-
-  // Pass 1: resolve all underlying tokens.
-  const underlyingTokenId = new Map<string, string>()
   let matchedCount = 0
 
   for (const entry of entries) {
-    const tags = new Set(entry.tags ?? [])
-    if (!tags.has('underlying')) continue
+    if (!entry.tags?.includes('underlying')) continue
 
     const addr = entry.address.toLowerCase()
-    const key = `${entry.chainId}:${addr}`
     const tokenId = resolveUnderlyingTokenId(entry, resolveTokenId)
     if (!tokenId) {
       unmatchedUnderlyings.push({
@@ -398,77 +295,13 @@ export function parseTokenlistAddresses(
       })
       continue
     }
-    underlyingTokenId.set(key, tokenId)
     pushRecord(tokenId, { chainId: entry.chainId, address: addr })
-    matchedCount++
-  }
-
-  // Helper: trace extensions.underlying up to 3 hops to find the base tokenId
-  // and whether the immediate parent is a wrapped/static aToken (wa/stata).
-  const resolveParent = (
-    entry: TokenlistEntry,
-  ): { tokenId: string; parentIsWa: boolean } | null => {
-    const directUnderlying = entry.extensions?.underlying?.toLowerCase()
-    if (!directUnderlying) return null
-
-    const parentKey = `${entry.chainId}:${directUnderlying}`
-    const parentEntry = entryByKey.get(parentKey)
-    const parentTags = new Set(parentEntry?.tags ?? [])
-    const parentIsWa =
-      parentTags.has('staticAT') || parentTags.has('stataToken')
-
-    // Walk up to 3 hops to reach a resolved underlying token.
-    let cursorKey: string | undefined = parentKey
-    for (let depth = 0; depth < 3 && cursorKey; depth++) {
-      const hit = underlyingTokenId.get(cursorKey)
-      if (hit) return { tokenId: hit, parentIsWa }
-      const node = entryByKey.get(cursorKey)
-      const next = node?.extensions?.underlying?.toLowerCase()
-      cursorKey = next ? `${entry.chainId}:${next}` : undefined
-    }
-    return null
-  }
-
-  // Pass 2: resolve derived tokens (aTokens, wa/stataTokens, uStkTokens).
-  for (const entry of entries) {
-    const tags = new Set(entry.tags ?? [])
-    if (tags.has('underlying')) continue
-
-    const addr = entry.address.toLowerCase()
-    const parent = resolveParent(entry)
-    if (!parent) {
-      unmatchedDerived.push({
-        chainId: entry.chainId,
-        address: addr,
-        symbol: entry.symbol,
-        tags: entry.tags ?? [],
-      })
-      continue
-    }
-
-    const frame = frameForDerivedToken(entry, parent.parentIsWa)
-    if (!frame) {
-      unmatchedDerived.push({
-        chainId: entry.chainId,
-        address: addr,
-        symbol: entry.symbol,
-        tags: entry.tags ?? [],
-      })
-      continue
-    }
-
-    pushRecord(parent.tokenId, {
-      chainId: entry.chainId,
-      address: addr,
-      frame,
-    })
     matchedCount++
   }
 
   return {
     byTokenId,
     unmatchedUnderlyings,
-    unmatchedDerived,
     matchedCount,
   }
 }

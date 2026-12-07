@@ -39,11 +39,18 @@ const direct = renderToString(h(EthIcon, { size: 24 }))
 assert.ok(direct.startsWith('<svg'), 'direct import renders a bare svg root')
 assert.ok(direct.includes('width="24"'))
 
-// Frames
-const framed = renderToString(
-  h(FrameWrapper, { frame: 'stk', size: 48 }, h(Icon, { value: 'eth' })),
+// Frames: the caller supplies the ring artwork.
+const ring = h(
+  'svg',
+  { viewBox: '0 0 32 32' },
+  h('circle', { cx: 16, cy: 16, r: 15, fill: 'none', stroke: '#000' }),
 )
-assert.ok(framed.includes('<svg'), 'framed icon renders')
+const framed = renderToString(
+  h(FrameWrapper, { frame: ring, size: 48 }, h(Icon, { value: 'eth' })),
+)
+assert.ok(framed.includes('<circle'), 'frame artwork renders')
+assert.ok(framed.includes('width="48"'), 'frame artwork gets the frame size')
+assert.ok(framed.includes('aria-label="Ether"'), 'framed icon renders')
 
 // Compat surface
 const compat = renderToString(h(Web3Icon, { symbol: 'ETH' }))

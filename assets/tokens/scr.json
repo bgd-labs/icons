@@ -3,10 +3,5 @@
   "name": "Scroll",
   "crossType": true,
   "brandColor": "#e3c394",
-  "addresses": {
-    "534352": [
-      "0xd29687c813d741e2f938f4ac377128810e217b1b",
-      { "address": "0x25718130c2a8eb94e2e1fafb5f1cdd4b459acf64", "frame": "a" }
-    ]
-  }
+  "addresses": { "534352": ["0xd29687c813d741e2f938f4ac377128810e217b1b"] }
 }

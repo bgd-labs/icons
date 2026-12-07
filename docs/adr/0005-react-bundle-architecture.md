@@ -33,7 +33,6 @@ second icon's path data into the bundle.
 - Adding icons grows only shard chunks; entry bundles and the eager set
   are unaffected unless an asset is explicitly flagged `bundle: true`
   (used rarely, by convention).
-- Frames are statically imported (never lazy) — they are few and shared.
 - A failed lazy chunk (stale deploy 404) renders nothing with a dev
   warning instead of throwing into the consumer's error boundary; the
   poisoned entry is evicted so the next mount retries.

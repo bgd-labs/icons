@@ -2,10 +2,5 @@
   "symbol": "FEI",
   "name": "Fei USD",
   "brandColor": "#22996e",
-  "addresses": {
-    "1": [
-      "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
-      { "address": "0x683923db55fead99a79fa01a27eec3cb19679cc3", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x956f47f50a910163d8bf957cf5846d573e7f87ca"] }
 }

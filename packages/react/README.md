@@ -179,17 +179,30 @@ insertion effect, so server markup is deterministic across renders.
 
 ## Frames
 
-Wrap icons in decorative frames (e.g. staked asset badges).
+Draw your own ring artwork around an icon, e.g. to mark a wrapped or staked
+token. The icon is scaled into the centre 26/32 of the frame, and the artwork
+is drawn on top at the full frame size. The library ships no frames.
 
 ```tsx
 import { FrameWrapper } from '@bgd-labs/icons-react/frames'
 import { Icon } from '@bgd-labs/icons-react'
-;<FrameWrapper frame="stk" size={48}>
+
+const ring = (
+  <svg viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="15" stroke="#9896ff" strokeWidth="2" />
+  </svg>
+)
+
+;<FrameWrapper frame={ring} size={48}>
   <Icon value="eth" />
 </FrameWrapper>
 ```
 
-Available frames: `a`, `stk`, `stkwa`, `wa`
+| Prop       | Type               | Description                                                                                             |
+| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
+| `frame`    | `ReactNode`        | The ring artwork. It gets the frame size as `width`/`height` unless it sets `width`, `height` or `size` |
+| `size`     | `number \| string` | Frame width and height (default `32`)                                                                   |
+| `children` | `ReactNode`        | The icon. It gets the slot size unless it sets its own `size`                                           |
 
 ## v1 Compatibility
 
@@ -201,21 +214,19 @@ import { Web3Icon } from '@bgd-labs/icons-react/compat'
 <Web3Icon symbol="ETH" />
 <Web3Icon chainId={1} />
 <Web3Icon symbol="ETH" mono />
-<Web3Icon symbol="ETH" assetTag="stk" />
 ```
 
 ### Props
 
-| Prop        | Type               | Description                                                             |
-| ----------- | ------------------ | ----------------------------------------------------------------------- |
-| `symbol`    | `string`           | Token ticker (`"ETH"`)                                                  |
-| `chainId`   | `number \| string` | Numeric chain id — resolves in the chain namespace                      |
-| `walletKey` | `string`           | Wallet brand key — resolves in the brand namespace                      |
-| `brandKey`  | `string`           | Brand key — resolves in the brand namespace                             |
-| `assetTag`  | `string`           | Wrap the icon in a [frame](#frames) (`'a'`, `'stk'`, `'stkwa'`, `'wa'`) |
-| `mono`      | `boolean`          | Render the mono (currentColor) variant                                  |
-| `loader`    | `ReactNode`        | Rendered while loading, when unknown, or when no prop is set            |
-| `size`      | `number \| string` | Width and height                                                        |
+| Prop        | Type               | Description                                                  |
+| ----------- | ------------------ | ------------------------------------------------------------ |
+| `symbol`    | `string`           | Token ticker (`"ETH"`)                                       |
+| `chainId`   | `number \| string` | Numeric chain id — resolves in the chain namespace           |
+| `walletKey` | `string`           | Wallet brand key — resolves in the brand namespace           |
+| `brandKey`  | `string`           | Brand key — resolves in the brand namespace                  |
+| `mono`      | `boolean`          | Render the mono (currentColor) variant                       |
+| `loader`    | `ReactNode`        | Rendered while loading, when unknown, or when no prop is set |
+| `size`      | `number \| string` | Width and height                                             |
 
 Plus all standard `SVGProps<SVGSVGElement>` except `type`. Exactly one of
 `symbol` / `chainId` / `walletKey` / `brandKey` picks the icon (first one

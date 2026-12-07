@@ -5,44 +5,10 @@
   "aliases": ["link.e"],
   "bundle": true,
   "addresses": {
-    "1": [
-      "0x514910771af9ca656af840dff83e8264ecf986ca",
-      { "address": "0x5e8c8a7243651db1384c0ddfdbe39761e8e7e51a", "frame": "a" },
-      { "address": "0xa06bc25b5805d5f8d82847d191cb4af5a3e873e0", "frame": "a" },
-      { "address": "0x57bd8c73838d1781b4f6e0d5cf89eb676488d3df", "frame": "wa" }
-    ],
-    "10": [
-      "0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6",
-      { "address": "0x191c10aa4af7c30e871e70c95db0e4eb77237530", "frame": "a" },
-      {
-        "address": "0x39bcf217acc4bf2fcaf7bc8800e69d986912c75e",
-        "frame": "wa"
-      },
-      { "address": "0xc438643b0eee8a314eec53eb8a1ee6467c88fc24", "frame": "wa" }
-    ],
-    "137": [
-      "0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
-      { "address": "0x0ca2e42e8c21954af73bc9af1213e4e81d6a669a", "frame": "a" },
-      { "address": "0x191c10aa4af7c30e871e70c95db0e4eb77237530", "frame": "a" },
-      { "address": "0x37868a45c6741616f9e5a189dc0481ad70056b6a", "frame": "wa" }
-    ],
-    "42161": [
-      "0xf97f4df75117a78c1a5a0dbb814af92458539fb4",
-      { "address": "0x191c10aa4af7c30e871e70c95db0e4eb77237530", "frame": "a" },
-      {
-        "address": "0x27de098ef2772386cbcf1a4c8beb886368b7f9a9",
-        "frame": "wa"
-      },
-      { "address": "0xeab84053b99f2ec4433f5121a1cb1524c8c998f8", "frame": "wa" }
-    ],
-    "43114": [
-      "0x5947bb275c521040051d82396192181b413227a3",
-      { "address": "0x191c10aa4af7c30e871e70c95db0e4eb77237530", "frame": "a" },
-      {
-        "address": "0x61933af56431280ee4e5667133d8af6322d64b32",
-        "frame": "wa"
-      },
-      { "address": "0x8b773ab77dff01985d438961dbce58382a70ca52", "frame": "wa" }
-    ]
+    "1": ["0x514910771af9ca656af840dff83e8264ecf986ca"],
+    "10": ["0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6"],
+    "137": ["0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39"],
+    "42161": ["0xf97f4df75117a78c1a5a0dbb814af92458539fb4"],
+    "43114": ["0x5947bb275c521040051d82396192181b413227a3"]
   }
 }

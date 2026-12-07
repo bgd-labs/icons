@@ -3,33 +3,11 @@
   "name": "Renzo Restaked ETH",
   "brandColor": "#a3ce48",
   "addresses": {
-    "1": [
-      "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
-      { "address": "0x4e2a4d9b3df7aae73b418bd39f3af9e148e3f479", "frame": "a" },
-      { "address": "0x74e5664394998f13b07af42446380acef637969f", "frame": "a" }
-    ],
-    "4326": [
-      "0x09601a65e7de7bc8a19813d263dd9e98bfdc3c57",
-      { "address": "0x03c99cce547b1c2e74442b73e6f588a66d19597e", "frame": "a" }
-    ],
-    "8453": [
-      "0x2416092f143378750bb29b79ed961ab195cceea5",
-      { "address": "0xdd5745756c2de109183c6b5bb886f9207bef114d", "frame": "a" },
-      { "address": "0xf8f10f39116716e89498c1c5e94137ada11b2bc7", "frame": "wa" }
-    ],
-    "42161": [
-      "0x2416092f143378750bb29b79ed961ab195cceea5",
-      { "address": "0xea1132120ddcdda2f119e99fa7a27a0d036f7ac9", "frame": "a" },
-      { "address": "0x4ff50c17df0d1b788d021acd85039810a1aa68a1", "frame": "wa" }
-    ],
-    "57073": [
-      "0x2416092f143378750bb29b79ed961ab195cceea5",
-      { "address": "0xd596b3c15e28795aabf0481daa0ff4ebaa42c5f2", "frame": "a" },
-      { "address": "0xfcf4c905dab903b7a602e57e2a399ae733cbe0d1", "frame": "wa" }
-    ],
-    "59144": [
-      "0x2416092f143378750bb29b79ed961ab195cceea5",
-      { "address": "0x935efcbefc1df0541afc3fe145134f8c9a0beb89", "frame": "a" }
-    ]
+    "1": ["0xbf5495efe5db9ce00f80364c8b423567e58d2110"],
+    "4326": ["0x09601a65e7de7bc8a19813d263dd9e98bfdc3c57"],
+    "8453": ["0x2416092f143378750bb29b79ed961ab195cceea5"],
+    "42161": ["0x2416092f143378750bb29b79ed961ab195cceea5"],
+    "57073": ["0x2416092f143378750bb29b79ed961ab195cceea5"],
+    "59144": ["0x2416092f143378750bb29b79ed961ab195cceea5"]
   }
 }

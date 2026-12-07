@@ -3,19 +3,7 @@
   "name": "Coinbase Wrapped Staked ETH",
   "brandColor": "#6697ff",
   "addresses": {
-    "1": [
-      "0xbe9895146f7af43049ca1c1ae358b0541ea49704",
-      { "address": "0x977b6fc5de62598b08c85ac8cf2b745874e8b78c", "frame": "a" },
-      { "address": "0xe2a6863c8f043457b497667ef3c43073e2d69089", "frame": "wa" }
-    ],
-    "8453": [
-      "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
-      { "address": "0xcf3d55c10db69f28fd1a75bd73f3d8a2d9c595ad", "frame": "a" },
-      {
-        "address": "0x16a004065dfb11276dcb29dc03fb8a85f9a43c6e",
-        "frame": "wa"
-      },
-      { "address": "0x5e8b674127b321dc344c078e58bbacc3f3008962", "frame": "wa" }
-    ]
+    "1": ["0xbe9895146f7af43049ca1c1ae358b0541ea49704"],
+    "8453": ["0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"]
   }
 }

@@ -2,11 +2,5 @@
   "symbol": "CAKE",
   "name": "PancakeSwap",
   "brandColor": "#1fc7d4",
-  "addresses": {
-    "56": [
-      "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
-      { "address": "0x4199cc1f5ed0d796563d7ccb2e036253e2c18281", "frame": "a" },
-      { "address": "0x3854354ce3681da1d7f550073061e92a4a7d1b27", "frame": "wa" }
-    ]
-  }
+  "addresses": { "56": ["0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82"] }
 }

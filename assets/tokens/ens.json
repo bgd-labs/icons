@@ -2,12 +2,5 @@
   "symbol": "ENS",
   "name": "Ethereum Name Service",
   "brandColor": "#44bcf0",
-  "addresses": {
-    "1": [
-      "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
-      { "address": "0x545bd6c032efdde65a377a6719def2796c8e0f2e", "frame": "a" },
-      { "address": "0x9a14e23a58edf4efdcb360f68cd1b95ce2081a2f", "frame": "a" },
-      { "address": "0x2767c27eeaf3566082e74b963b6a0f5c9a46c8a1", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0xc18360217d8f7ab5e7c516566761ea12ce7f9d72"] }
 }

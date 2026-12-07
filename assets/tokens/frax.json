@@ -3,26 +3,8 @@
   "name": "Frax",
   "brandColor": "#000000",
   "addresses": {
-    "1": [
-      "0x853d955acef822db058eb8505911ed77f175b99e",
-      { "address": "0x6914eccf50837dc61b43ee478a9bd9b439648956", "frame": "a" },
-      { "address": "0xd4937682df3c8aef4fe912a96a74121c0829e664", "frame": "a" },
-      { "address": "0xd4e245848d6e1220dbe62e155d89fa327e43cb06", "frame": "a" },
-      { "address": "0xee66abd4d0f9908a48e08ae354b0f425de3e237e", "frame": "wa" }
-    ],
-    "42161": [
-      "0x17fc002b466eec40dae837fc4be5c67993ddbd6f",
-      { "address": "0x38d693ce1df5aadf7bc62595a37d667ad57922e5", "frame": "a" },
-      { "address": "0x89aec2023f89e26dbb7eaa7a98fe3996f9d112a8", "frame": "wa" }
-    ],
-    "43114": [
-      "0xd24c2ad096400b6fbcd2ad8b24e7acbc21a1da64",
-      { "address": "0xc45a479877e1e9dfe9fcd4056c699575a1045daa", "frame": "a" },
-      {
-        "address": "0x3929336afd0bba6fcabb67dfb78610379c66b43b",
-        "frame": "wa"
-      },
-      { "address": "0xa3c2ffe702f4cd265b2249ab5f84fab81fff6c73", "frame": "wa" }
-    ]
+    "1": ["0x853d955acef822db058eb8505911ed77f175b99e"],
+    "42161": ["0x17fc002b466eec40dae837fc4be5c67993ddbd6f"],
+    "43114": ["0xd24c2ad096400b6fbcd2ad8b24e7acbc21a1da64"]
   }
 }

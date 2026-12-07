@@ -2,10 +2,5 @@
   "symbol": "ZRX",
   "name": "0x",
   "brandColor": "#000000",
-  "addresses": {
-    "1": [
-      "0xe41d2489571d322189246dafa5ebde1f4699f498",
-      { "address": "0xdf7ff54aacacbff42dfe29dd6144a69b629f8c9e", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0xe41d2489571d322189246dafa5ebde1f4699f498"] }
 }

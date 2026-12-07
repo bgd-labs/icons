@@ -2,10 +2,5 @@
   "symbol": "MANA",
   "name": "Decentraland",
   "brandColor": "#ea445a",
-  "addresses": {
-    "1": [
-      "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
-      { "address": "0xa685a61171bb30d4072b338c80cb7b2c865c873e", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x0f5d2fb29fb7d3cfee444a200298f468908cc942"] }
 }

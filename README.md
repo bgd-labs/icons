@@ -68,7 +68,7 @@ See the individual package READMEs for full API documentation:
 For apps that prefer no JavaScript dependency (or want address-keyed anti-spoofing), every release publishes static `.svg`, `_mono.svg`, and 256×256 `.png` files at `https://icons.bgdlabs.com/v1/`:
 
 ```html
-<!-- Token by (chainId, lowercase address) — aTokens/waTokens/stkTokens are pre-framed -->
+<!-- Token by (chainId, lowercase address) -->
 <img
   src="https://icons.bgdlabs.com/v1/tokens/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.svg"
   alt="USDC"
@@ -110,7 +110,7 @@ import { Web3Icon } from '@bgd-labs/icons-react/compat'
 
 <Web3Icon symbol="ETH" />
 <Web3Icon chainId={1} />
-<Web3Icon symbol="ETH" assetTag="stk" />
+<Web3Icon symbol="ETH" mono />
 ```
 
 New code should prefer the `<Icon value="..." />` API. See the

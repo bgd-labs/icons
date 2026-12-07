@@ -2,15 +2,5 @@
   "symbol": "ARB",
   "name": "Arbitrum",
   "brandColor": "#213147",
-  "addresses": {
-    "42161": [
-      "0x912ce59144191c1204e64559fe8253a0e49e6548",
-      { "address": "0x6533afac2e7bccb20dca161449a13a32d391fb00", "frame": "a" },
-      {
-        "address": "0x9b5637d7952bc9fa2d693aae51f3103760bf2693",
-        "frame": "wa"
-      },
-      { "address": "0xf09edbf2655b2a56753bd60d22ceab2ac5d04188", "frame": "wa" }
-    ]
-  }
+  "addresses": { "42161": ["0x912ce59144191c1204e64559fe8253a0e49e6548"] }
 }

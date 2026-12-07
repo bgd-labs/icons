@@ -3,13 +3,7 @@
   "name": "Lombard Staked BTC",
   "brandColor": "#23867c",
   "addresses": {
-    "1": [
-      "0x8236a87084f8b84306f72007f36f2618a5634494",
-      { "address": "0x65906988adee75306021c417a1a3458040239602", "frame": "a" }
-    ],
-    "8453": [
-      "0xecac9c5f704e954931349da37f60e39f515c11c1",
-      { "address": "0x90072a4aa69b5eb74984ab823efc5f91e90b3a72", "frame": "a" }
-    ]
+    "1": ["0x8236a87084f8b84306f72007f36f2618a5634494"],
+    "8453": ["0xecac9c5f704e954931349da37f60e39f515c11c1"]
   }
 }

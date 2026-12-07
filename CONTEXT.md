@@ -10,7 +10,7 @@ Use these words in code, docs and API names. The type tests pin the public ones.
 - **Name**: the human-readable label on every icon (`"Pax Dollar"`, `"MetaMask"`).
 - **Value**: the `<Icon>` prop that carries an alias.
 - **Full / Mono**: the two colourings. Mono is `currentColor`, often simplified from the full art. `'full' | 'mono'` in core APIs, the boolean `mono` prop in React.
-- **Frame**: a wrapper SVG the base icon is composited into at runtime (`a`, `stk`, `wa`, `stkwa`), not a pre-rendered asset per pair.
+- **Frame**: ring artwork the consumer passes to `FrameWrapper`, drawn around a base icon scaled into the centre slot (26/32). The library ships no frames.
 - **Catalogue**: the versioned `manifest.json` plus SVGs that the opt-in network fallback reads.
 
 Decisions and their reasons: `docs/adr/`.

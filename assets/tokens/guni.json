@@ -5,9 +5,7 @@
   "addresses": {
     "1": [
       "0x50379f632ca68d36e50cfbc8f78fe16bd1499d1e",
-      "0xd2eec91055f07fe24c9ccb25828ecfefd4be0c41",
-      { "address": "0xca5dfdabbffd58cfd49a9f78ca52ec8e0591a3c5", "frame": "a" },
-      { "address": "0xd145c6ae8931ed5bca9b5f5b7da5991f5ab63b5c", "frame": "a" }
+      "0xd2eec91055f07fe24c9ccb25828ecfefd4be0c41"
     ]
   }
 }

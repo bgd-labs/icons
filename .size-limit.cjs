@@ -5,10 +5,10 @@
 //   limit = BASE + count × PER_ICON
 //
 // where `count` is read from assets/ at config-eval time (*.json files per
-// type dir; frame types from assets/frames/ subdirs).
+// type dir).
 //
 // Constants are derived from seed-scale brotli measurements (10 tokens /
-// 1 chain / 1 brand / 4 frames) with ×2 headroom on the per-icon term:
+// 1 chain / 1 brand) with ×2 headroom on the per-icon term:
 //
 //   Entry                 │ BASE      │ PER_ICON constant    │ count used
 //   ──────────────────────┼───────────┼──────────────────────┼───────────────
@@ -24,14 +24,13 @@
 //   react chains barrel   │    500 B  │ 1 500 B × chains     │ C
 //   react brands barrel   │    500 B  │ 5 000 B × brands     │ B
 //   react compat          │ 25 600 B  │ 2 000 B × total      │ T+C+B
-//   react frames          │    500 B  │ 1 200 B × frame types│ F
+//   react frames          │  1 000 B  │ none (no artwork)    │ -
 //
 // Per-icon constants cover:
 //   - core index/resolve:  metadata/alias encoded bytes in the ENCODED string
 //   - core svg/*:          brotli-compressed raw SVG string payload
 //   - react barrels:       forwardRef wrapper + SVG chunk per icon
 //   - react index/compat:  async lazy-map entries (two variant chunks each)
-//   - react frames:        frame SVG + wrapper machinery per type
 //
 // A budget failure means one of two things:
 //   • BASE exceeded → machinery regression (Icon component, codec, lazy-map
@@ -62,18 +61,9 @@ function countJsonFiles(dir) {
   return readdirSync(full).filter((f) => f.endsWith('.json')).length
 }
 
-function countFrameTypes() {
-  const full = resolve(ASSETS, 'frames')
-  if (!existsSync(full)) return 0
-  return readdirSync(full, { withFileTypes: true }).filter((d) =>
-    d.isDirectory(),
-  ).length
-}
-
 const T = countJsonFiles('tokens')
 const C = countJsonFiles('chains')
 const B = countJsonFiles('brands')
-const F = countFrameTypes()
 const TOTAL = T + C + B
 
 // BASE values (bytes)
@@ -83,7 +73,7 @@ const BASE_CATALOGUE = 1500
 const BASE_SVG = 500
 const BASE_REACT_BARREL = 500
 const BASE_REACT_MAIN = 25600
-const BASE_FRAMES = 500
+const BASE_FRAMES = 1000
 
 // PER_ICON constants (bytes brotli)
 const PER_ICON_META = 30
@@ -94,7 +84,6 @@ const PER_TOKEN_REACT = 1700
 const PER_CHAIN_REACT = 1500
 const PER_BRAND_REACT = 5000
 const PER_ICON_REACT_MAIN = 2000
-const PER_FRAME_REACT = 1200
 
 function kb(bytes) {
   return `${Math.ceil(bytes / 1024)} kB`
@@ -192,7 +181,7 @@ module.exports = [
   {
     name: '@bgd-labs/icons-react/frames',
     path: 'packages/react/dist/frames.js',
-    limit: kb(BASE_FRAMES + F * PER_FRAME_REACT),
+    limit: kb(BASE_FRAMES),
     ignore: ['react', 'react/jsx-runtime', 'react-dom'],
   },
 ]

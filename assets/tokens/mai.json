@@ -4,25 +4,9 @@
   "aliases": ["MIMATIC"],
   "brandColor": "#f1a9ab",
   "addresses": {
-    "10": [
-      "0xdfa46478f9e5ea86d57387849598dbfb2e964b02",
-      { "address": "0x8ffdf2de812095b1d19cb146e4c004587c0a0692", "frame": "a" },
-      { "address": "0x60495bc8d8baf7e866888ecc00491e37b47dff24", "frame": "wa" }
-    ],
-    "137": [
-      "0xa3fa99a148fa48d14ed51d610c367c61876997f1",
-      { "address": "0xebe517846d0f36eced99c735cbf6131e1feb775d", "frame": "a" },
-      { "address": "0x8486b49433cced038b51d18ae3772cdb7e31ca5e", "frame": "wa" }
-    ],
-    "42161": [
-      "0x3f56e0c36d275367b8c502090edf38289b3dea0d",
-      { "address": "0xc45a479877e1e9dfe9fcd4056c699575a1045daa", "frame": "a" },
-      { "address": "0xb4a0a2692d82301703b27082cda45b083f68cace", "frame": "wa" }
-    ],
-    "43114": [
-      "0x5c49b268c9841aff1cc3b0a418ff5c3442ee3f3b",
-      { "address": "0x8eb270e296023e9d92081fdf967ddd7878724424", "frame": "a" },
-      { "address": "0x08cc59e51bb0bc322b4d251f7262db864d6150ce", "frame": "wa" }
-    ]
+    "10": ["0xdfa46478f9e5ea86d57387849598dbfb2e964b02"],
+    "137": ["0xa3fa99a148fa48d14ed51d610c367c61876997f1"],
+    "42161": ["0x3f56e0c36d275367b8c502090edf38289b3dea0d"],
+    "43114": ["0x5c49b268c9841aff1cc3b0a418ff5c3442ee3f3b"]
   }
 }

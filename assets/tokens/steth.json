@@ -2,10 +2,5 @@
   "symbol": "stETH",
   "name": "Lido Staked Ether",
   "brandColor": "#48a0f7",
-  "addresses": {
-    "1": [
-      "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
-      { "address": "0x1982b2f5814301d4e9a8b0201555376e62f82428", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0xae7ab96520de3a18e5e111b5eaab095312d7fe84"] }
 }

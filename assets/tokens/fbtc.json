@@ -3,13 +3,7 @@
   "name": "Function BTC",
   "brandColor": "#d0b796",
   "addresses": {
-    "1": [
-      "0xc96de26018a54d51c097160568752c4e3bd6c364",
-      { "address": "0xcca43cef272c30415866914351fdfc3e881bb7c2", "frame": "a" }
-    ],
-    "5000": [
-      "0xc96de26018a54d51c097160568752c4e3bd6c364",
-      { "address": "0xfa14c9de267b59a586043372bd98ed99e3ee0533", "frame": "a" }
-    ]
+    "1": ["0xc96de26018a54d51c097160568752c4e3bd6c364"],
+    "5000": ["0xc96de26018a54d51c097160568752c4e3bd6c364"]
   }
 }

@@ -2,10 +2,5 @@
   "symbol": "FXS",
   "name": "Frax Share",
   "brandColor": "#000000",
-  "addresses": {
-    "1": [
-      "0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0",
-      { "address": "0x82f9c5ad306bba1ad0de49bb5fa6f01bf61085ef", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0"] }
 }

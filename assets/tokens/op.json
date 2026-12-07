@@ -2,15 +2,5 @@
   "symbol": "OP",
   "name": "Optimism",
   "brandColor": "#e93431",
-  "addresses": {
-    "10": [
-      "0x4200000000000000000000000000000000000042",
-      { "address": "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff", "frame": "a" },
-      {
-        "address": "0x712ef4d78f43ecafa106ea003704a908c99d7f11",
-        "frame": "wa"
-      },
-      { "address": "0xd4f1cf9a038269fe8f03745c2875591ad6438ab1", "frame": "wa" }
-    ]
-  }
+  "addresses": { "10": ["0x4200000000000000000000000000000000000042"] }
 }

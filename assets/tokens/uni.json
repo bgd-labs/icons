@@ -2,12 +2,5 @@
   "symbol": "UNI",
   "name": "Uniswap",
   "brandColor": "#e9337a",
-  "addresses": {
-    "1": [
-      "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
-      { "address": "0xb9d7cb55f463405cdfbe4e90a6d2df01c2b92bf1", "frame": "a" },
-      { "address": "0xf6d2224916ddfbbab6e6bd0d1b7034f4ae0cab18", "frame": "a" },
-      { "address": "0x78fb5e79d5cb59729d0cd72bea7879ad2683454d", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0x1f9840a85d5af5bf1d1762f925bdaddc4201f984"] }
 }

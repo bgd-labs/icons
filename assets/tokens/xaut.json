@@ -2,10 +2,5 @@
   "symbol": "XAUT",
   "name": "Tether Gold",
   "brandColor": "#cdb268",
-  "addresses": {
-    "1": [
-      "0x68749665ff8d2d112fa859aa293f07a622782f38",
-      { "address": "0x8a2b6f94ff3a89a03e8c02ee92b55af90c9454a2", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x68749665ff8d2d112fa859aa293f07a622782f38"] }
 }

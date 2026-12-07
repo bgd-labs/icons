@@ -2,11 +2,5 @@
   "symbol": "SolvBTC",
   "name": "SolvBTC",
   "brandColor": "#cb883e",
-  "addresses": {
-    "57073": [
-      "0xae4efbc7736f963982aacb17efa37fcbab924cb3",
-      { "address": "0x0373715a7e8f77354b4af002c6f9f33c79f4f92a", "frame": "a" },
-      { "address": "0x75e9af2609b103c2fcde7717b9447c9d0b8ff787", "frame": "wa" }
-    ]
-  }
+  "addresses": { "57073": ["0xae4efbc7736f963982aacb17efa37fcbab924cb3"] }
 }

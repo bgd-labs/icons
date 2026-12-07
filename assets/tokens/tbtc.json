@@ -3,17 +3,8 @@
   "name": "tBTC",
   "brandColor": "#7c47eb",
   "addresses": {
-    "1": [
-      "0x18084fba666a33d37592fa2633fd49a74dd93a88",
-      { "address": "0x10ac93971cdb1f5c778144084242374473c350da", "frame": "a" }
-    ],
-    "8453": [
-      "0x236aa50979d5f3de3bd1eeb40e81137f22ab794b",
-      { "address": "0xbcffb4b3beadc989bd1458740952af6ec8fbe431", "frame": "a" }
-    ],
-    "42161": [
-      "0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40",
-      { "address": "0x62fc96b27a510cf4977b59ff952dc32378cc221d", "frame": "a" }
-    ]
+    "1": ["0x18084fba666a33d37592fa2633fd49a74dd93a88"],
+    "8453": ["0x236aa50979d5f3de3bd1eeb40e81137f22ab794b"],
+    "42161": ["0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40"]
   }
 }

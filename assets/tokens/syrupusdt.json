@@ -3,22 +3,9 @@
   "name": "Syrup USDT",
   "brandColor": "#ea9460",
   "addresses": {
-    "1": [
-      "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
-      { "address": "0x24ab03a9a5bc2c49e5523e8d915a3536ac38b91d", "frame": "a" }
-    ],
-    "5000": [
-      "0x051665f2455116e929b9972c36d23070f5054ce0",
-      { "address": "0xf8400f3fa9cd9f9e84e93cd9de9f14eb7b5b59b5", "frame": "a" }
-    ],
-    "9745": [
-      "0xc4374775489cb9c56003bf2c9b12495fc64f0771",
-      { "address": "0xd4ee376c40edc83832aaafc18fc0272660f5e90b", "frame": "a" }
-    ],
-    "57073": [
-      "0x8a76fe7fa6da27f85a626c5c53730b38d13603d7",
-      { "address": "0x9d97196e7e6652e82c2f0fe93a9b3876e3d8528e", "frame": "a" },
-      { "address": "0x6a157d504548c6b20a3d2635dafe8b5fe7cc9483", "frame": "wa" }
-    ]
+    "1": ["0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d"],
+    "5000": ["0x051665f2455116e929b9972c36d23070f5054ce0"],
+    "9745": ["0xc4374775489cb9c56003bf2c9b12495fc64f0771"],
+    "57073": ["0x8a76fe7fa6da27f85a626c5c53730b38d13603d7"]
   }
 }

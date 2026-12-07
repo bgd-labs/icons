@@ -2,11 +2,5 @@
   "symbol": "XAUT0",
   "name": "XAUT0",
   "brandColor": "#c89a34",
-  "addresses": {
-    "9745": [
-      "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
-      { "address": "0x5c43d6c075c7cf95fb188fb2977eed3e3f2a92c2", "frame": "a" },
-      { "address": "0x8aa32f47f375a4a1fc803e24f9ae42c57469c35f", "frame": "wa" }
-    ]
-  }
+  "addresses": { "9745": ["0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193"] }
 }

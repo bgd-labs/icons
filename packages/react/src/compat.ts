@@ -1,7 +1,6 @@
 import { createElement } from 'react'
 import type { ReactNode, SVGProps } from 'react'
 import { Icon } from './index'
-import { FrameWrapper } from './frames'
 import type { IconType } from './types'
 
 // Drop `type` from the inherited SVG attributes so it can't shadow Icon's
@@ -13,7 +12,6 @@ export interface Web3IconProps extends Omit<SVGProps<SVGSVGElement>, 'type'> {
   walletKey?: string
   brandKey?: string
   mono?: boolean
-  assetTag?: string
   loader?: ReactNode
   size?: number | string
 }
@@ -24,7 +22,6 @@ export function Web3Icon({
   walletKey,
   brandKey,
   mono,
-  assetTag,
   loader,
   size,
   ...props
@@ -42,28 +39,12 @@ export function Web3Icon({
             ? 'brand'
             : undefined
 
-  const icon = createElement(Icon, {
+  return createElement(Icon, {
     value: input,
     type: iconType,
     mono,
     fallback: loader,
-    // Inside a frame, leave size unset so FrameWrapper fills its slot;
-    // otherwise the caller's size applies directly.
-    size: assetTag ? undefined : size,
+    size,
     ...props,
   })
-
-  if (assetTag) {
-    return createElement(
-      FrameWrapper,
-      {
-        frame: assetTag,
-        mono,
-        size,
-      },
-      icon,
-    )
-  }
-
-  return icon
 }

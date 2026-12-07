@@ -3,12 +3,5 @@
   "name": "USDS Stablecoin",
   "brandColor": "#f7d356",
   "bundle": true,
-  "addresses": {
-    "1": [
-      "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
-      { "address": "0x09aa30b182488f769a9824f15e6ce58591da4781", "frame": "a" },
-      { "address": "0x32a6268f9ba3642dda7892add74f1d34469a4259", "frame": "a" },
-      { "address": "0xb80b3215ea8183a064073f9892eb64236160a4df", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0xdc035d45d973e3ec169d2276ddab16f1e407384f"] }
 }

@@ -2,10 +2,5 @@
   "symbol": "ENJ",
   "name": "Enjin Coin",
   "brandColor": "#7567cd",
-  "addresses": {
-    "1": [
-      "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
-      { "address": "0xac6df26a590f08dcc95d5a4705ae8abbc88509ef", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c"] }
 }
