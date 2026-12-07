@@ -3,10 +3,5 @@
   "name": "OKB",
   "brandColor": "#000000",
   "aliases": ["wOKB"],
-  "addresses": {
-    "196": [
-      "0xe538905cf8410324e03a5a23c1c177a474d59b2b",
-      { "address": "0x3ea3a4038fba5757a9a68de920b44698d7326a59", "frame": "a" }
-    ]
-  }
+  "addresses": { "196": ["0xe538905cf8410324e03a5a23c1c177a474d59b2b"] }
 }

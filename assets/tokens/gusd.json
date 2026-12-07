@@ -2,10 +2,5 @@
   "symbol": "GUSD",
   "name": "Gemini Dollar",
   "brandColor": "#26ddf9",
-  "addresses": {
-    "1": [
-      "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
-      { "address": "0xd37ee7e4f452c6638c96536e68090de8cbcdb583", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x056fd409e1d7a124bd7017459dfea2f387b6d5cd"] }
 }

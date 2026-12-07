@@ -29,8 +29,8 @@ export const CANONICAL_RULES: CanonicalRule[] = [
     name: 'maturity-date-suffix',
     description:
       'Trailing maturity date, e.g. PT-USDe-31JUL2025 -> ptusde, ' +
-      'aEthPT-eUSDe-14AUG2025 (after frame handling) -> pteusde. The 3-letter ' +
-      'month name keeps this from matching arbitrary trailing digits.',
+      'PT-eUSDe-14AUG2025 -> pteusde. The 3-letter month name keeps this ' +
+      'from matching arbitrary trailing digits.',
     pattern: /\d{1,2}(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{4}$/,
     replacement: '',
   },

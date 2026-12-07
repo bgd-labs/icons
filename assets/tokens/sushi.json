@@ -2,12 +2,5 @@
   "symbol": "SUSHI",
   "name": "SushiToken",
   "brandColor": "#56ace0",
-  "addresses": {
-    "137": [
-      "0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a",
-      { "address": "0x21ec9431b5b55c5339eb1ae7582763087f98fac2", "frame": "a" },
-      { "address": "0xc45a479877e1e9dfe9fcd4056c699575a1045daa", "frame": "a" },
-      { "address": "0xe3ede71d32240b7ec355f0e5dd1131bbe029f934", "frame": "wa" }
-    ]
-  }
+  "addresses": { "137": ["0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a"] }
 }

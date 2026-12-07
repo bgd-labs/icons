@@ -3,18 +3,7 @@
   "name": "sUSD",
   "brandColor": "#0d052d",
   "addresses": {
-    "1": [
-      "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
-      { "address": "0x6c5024cd4f8a59110119c56f8933403a539555eb", "frame": "a" }
-    ],
-    "10": [
-      "0x8c6f28f2f1a3c87f0f938b96d27520d9751ec8d9",
-      { "address": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97", "frame": "a" },
-      {
-        "address": "0x0ec63a55a688e5ba26afe8d9250114505e8b60a0",
-        "frame": "wa"
-      },
-      { "address": "0x3a956e2fcc7e71ea14b0257d40bebdb287d19652", "frame": "wa" }
-    ]
+    "1": ["0x57ab1ec28d129707052df4df418d58a2d46d5f51"],
+    "10": ["0x8c6f28f2f1a3c87f0f938b96d27520d9751ec8d9"]
   }
 }

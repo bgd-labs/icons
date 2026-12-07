@@ -8,22 +8,13 @@
       "0x3de0ff76e8b528c092d47b9dac775931cef80f49",
       "0x9f56094c450763769ba0ea9fe2876070c0fd5f77",
       "0xe6a934089bbee34f832060ce98848359883749b3",
-      "0xe8483517077afa11a9b07f849cee2552f040d7b2",
-      { "address": "0x285866acb0d60105b4ed350a463361c2d9afa0e2", "frame": "a" },
-      { "address": "0x5f4a0873a3a02f7c0cb0e13a1d4362a1ad90e751", "frame": "a" },
-      { "address": "0x81b76ff3fed28ba0b4a5d4c76bd5c13bd0641d86", "frame": "a" },
-      { "address": "0xbe54767735fb7acca2aa7e2d209a6f705073536d", "frame": "a" },
-      { "address": "0xde6ef6cb4abd3a473ffc2942eef5d84536f8e864", "frame": "a" }
+      "0xe8483517077afa11a9b07f849cee2552f040d7b2"
     ],
     "9745": [
       "0x02fcc4989b4c9d435b7ced3fe1ba4cf77bbb5dd8",
       "0x30559e3d35e33ab69399a3fe9f383d32bd3c016e",
       "0xab509448ad489e2e1341e25cc500f2596464cc82",
-      "0xf7fb83435f455bd970f2d9f943f4eece1941b3e9",
-      { "address": "0x0b9a412c94f07223752031f75a20dde542d63d5c", "frame": "a" },
-      { "address": "0x34d33fcacc36b9a16ce1cab8d7fb1caf8b7c2d00", "frame": "a" },
-      { "address": "0x53349cbed7a3f851f0722bf3fa8f1b93fa939bef", "frame": "a" },
-      { "address": "0x68ab954dc705c66506d499963dd1fbb8afa23d7d", "frame": "a" }
+      "0xf7fb83435f455bd970f2d9f943f4eece1941b3e9"
     ]
   }
 }

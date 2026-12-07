@@ -6,10 +6,7 @@
   "addresses": {
     "137": [
       "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
-      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-      { "address": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97", "frame": "a" },
-      { "address": "0x8df3aad3a84da6b69a4da8aec3ea40d9091b2ac4", "frame": "a" },
-      { "address": "0x98254592408e389d1dd2dba318656c2c5c305b4e", "frame": "wa" }
+      "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
     ]
   }
 }

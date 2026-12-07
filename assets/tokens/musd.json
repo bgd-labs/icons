@@ -3,18 +3,8 @@
   "name": "MetaMask USD",
   "brandColor": "#eb6732",
   "addresses": {
-    "1": [
-      "0xaca92e438df0b2401ff60da7e4337b687a2435da",
-      { "address": "0xaa0200d169ff3ba9385c12e073c5d1d30434ae7b", "frame": "a" }
-    ],
-    "143": [
-      "0xaca92e438df0b2401ff60da7e4337b687a2435da",
-      { "address": "0xdbb2e1b6bc94328df2662a1796ab6a23fcde3199", "frame": "a" },
-      { "address": "0x6a7c826974994c4ce012b2fb32fe9d30d6366380", "frame": "wa" }
-    ],
-    "59144": [
-      "0xaca92e438df0b2401ff60da7e4337b687a2435da",
-      { "address": "0x61b19879f4033c2b5682a969cccc9141e022823c", "frame": "a" }
-    ]
+    "1": ["0xaca92e438df0b2401ff60da7e4337b687a2435da"],
+    "143": ["0xaca92e438df0b2401ff60da7e4337b687a2435da"],
+    "59144": ["0xaca92e438df0b2401ff60da7e4337b687a2435da"]
   }
 }

@@ -2,11 +2,5 @@
   "symbol": "USDtb",
   "name": "USDtb",
   "brandColor": "#bdbdbd",
-  "addresses": {
-    "1": [
-      "0xc139190f447e929f090edeb554d95abb8b18ac1c",
-      { "address": "0xec4ef66d4fceeba34abb4de69db391bc5476ccc8", "frame": "a" },
-      { "address": "0x2fe4dc166adbc0b39edb47f4324f00a7374dabf7", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0xc139190f447e929f090edeb554d95abb8b18ac1c"] }
 }

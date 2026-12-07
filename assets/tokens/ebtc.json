@@ -2,10 +2,5 @@
   "symbol": "eBTC",
   "name": "ether.fi BTC",
   "brandColor": "#5cb8f3",
-  "addresses": {
-    "1": [
-      "0x657e8c867d8b37dcc18fa4caead9c45eb088c642",
-      { "address": "0x5fefd7069a7d91d01f269dade14526ccf3487810", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x657e8c867d8b37dcc18fa4caead9c45eb088c642"] }
 }

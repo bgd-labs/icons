@@ -3,42 +3,12 @@
   "name": "USDT0",
   "brandColor": "#53b58a",
   "addresses": {
-    "143": [
-      "0xe7cd86e13ac4309349f30b3435a9d337750fc82d",
-      { "address": "0x9531e6bc99d7f7f0596ed7ba5b846ba9eb60468c", "frame": "a" },
-      { "address": "0x5e7109a755fd2b86361f95065cde07fbab50ca1d", "frame": "wa" }
-    ],
-    "196": [
-      "0x779ded0c9e1022225f8e0630b35a9b54be713736",
-      { "address": "0xf356ae412db5df43bd3a10746f7ad4e1c4de4297", "frame": "a" }
-    ],
-    "4326": [
-      "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
-      { "address": "0xe2283e01a667b512c340f19b499d86fbc885d5ef", "frame": "a" },
-      { "address": "0x31552822e76a991ceb44de047a26441e530d6510", "frame": "wa" }
-    ],
-    "5000": [
-      "0x779ded0c9e1022225f8e0630b35a9b54be713736",
-      { "address": "0x7053bad224f0c021839f6ac645bdae5f8b585b69", "frame": "a" }
-    ],
-    "9745": [
-      "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
-      { "address": "0x5d72a9d9a9510cd8cbdba12ac62593a58930a948", "frame": "a" },
-      { "address": "0xe0126f0c4451b2b917064a93040fd4770d6774b5", "frame": "wa" }
-    ],
-    "42161": [
-      "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
-      { "address": "0x6ab707aca953edaefbc4fd23ba73294241490620", "frame": "a" },
-      {
-        "address": "0xa6d12574efb239fc1d2099732bd8b5dc6306897f",
-        "frame": "wa"
-      },
-      { "address": "0xb165a74407fe1e519d6bcbdec1ed3202b35a4140", "frame": "wa" }
-    ],
-    "57073": [
-      "0x0200c29006150606b650577bbe7b6248f58470c1",
-      { "address": "0x99cbf1ff4527675ed3301671105c9f7748fb8a04", "frame": "a" },
-      { "address": "0x977cc5164a4e618d830a84dda2cb01354c2ebe7e", "frame": "wa" }
-    ]
+    "143": ["0xe7cd86e13ac4309349f30b3435a9d337750fc82d"],
+    "196": ["0x779ded0c9e1022225f8e0630b35a9b54be713736"],
+    "4326": ["0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb"],
+    "5000": ["0x779ded0c9e1022225f8e0630b35a9b54be713736"],
+    "9745": ["0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb"],
+    "42161": ["0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9"],
+    "57073": ["0x0200c29006150606b650577bbe7b6248f58470c1"]
   }
 }

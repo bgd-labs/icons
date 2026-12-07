@@ -2,10 +2,5 @@
   "symbol": "renFIL",
   "name": "renFIL",
   "brandColor": "#b4bcc5",
-  "addresses": {
-    "1": [
-      "0xd5147bc8e386d91cc5dbe72099dac6c9b99276f5",
-      { "address": "0x514cd6756ccbe28772d4cb81bc3156ba9d1744aa", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0xd5147bc8e386d91cc5dbe72099dac6c9b99276f5"] }
 }

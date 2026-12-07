@@ -3,25 +3,8 @@
   "name": "Liquity USD",
   "brandColor": "#5bb2e4",
   "addresses": {
-    "1": [
-      "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
-      { "address": "0x3fe6a295459fae07df8a0cecc36f37160fe86aa9", "frame": "a" },
-      { "address": "0xce1871f791548600cb59efbeffc9c38719142079", "frame": "a" },
-      { "address": "0xdbf5e36569798d1e39ee9d7b1c61a7409a74f23a", "frame": "wa" }
-    ],
-    "10": [
-      "0xc40f949f8a4e094d1b49a23ea9241d289b7b2819",
-      { "address": "0x8eb270e296023e9d92081fdf967ddd7878724424", "frame": "a" },
-      {
-        "address": "0x413093e03d6aee4f2f7e48d4b88881bf4932b249",
-        "frame": "wa"
-      },
-      { "address": "0x84648dc3cefb601bc28a49a07a1a8bad04d30ad3", "frame": "wa" }
-    ],
-    "42161": [
-      "0x93b346b6bc2548da6a1e7d98e9a421b42541425b",
-      { "address": "0x8ffdf2de812095b1d19cb146e4c004587c0a0692", "frame": "a" },
-      { "address": "0xdbb6314b5b07e63b7101844c0346309b79f8c20a", "frame": "wa" }
-    ]
+    "1": ["0x5f98805a4e8be255a32880fdec7f6728c6568ba0"],
+    "10": ["0xc40f949f8a4e094d1b49a23ea9241d289b7b2819"],
+    "42161": ["0x93b346b6bc2548da6a1e7d98e9a421b42541425b"]
   }
 }

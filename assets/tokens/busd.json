@@ -2,10 +2,5 @@
   "symbol": "BUSD",
   "name": "Binance USD",
   "brandColor": "#f0b90b",
-  "addresses": {
-    "1": [
-      "0x4fabb145d64652a948d72533023f6e7a623c7c53",
-      { "address": "0xa361718326c15715591c299427c62086f69923d9", "frame": "a" }
-    ]
-  }
+  "addresses": { "1": ["0x4fabb145d64652a948d72533023f6e7a623c7c53"] }
 }

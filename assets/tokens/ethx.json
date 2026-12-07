@@ -2,11 +2,5 @@
   "symbol": "ETHx",
   "name": "ETHx",
   "brandColor": "#949090",
-  "addresses": {
-    "1": [
-      "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
-      { "address": "0x1c0e06a0b1a4c160c17545ff2a951bfca57c0002", "frame": "a" },
-      { "address": "0x7cc6694cf75c18d488d16fb4bf3c71a3b31cc7fb", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0xa35b1b31ce002fbf2058d22f30f95d405200a15b"] }
 }

@@ -44,9 +44,9 @@ import type { SvgFileResult } from './svg-checks.ts'
 export interface SvgFileTask {
   /** Absolute path to the SVG file on disk. */
   svgPath: string
-  /** prefixIds prefix + ids-prefixed assertion prefix (asset name or frame_*). */
+  /** prefixIds prefix + ids-prefixed assertion prefix (the asset name). */
   prefix: string
-  /** Whether checkMonoCurrentColor applies (asset _mono.svg / frame mono.svg). */
+  /** Whether checkMonoCurrentColor applies (an _mono.svg). */
   isMono: boolean
 }
 

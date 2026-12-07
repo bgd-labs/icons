@@ -12,7 +12,7 @@
 //       404.html                               (minimal script-free 404 for unknown CDN paths)
 //       index.json                             (address & chain lookup index + stats)
 //       SHA256SUMS                             (SHA-256 of every file under v1/)
-//       tokens/{chainId}/{address}.svg         (full SVG, pre-framed when entry has `frame`)
+//       tokens/{chainId}/{address}.svg         (full SVG)
 //       tokens/{chainId}/{address}.png         (256x256 PNG)
 //       tokens/{chainId}/{address}_mono.svg    (mono currentColor SVG)
 //       chains/{chainId}.svg / .png / _mono.svg (primary chainId + numeric testnet aliases)
@@ -29,8 +29,7 @@ import { dirname, resolve } from 'path'
 import { Resvg } from '@resvg/resvg-js'
 import { flattenTokenAddresses } from './lib/addresses'
 import { bold, cyan, dim, green, padLabel } from './lib/ansi'
-import { loadCatalogue, type FrameAsset } from './lib/catalogue'
-import { composeFramedSvg } from './lib/compose-frame'
+import { loadCatalogue } from './lib/catalogue'
 
 export const CDN_PNG_SIZE = 256
 const MAKE_ARCHIVE = process.argv.includes('--archive')
@@ -102,9 +101,6 @@ function main() {
   console.log()
 
   const cat = loadCatalogue()
-  const frameById = new Map<string, FrameAsset>(
-    cat.frames.map((f) => [f.id, f]),
-  )
 
   // Clean output directory so removed addresses/icons never linger.
   rmSync(CDN_ROOT, { recursive: true, force: true })
@@ -117,36 +113,17 @@ function main() {
     { fullSvg: string; monoSvg: string; png: Buffer }
   >()
 
-  const getTokenVisual = (tokenId: string, frameId?: string) => {
-    const key = frameId ? `token:${tokenId}:${frameId}` : `token:${tokenId}`
-    const cached = visualCache.get(key)
+  const getTokenVisual = (tokenId: string) => {
+    const cached = visualCache.get(tokenId)
     if (cached) return cached
 
     const token = cat.tokens.find((t) => t.id === tokenId)
     if (!token) throw new Error(`Unknown token id "${tokenId}"`)
 
-    let fullSvg = token.fullSvg.trim()
-    let monoSvg = token.monoSvg.trim()
-
-    if (frameId) {
-      const frame = frameById.get(frameId)
-      if (!frame)
-        throw new Error(`Unknown frame "${frameId}" on token "${tokenId}"`)
-      const prefix = `${tokenId}_${frameId}`
-      fullSvg = composeFramedSvg(
-        fullSvg,
-        frame.fullSvg.trim(),
-        `${prefix}_full`,
-      )
-      monoSvg = composeFramedSvg(
-        monoSvg,
-        frame.monoSvg.trim(),
-        `${prefix}_mono`,
-      )
-    }
-
+    const fullSvg = token.fullSvg.trim()
+    const monoSvg = token.monoSvg.trim()
     const rendered = { fullSvg, monoSvg, png: rasterizePng(fullSvg) }
-    visualCache.set(key, rendered)
+    visualCache.set(tokenId, rendered)
     return rendered
   }
 
@@ -160,26 +137,21 @@ function main() {
     writeCdnFile(`symbols/${token.id}.png`, vis.png, checksums)
   }
 
-  // 2. Address-keyed tokens (underlying + pre-framed a/wa/stk/stkwa)
-  const tokenIndex: Record<
-    string,
-    Record<string, string | { id: string; frame: string }>
-  > = {}
+  // 2. Address-keyed tokens
+  const tokenIndex: Record<string, Record<string, string>> = {}
   let tokenAddressCount = 0
 
   for (const token of cat.tokens) {
     const records = flattenTokenAddresses(token.addresses)
     for (const rec of records) {
-      const vis = getTokenVisual(token.id, rec.frame)
+      const vis = getTokenVisual(token.id)
       const base = `tokens/${rec.chainId}/${rec.address}`
       writeCdnFile(`${base}.svg`, vis.fullSvg, checksums)
       writeCdnFile(`${base}_mono.svg`, vis.monoSvg, checksums)
       writeCdnFile(`${base}.png`, vis.png, checksums)
 
       const chainBucket = (tokenIndex[String(rec.chainId)] ??= {})
-      chainBucket[rec.address] = rec.frame
-        ? { id: token.id, frame: rec.frame }
-        : token.id
+      chainBucket[rec.address] = token.id
       tokenAddressCount++
     }
   }
@@ -190,8 +162,7 @@ function main() {
     (a, b) => Number(a) - Number(b),
   )) {
     const bucket = tokenIndex[chainKey]!
-    const sortedBucket: Record<string, string | { id: string; frame: string }> =
-      {}
+    const sortedBucket: Record<string, string> = {}
     for (const addr of Object.keys(bucket).sort()) {
       sortedBucket[addr] = bucket[addr]!
     }

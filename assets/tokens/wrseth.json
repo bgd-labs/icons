@@ -3,39 +3,13 @@
   "name": "Wrapped rsETH",
   "brandColor": "#8dadad",
   "addresses": {
-    "324": [
-      "0xd4169e045bcf9a86cc00101225d9ed61d2f51af2",
-      { "address": "0x5722921bb6c37eaeb78b993765aa5d79cc50052f", "frame": "a" }
-    ],
-    "4326": [
-      "0x4fc44be15e9b6e30c1e774e2c87a21d3e8b5403f",
-      { "address": "0xb8578af311353b44b14bb4480ebb4de608ec7e1b", "frame": "a" }
-    ],
-    "5000": [
-      "0x93e855643e940d025be2e529272e4dbd15a2cf74",
-      { "address": "0x5cc6999ac46f4627309a7ce0f321a3f45d138ed5", "frame": "a" }
-    ],
-    "8453": [
-      "0xedfa23602d0ec14714057867a78d01e94176bea0",
-      { "address": "0x80a94c36747cf51b2fbabdff045f6d22c1930ed1", "frame": "a" },
-      { "address": "0xca79190050739d27b61e24b085dd4af990254ec2", "frame": "wa" }
-    ],
-    "9745": [
-      "0xe561fe05c39075312aa9bc6af79ddae981461359",
-      { "address": "0x41c7accc0fb97470bfb48014bad52e0d99447e79", "frame": "a" }
-    ],
-    "43114": [
-      "0x7bfd4ca2a6cf3a3fddd645d10b323031afe47ff0",
-      { "address": "0x40b4baecc69b882e8804f9286b12228c27f8c9bf", "frame": "a" }
-    ],
-    "57073": [
-      "0x9f0a74a92287e323eb95c1cd9ecdbeb0e397cae4",
-      { "address": "0x98f6a9b82799813447e6c00e51af5b325976199a", "frame": "a" },
-      { "address": "0x96a54ef05db537c3330e211537933c9043bcbc87", "frame": "wa" }
-    ],
-    "59144": [
-      "0xd2671165570f41bbb3b0097893300b6eb6101e6c",
-      { "address": "0xcdd80e6211fc767352b198f827200c7e93d7bb04", "frame": "a" }
-    ]
+    "324": ["0xd4169e045bcf9a86cc00101225d9ed61d2f51af2"],
+    "4326": ["0x4fc44be15e9b6e30c1e774e2c87a21d3e8b5403f"],
+    "5000": ["0x93e855643e940d025be2e529272e4dbd15a2cf74"],
+    "8453": ["0xedfa23602d0ec14714057867a78d01e94176bea0"],
+    "9745": ["0xe561fe05c39075312aa9bc6af79ddae981461359"],
+    "43114": ["0x7bfd4ca2a6cf3a3fddd645d10b323031afe47ff0"],
+    "57073": ["0x9f0a74a92287e323eb95c1cd9ecdbeb0e397cae4"],
+    "59144": ["0xd2671165570f41bbb3b0097893300b6eb6101e6c"]
   }
 }

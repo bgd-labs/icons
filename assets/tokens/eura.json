@@ -3,11 +3,5 @@
   "name": "EURA",
   "aliases": ["agEUR"],
   "brandColor": "#99b998",
-  "addresses": {
-    "137": [
-      "0xe0b52e49357fd4daf2c15e02058dce6bc0057db4",
-      { "address": "0x8437d7c167dfb82ed4cb79cd44b7a32a1dd95c77", "frame": "a" },
-      { "address": "0xd3eb8796ed36f58e03b7b4b5ad417fa74931d2c4", "frame": "wa" }
-    ]
-  }
+  "addresses": { "137": ["0xe0b52e49357fd4daf2c15e02058dce6bc0057db4"] }
 }

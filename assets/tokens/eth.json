@@ -7,11 +7,7 @@
   "addresses": {
     "1": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
     "10": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
-    "56": [
-      "0x2170ed0880ac9a755fd29b2688956bd959f933f8",
-      { "address": "0x2e94171493fabe316b6205f1585779c887771e2f", "frame": "a" },
-      { "address": "0x52077433fb7053d747e2846ad0c18ff5015c368e", "frame": "wa" }
-    ],
+    "56": ["0x2170ed0880ac9a755fd29b2688956bd959f933f8"],
     "324": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
     "1101": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],
     "1868": ["0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],

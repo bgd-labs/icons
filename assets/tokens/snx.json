@@ -2,12 +2,5 @@
   "symbol": "SNX",
   "name": "Synthetix",
   "brandColor": "#5fcdf9",
-  "addresses": {
-    "1": [
-      "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
-      { "address": "0x35f6b052c598d933d69a4eec4d04c73a191fe6c2", "frame": "a" },
-      { "address": "0xc7b4c17861357b8abb91f25581e7263e08dcb59c", "frame": "a" },
-      { "address": "0xaecebdfe454d869a626cab38226c52a1575d1866", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f"] }
 }

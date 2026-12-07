@@ -1,6 +1,6 @@
 // The asset catalogue: the only module that knows how authored assets are
 // laid out on disk (assets/{tokens,chains,brands}/{id}.json + {id}_full.svg
-// + {id}_mono.svg, assets/frames/{type}/{full,mono}.svg). validate.ts and
+// + {id}_mono.svg). validate.ts and
 // generate.ts are callers — neither walks the filesystem itself.
 
 import { existsSync, readFileSync, readdirSync } from 'fs'
@@ -69,19 +69,11 @@ export interface BrandAsset extends BrandMeta {
   monoSvg: string
 }
 
-export interface FrameAsset {
-  id: string
-  prefixes: string[]
-  fullSvg: string
-  monoSvg: string
-}
-
 /** Everything loaded in a single filesystem pass. */
 export interface Catalogue {
   tokens: TokenAsset[]
   chains: ChainAsset[]
   brands: BrandAsset[]
-  frames: FrameAsset[]
 }
 
 /** Metadata-only catalogue (no SVG bytes read). */
@@ -91,7 +83,7 @@ export interface MetaCatalogue {
   brands: BrandMeta[]
 }
 
-export function assetDir(name: AssetDirName | 'frames'): string {
+export function assetDir(name: AssetDirName): string {
   return resolve(ASSETS_DIR, name)
 }
 
@@ -131,19 +123,6 @@ export function assetSvgPaths(jsonPath: string): {
     full: resolve(dir, `${id}_full.svg`),
     mono: resolve(dir, `${id}_mono.svg`),
   }
-}
-
-export function listFrameDirs(): { id: string; dir: string }[] {
-  const dir = assetDir('frames')
-  if (!existsSync(dir)) return []
-  return (
-    readdirSync(dir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      // Codepoint comparison, like the asset listings above — localeCompare is
-      // ICU/locale-sensitive and would let two machines disagree on order.
-      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
-      .map((d) => ({ id: d.name, dir: resolve(dir, d.name) }))
-  )
 }
 
 function readMeta(jsonPath: string): {
@@ -250,27 +229,11 @@ export function loadBrands(): BrandAsset[] {
   }))
 }
 
-export function loadFrames(): FrameAsset[] {
-  return listFrameDirs().map(({ id, dir }) => {
-    const metaPath = resolve(dir, 'meta.json')
-    const meta = existsSync(metaPath)
-      ? JSON.parse(readFileSync(metaPath, 'utf-8'))
-      : {}
-    return {
-      id,
-      prefixes: meta.prefixes || [id],
-      fullSvg: readFileSync(resolve(dir, 'full.svg'), 'utf-8'),
-      monoSvg: readFileSync(resolve(dir, 'mono.svg'), 'utf-8'),
-    }
-  })
-}
-
 export function loadCatalogue(): Catalogue {
   return {
     tokens: loadTokens(),
     chains: loadChains(),
     brands: loadBrands(),
-    frames: loadFrames(),
   }
 }
 

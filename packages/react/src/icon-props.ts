@@ -9,5 +9,3 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
   mono?: boolean
   size?: number | string
 }
-
-export type FrameIconProps = IconProps

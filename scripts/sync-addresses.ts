@@ -3,7 +3,7 @@
 // pnpm icons:sync-addresses [--check]
 //
 // Seeds/updates the optional `addresses` map in `assets/tokens/*.json` from
-// `@aave-dao/aave-address-book/tokenlist` plus the standard ERC-7528 native
+// the underlying tokens in `@aave-dao/aave-address-book/tokenlist` plus the standard ERC-7528 native
 // gas-token sentinel (`0xeeee...eeee`) for chains present in `assets/chains/`.
 //
 // Existing manually authored addresses are preserved; output is canonically
@@ -143,7 +143,7 @@ async function main() {
   }
 
   console.log(
-    `  ${dim(padLabel('Tokenlist', 18))} ${entries.length} entries (${synced.matchedCount} matched, ${synced.unmatchedUnderlyings.length} unmatched underlying, ${synced.unmatchedDerived.length} unmatched derived)`,
+    `  ${dim(padLabel('Tokenlist', 18))} ${entries.length} entries (${synced.matchedCount} matched, ${synced.unmatchedUnderlyings.length} unmatched underlying)`,
   )
   console.log(
     `  ${dim(padLabel('Native sentinels', 18))} ${nativeAdded} chains`,

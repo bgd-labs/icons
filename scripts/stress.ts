@@ -176,8 +176,7 @@ function writeAsset(
 function buildSyntheticCatalogue(): SynthCounts {
   rmSync(resolve(ROOT, '.stress'), { recursive: true, force: true })
   mkdirSync(STRESS_ASSETS, { recursive: true })
-  // Real assets first: keeps real frames (statically imported by the react
-  // entry) and the real eager set in the mix.
+  // Real assets first: keeps the real eager set in the mix.
   cpSync(REAL_ASSETS, STRESS_ASSETS, { recursive: true })
 
   let eager = 0

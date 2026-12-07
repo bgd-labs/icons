@@ -2,12 +2,5 @@
   "symbol": "RLUSD",
   "name": "Ripple USD",
   "brandColor": "#2c68f5",
-  "addresses": {
-    "1": [
-      "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
-      { "address": "0xe3190143eb552456f88464662f0c0c4ac67a77eb", "frame": "a" },
-      { "address": "0xfa82580c16a31d0c1bc632a36f82e83efef3eec0", "frame": "a" },
-      { "address": "0x6a1792a91c08e9f0bfe7a990871b786643237f0f", "frame": "wa" }
-    ]
-  }
+  "addresses": { "1": ["0x8292bb45bf1ee4d140127049757c2e0ff06317ed"] }
 }

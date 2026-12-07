@@ -14,7 +14,6 @@ import {
   assetSvgPaths,
   listAssetJsonFiles,
   listAssetSvgFiles,
-  listFrameDirs,
   loadMetaCatalogue,
   toIdentityAssets,
 } from './lib/catalogue'
@@ -37,7 +36,7 @@ const MUTATE = !CHECK_MODE
 // single-threaded path is simpler to debug. Above it, shard across a
 // worker_threads pool — the per-file work (jsdom parse, DOMPurify, SVGO) is
 // CPU-bound and dominates at thousands of assets. The current seed is 12
-// assets = 32 SVG files (24 asset + 8 frame); 64 keeps the seed inline with
+// assets = 24 SVG files; 64 keeps the seed inline with
 // generous headroom before the pool ever spins up.
 const POOL_THRESHOLD = 64
 const POOL_SIZE = Math.max(1, Math.min(availableParallelism() - 1, 8))
@@ -71,8 +70,6 @@ const KNOWN_KEYS: Record<AssetDirName, Set<string>> = {
   chains: new Set([...COMMON_KEYS, 'chainId']),
   brands: new Set(COMMON_KEYS),
 }
-
-let knownFrames: Set<string> = new Set()
 
 function checkUnknownKeys(
   raw: Record<string, unknown>,
@@ -156,7 +153,7 @@ function validateTokenMeta(jsonPath: string) {
   if (raw.brandColor && !HEX_COLOR_RE.test(raw.brandColor)) {
     addError(jsonPath, `Invalid brandColor "${raw.brandColor}"`)
   }
-  for (const err of validateTokenAddresses(raw.addresses, knownFrames)) {
+  for (const err of validateTokenAddresses(raw.addresses)) {
     addError(jsonPath, err)
   }
   validateCommonFields(raw, jsonPath)
@@ -195,8 +192,7 @@ function validateBrandMeta(jsonPath: string) {
 
 // --- Directory Validation (structural; queues SVG tasks) ---
 
-// Matches both asset monos ({id}_mono.svg) and frame monos (frames/*/mono.svg).
-const MONO_FILE_RE = /(?:_|\/)mono\.svg$/
+const MONO_FILE_RE = /_mono\.svg$/
 
 function validateAssetDir(
   name: AssetDirName,
@@ -252,81 +248,6 @@ function validateAssetDir(
       prefix: assetSvgPrefix(svgPath),
       isMono: MONO_FILE_RE.test(svgPath),
     })
-  }
-}
-
-function validateFrameMeta(frameDir: string, dir: string): string[] {
-  const metaPath = resolve(dir, 'meta.json')
-  if (!existsSync(metaPath)) return [frameDir]
-
-  let raw: Record<string, unknown>
-  try {
-    raw = JSON.parse(readFileSync(metaPath, 'utf-8'))
-  } catch (e: unknown) {
-    addError(
-      metaPath,
-      `Invalid JSON: ${e instanceof Error ? e.message : String(e)}`,
-    )
-    return [frameDir]
-  }
-
-  for (const key of Object.keys(raw)) {
-    if (key !== 'prefixes') {
-      addError(
-        metaPath,
-        `Unknown frame metadata field "${key}" (known: prefixes)`,
-      )
-    }
-  }
-  if (raw.prefixes === undefined) return [frameDir]
-  if (
-    !Array.isArray(raw.prefixes) ||
-    raw.prefixes.some((p) => typeof p !== 'string' || p === '')
-  ) {
-    addError(metaPath, '"prefixes" must be an array of non-empty strings')
-    return [frameDir]
-  }
-  return raw.prefixes as string[]
-}
-
-function validateFrames() {
-  const prefixOwners = new Map<string, string>()
-
-  for (const { id: frameDir, dir } of listFrameDirs()) {
-    const fullSvg = resolve(dir, 'full.svg')
-    const monoSvg = resolve(dir, 'mono.svg')
-
-    if (!existsSync(fullSvg)) {
-      addError(dir, `Missing full.svg for frame "${frameDir}"`)
-    }
-    if (!existsSync(monoSvg)) {
-      addError(dir, `Missing mono.svg for frame "${frameDir}"`)
-    }
-
-    // meta.json is optional but must be valid when present; prefixes must
-    // be unique across frames (the lookup is a flat map).
-    for (const prefix of validateFrameMeta(frameDir, dir)) {
-      const owner = prefixOwners.get(prefix)
-      if (owner !== undefined && owner !== frameDir) {
-        addError(
-          resolve(dir, 'meta.json'),
-          `Frame prefix "${prefix}" already claimed by frame "${owner}"`,
-        )
-      } else {
-        prefixOwners.set(prefix, frameDir)
-      }
-    }
-
-    // Queue per-SVG content validation for the frame's full/mono SVGs.
-    for (const svgFile of ['full.svg', 'mono.svg']) {
-      const svgPath = resolve(dir, svgFile)
-      if (!existsSync(svgPath)) continue
-      svgTasks.push({
-        svgPath,
-        prefix: `frame_${frameDir}_${svgFile.replace('.svg', '')}`,
-        isMono: svgFile === 'mono.svg',
-      })
-    }
   }
 }
 
@@ -476,15 +397,10 @@ async function main() {
     `Validating SVG assets${CHECK_MODE ? ' (check mode — no files will be modified)' : ''}...\n`,
   )
 
-  // Populate known frame IDs before validating token metadata (tokens may
-  // reference frame names in `addresses`).
-  knownFrames = new Set(listFrameDirs().map((f) => f.id))
-
   // Structural + metadata checks (main thread), queueing SVG content tasks.
   validateAssetDir('tokens', validateTokenMeta)
   validateAssetDir('chains', validateChainMeta)
   validateAssetDir('brands', validateBrandMeta)
-  validateFrames()
 
   // Catalogue-level checks: cheap, never need SVG bytes. Load meta once.
   let metaCatalogue: MetaCatalogue | null = null

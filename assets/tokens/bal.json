@@ -3,16 +3,7 @@
   "name": "Balancer",
   "brandColor": "#000000",
   "addresses": {
-    "1": [
-      "0xba100000625a3754423978a60c9317c58a424e3d",
-      { "address": "0x2516e7b3f76294e03c42aa4c5b5b4dce9c436fb8", "frame": "a" },
-      { "address": "0x272f97b7a56a387ae942350bbc7df5700f8a4576", "frame": "a" }
-    ],
-    "137": [
-      "0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3",
-      { "address": "0x8ffdf2de812095b1d19cb146e4c004587c0a0692", "frame": "a" },
-      { "address": "0xc4195d4060daeac44058ed668aa5efec50d77ff6", "frame": "a" },
-      { "address": "0x1a8969fd39abaf228e690b172c4c3eb7c67f95e1", "frame": "wa" }
-    ]
+    "1": ["0xba100000625a3754423978a60c9317c58a424e3d"],
+    "137": ["0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3"]
   }
 }

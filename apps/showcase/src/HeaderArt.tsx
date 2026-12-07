@@ -28,6 +28,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M445.09 49.9L421.4 38.5L394.26 54.07L417.95 65.48L445.09 49.9Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -35,6 +36,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M447.41 85.17L423.72 73.76L394.26 90.66L417.95 102.07L447.41 85.17Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -49,6 +51,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M447.54 11.91L423.84 0.5L376.37 27.74L400.07 39.14L447.54 11.91Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -70,6 +73,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M396.38 114.39L372.69 102.98L346.06 118.26L369.75 129.67L396.38 114.39Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -84,6 +88,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M369.75 56.48L346.06 45.07L328.18 55.33L351.87 66.74L369.75 56.48Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -106,6 +111,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M325.16 100.4L328.78 120.55L310.36 132.9L286.95 120.33L325.16 100.4Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -114,6 +120,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M326.74 133.88L330.78 156.71L310.22 170.69L284.09 156.45L326.74 133.88Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -145,6 +152,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M325.16 99.96L328.78 120.12L310.36 132.47L286.95 119.89L325.16 99.96Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -153,6 +161,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M326.74 133.44L330.78 156.27L310.22 170.26L284.09 156.02L326.74 133.44Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -187,6 +196,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           fill="#111827"
         />
         <path
+          className="art-flat"
           d="M256.87 178.62L250.46 152.03L226.46 138.56L232.87 165.15L256.87 178.62Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -195,6 +205,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M243.55 186.28L256.87 178.62L232.87 165.15L219.55 172.81L243.55 186.28Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -203,6 +214,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M264.53 210.4L240.53 196.93L236.81 181.52L260.81 194.98L264.53 210.4Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -218,6 +230,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M262.14 120.06L238.14 106.59L214.28 120.31L238.28 133.78L262.14 120.06Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -226,6 +239,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M217.06 237.7L238.28 133.78L214.28 120.31L193.06 224.23L217.06 237.7Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -245,6 +259,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M185.88 136.55L209.88 150.02L192.42 160.05L168.42 146.59L185.88 136.55Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -282,6 +297,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M185.79 235.25L162.09 223.84L135.46 239.12L159.16 250.53L185.79 235.25Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -296,6 +312,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M159.16 177.34L135.46 165.94L117.58 176.2L141.27 187.6L159.16 177.34Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -317,6 +334,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M129.95 230.66L106.26 219.25L79.12 234.83L102.81 246.23L129.95 230.66Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -324,6 +342,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M132.27 265.93L108.58 254.52L79.12 271.42L102.81 282.83L132.27 265.93Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -338,6 +357,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M132.4 192.66L108.71 181.26L61.23 208.5L84.93 219.9L132.4 192.66Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -360,6 +380,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M59.16 328.27L35.16 314.8L23.87 291.02L47.87 304.49L59.16 328.27Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -403,6 +424,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M441.72 142.09L425.45 132.7L441.61 123.29L457.88 132.68L441.72 142.09Z"
@@ -443,6 +465,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M366.7 210.88C372.01 207.32 374.48 203.58 374.11 199.66C373.74 195.74 369.91 191.68 362.63 187.49C357.99 184.82 353.61 182.98 349.5 181.96C345.38 180.95 341.62 180.62 338.21 180.97C334.8 181.32 331.77 182.23 329.13 183.69C326.9 184.85 325.35 186.17 324.49 187.62C323.63 189.08 323.44 190.73 323.93 192.56C324.41 194.39 325.54 196.45 327.31 198.73C329.08 201.01 331.5 203.52 334.58 206.29L345.07 215.91C352.17 222.38 357.29 228.47 360.43 234.19C363.57 239.9 364.93 245.27 364.52 250.3C364.11 255.33 362.04 260.05 358.33 264.46C354.61 268.87 349.42 273.03 342.76 276.94C331.1 283.6 318.56 287.7 305.13 289.24C291.7 290.77 277.88 289.87 263.68 286.53C249.48 283.19 235.37 277.48 221.35 269.41C206.95 261.12 196.66 252.58 190.49 243.8C184.32 235.02 183 226.2 186.55 217.35C190.09 208.5 199.21 199.8 213.92 191.25L256.64 215.85C251.51 219.12 248.24 222.47 246.83 225.89C245.42 229.32 245.83 232.76 248.06 236.23C250.29 239.7 254.27 243.08 259.98 246.37C264.78 249.13 269.43 251.08 273.93 252.22C278.43 253.35 282.63 253.76 286.55 253.43C290.46 253.1 293.88 252.12 296.81 250.5C299.45 248.91 301 247.07 301.45 244.98C301.9 242.89 301.13 240.33 299.16 237.3C297.18 234.28 293.84 230.58 289.12 226.21L276.4 214.52C265.12 204.12 259.23 194.19 258.74 184.74C258.25 175.29 264.93 166.6 278.76 158.68C289.9 152.19 302.53 148.15 316.63 146.57C330.73 144.99 345.2 145.76 360.02 148.86C374.84 151.97 388.81 157.29 401.92 164.84C415.3 172.54 424.48 180.58 429.48 188.95C434.47 197.32 435.31 205.53 431.98 213.58C428.65 221.63 421.24 229 409.75 235.69L366.71 210.91L366.7 210.88Z"
           fill="white"
           stroke="#111827"
@@ -471,6 +494,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M865.58 162.99L853.52 156.03L865.5 149.05L877.56 156.01L865.58 162.99Z"
@@ -515,6 +539,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1085.92 88.45L1067.61 77.88L1085.79 67.29L1104.1 77.86L1085.92 88.45Z"
@@ -559,6 +584,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1067.77 114.09L1049.47 103.52L1067.64 92.93L1085.95 103.5L1067.77 114.09Z"
@@ -603,6 +629,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1049.54 141.31L1031.22 130.74L1049.4 120.15L1067.71 130.73L1049.54 141.31Z"
@@ -663,6 +690,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M643.83 169.25L620.13 157.84L602.12 168.18L625.82 179.58L643.83 169.25Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -709,6 +737,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M599.94 147.37L603.55 167.53L585.13 179.87L561.72 167.3L599.94 147.37Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -717,6 +746,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M601.52 180.85L605.55 203.68L585 217.67L558.87 203.42L601.52 180.85Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -747,6 +777,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M556.42 191.71L532.73 180.31L505.59 195.88L529.28 207.29L556.42 191.71Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -754,6 +785,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M558.74 226.98L535.05 215.57L505.59 232.48L529.28 243.88L558.74 226.98Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -768,6 +800,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M558.87 153.72L535.18 142.31L487.71 169.55L511.4 180.95L558.87 153.72Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -789,6 +822,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M467.92 297.97L456.73 252.06L433.04 240.66L444.23 286.56L467.92 297.97Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -796,6 +830,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M448.62 215.36L424.93 203.96L414.25 267.72L437.95 279.12L448.62 215.36Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -803,6 +838,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M480.76 171.92L504.46 183.33L484.52 194.77L460.82 183.36L480.76 171.92Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -810,6 +846,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M475.51 257.75L484.52 194.77L460.82 183.36L451.82 246.35L475.51 257.75Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -824,6 +861,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M427.91 320.93L408.49 238.39L384.79 226.99L404.22 309.52L427.91 320.93Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -831,6 +869,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M464.32 206.36L440.63 194.95L424.93 203.96L448.62 215.36L464.32 206.36Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -838,6 +877,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M428.43 226.95L404.73 215.54L384.79 226.99L408.49 238.39L428.43 226.95Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -926,6 +966,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M678.85 178.36L588.44 269.7L589.73 270.45L748.1 218.24L798.91 247.49L567.79 317.8L506.3 282.4L628.03 149.11L678.84 178.36H678.85Z"
           fill="white"
           stroke="#111827"
@@ -964,6 +1005,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M968.31 160.57L995.02 174.91L977.13 185.09L950.42 170.75L968.31 160.57Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -979,6 +1021,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M954.82 234.73L931.23 222.06L932.37 198.83L932.72 198.62L954.82 234.73Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -994,6 +1037,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M906.27 143.58L929.85 156.25L915.73 164.28L892.14 151.61L906.27 143.58Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -1010,6 +1054,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M945.16 121.45L968.75 134.12L952.11 143.58L928.53 130.91L945.16 121.45Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -1034,6 +1079,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M887.53 200.93L893.21 237.78L873.05 268.74L854.32 261.31L853.39 242.89L874.84 199.08L887.53 200.93Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -1057,6 +1103,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M813.28 254.29L836.86 266.96L819.99 276.38L796.4 263.71L813.28 254.29Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -1087,6 +1134,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M748.38 260L724.79 247.33L741.43 237.86L765.01 250.53L748.38 260Z"
           fill="#f3f4f6"
           stroke="#111827"
@@ -1135,6 +1183,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           d="M1128.72 245.15C1127.65 238.28 1124.37 231.56 1118.89 224.99C1113.4 218.42 1105.76 212.31 1095.94 206.66C1084.77 200.23 1072.31 195.36 1058.56 192.04C1044.81 188.72 1030.31 187.17 1015.09 187.37C999.86 187.57 984.53 189.72 969.1 193.81C953.66 197.9 938.65 204.15 924.06 212.57C905.45 223.31 892.81 234.53 886.14 246.25C879.47 257.97 878.58 269.44 883.48 280.66C888.38 291.89 898.89 302.14 915.02 311.43C929.47 319.75 945.33 325.39 962.58 328.34C979.83 331.29 997.35 331.31 1015.14 328.41C1032.93 325.51 1049.87 319.42 1065.95 310.14L1090.41 296.02L1016.94 253.72L982.83 273.4L1012.9 290.71C1007.86 293.48 1002.43 295.33 996.6 296.22C990.43 297.17 984 296.94 977.32 295.55C970.64 294.15 963.87 291.48 957.02 287.54C949.25 283.07 944.7 278.2 943.38 272.93C942.05 267.66 943.74 262.15 948.45 256.39C953.16 250.63 960.68 244.76 971.02 238.8C981.24 232.9 991.36 228.66 1001.37 226.09C1011.38 223.51 1020.97 222.65 1030.13 223.48C1039.29 224.32 1047.64 226.91 1055.2 231.26C1058.71 233.28 1061.51 235.37 1063.62 237.55C1065.73 239.72 1067.08 241.93 1067.68 244.16C1068.28 246.39 1068.17 248.62 1067.36 250.83C1066.54 253.04 1064.96 255.23 1062.62 257.39L1108.09 283.57C1116.07 277.97 1121.77 271.88 1125.19 265.31C1128.61 258.74 1129.78 252.01 1128.71 245.14L1128.72 245.15Z"
           fill="white"
           stroke="#111827"
@@ -1163,6 +1212,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M774.48 380.57L762.42 373.61L774.39 366.63L786.46 373.59L774.48 380.57Z"
@@ -1207,6 +1257,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M64.92 337.29L52.86 330.33L64.84 323.35L76.9 330.32L64.92 337.29Z"
@@ -1251,6 +1302,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M826.6 364.72L792.99 345.32L826.36 325.89L859.96 345.29L826.6 364.72Z"
@@ -1295,6 +1347,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M192.54 331.21L158.94 311.81L192.3 292.38L225.9 311.78L192.54 331.21Z"
@@ -1339,6 +1392,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M809.82 335.8L785.76 321.91L809.65 307.99L833.71 321.88L809.82 335.8Z"
@@ -1383,6 +1437,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1089 384.74L1076.93 377.78L1088.91 370.8L1100.97 377.76L1089 384.74Z"
@@ -1427,6 +1482,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1053.05 383.76L1028.98 369.87L1052.87 355.95L1076.94 369.84L1053.05 383.76Z"
@@ -1654,6 +1710,7 @@ export function HeaderArt(props: SVGProps<SVGSVGElement>) {
           strokeLinejoin="round"
         />
         <path
+          className="art-flat"
           fillRule="evenodd"
           clipRule="evenodd"
           d="M141.36 348.49L117.3 334.6L141.19 320.68L165.25 334.57L141.36 348.49Z"

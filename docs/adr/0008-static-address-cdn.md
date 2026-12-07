@@ -21,8 +21,7 @@ in `apps/showcase/wrangler.jsonc` with no `main` entry point — zero server or
 Worker code):
 
 - **URL layout (canonical lowercase `0x…` addresses):**
-  - `v1/tokens/{chainId}/{address}.svg` — full 32×32 SVG (pre-composed with
-    `a` / `wa` / `stk` / `stkwa` frame when the contract is a framed token)
+  - `v1/tokens/{chainId}/{address}.svg` — full 32×32 SVG
   - `v1/tokens/{chainId}/{address}.png` — 256×256 PNG (for wallets,
     `wallet_watchAsset`, tokenlists, mobile apps, social cards, and strict
     no-SVG policies)
@@ -36,9 +35,9 @@ Worker code):
 - **Native gas tokens:** Seeded at the ERC-7528 sentinel address
   `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` on each supported chain.
 - **Source of truth:** Optional `addresses` map on `assets/tokens/*.json`,
-  seeded from `@aave-dao/aave-address-book/tokenlist` (`devDependency` only)
-  via `pnpm icons:sync-addresses` and validated for lowercase hex format,
-  known frame IDs, and strict cross-token `(chainId, address)` uniqueness.
+  seeded from the underlying tokens in `@aave-dao/aave-address-book/tokenlist`
+  (`devDependency` only) via `pnpm icons:sync-addresses` and validated for
+  lowercase hex format and strict cross-token `(chainId, address)` uniqueness.
 - **Keep per-address files out of npm:** `@bgd-labs/icons` on npm stays lean
   (no per-address SVG/PNG duplication in `node_modules`). Only a tiny pure URL
   helper subpath (`@bgd-labs/icons/cdn`, <1 kB) ships in core.
@@ -59,8 +58,9 @@ Worker code):
 
 - Consumers can render icons with zero npm dependencies (`<img src="…">`),
   using either `.svg` or 256×256 `.png`.
-- Framed Aave tokens (`aToken`, `wa`/`stataToken`, Umbrella `stk`/`stkwa`) render
-  correctly by contract address without runtime React wrappers.
+- Derived tokens (aTokens, stataTokens, staked tokens) are not served. The CDN
+  pre-framed them until December 2026; that was removed with the Aave frames,
+  so only underlying tokens resolve by address.
 - Moving showcase + CDN hosting from GitHub Pages to Cloudflare requires
   attaching `icons.bgdlabs.com` as a custom domain on the `bgd-icons` static
   assets app (reusing the existing `CLOUDFLARE_API_TOKEN` Workers deploy

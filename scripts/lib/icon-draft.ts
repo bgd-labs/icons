@@ -6,11 +6,9 @@ import type { IconType } from '../../packages/core/src/types'
 import { normalizeAlias } from '../../packages/core/src/internal/identity'
 import {
   VALID_CHAIN_ID_KEY,
-  extractAddressAndFrame,
   mergeTokenAddresses,
   validateTokenAddresses,
   type NormalizedAddressRecord,
-  type TokenAddressEntry,
   type TokenAddresses,
 } from './addresses.ts'
 
@@ -97,8 +95,6 @@ function parseAliases(
   return [...new Set(out)]
 }
 
-const KNOWN_FRAMES = new Set(['a', 'stk', 'stkwa', 'wa'])
-
 function parseAddresses(
   raw: unknown,
   type: IconType,
@@ -124,21 +120,11 @@ function parseAddresses(
       lowered[chainKey] = list
       continue
     }
-    lowered[chainKey] = list.map((item) => {
-      if (typeof item === 'string') return item.trim().toLowerCase()
-      if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
-        const obj = item as Record<string, unknown>
-        return {
-          ...obj,
-          ...(typeof obj.address === 'string'
-            ? { address: obj.address.trim().toLowerCase() }
-            : {}),
-        }
-      }
-      return item
-    })
+    lowered[chainKey] = list.map((item) =>
+      typeof item === 'string' ? item.trim().toLowerCase() : item,
+    )
   }
-  const addrErrors = validateTokenAddresses(lowered, KNOWN_FRAMES)
+  const addrErrors = validateTokenAddresses(lowered)
   if (addrErrors.length > 0) {
     errors.push(...addrErrors)
     return undefined
@@ -146,10 +132,7 @@ function parseAddresses(
   for (const [chainKey, list] of Object.entries(lowered as TokenAddresses)) {
     if (!VALID_CHAIN_ID_KEY.test(chainKey)) continue
     const chainId = Number(chainKey)
-    for (const entry of list as TokenAddressEntry[]) {
-      const { address, frame } = extractAddressAndFrame(entry)
-      incoming.push(frame ? { chainId, address, frame } : { chainId, address })
-    }
+    for (const address of list) incoming.push({ chainId, address })
   }
   return mergeTokenAddresses(undefined, incoming)
 }

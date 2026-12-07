@@ -4,19 +4,8 @@
   "brandColor": "#3e73c4",
   "bundle": true,
   "addresses": {
-    "1": [
-      "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
-      { "address": "0xaa6e91c82942aeae040303bf96c15a6dbcb82ca0", "frame": "a" },
-      { "address": "0x476a2d04ab8a7fb93e13ac14f2c077866ff13500", "frame": "wa" }
-    ],
-    "8453": [
-      "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
-      { "address": "0x90da57e0a6c0d166bf15764e03b83745dc90025b", "frame": "a" },
-      { "address": "0x729f75aff28c726e32403e80cef2afb518cfbfa7", "frame": "wa" }
-    ],
-    "43114": [
-      "0xc891eb4cbdeff6e073e859e987815ed1505c2acd",
-      { "address": "0x8a9fde6925a839f6b1932d16b36ac026f8d3fbdb", "frame": "a" }
-    ]
+    "1": ["0x1abaea1f7c830bd89acc67ec4af516284b1bc33c"],
+    "8453": ["0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42"],
+    "43114": ["0xc891eb4cbdeff6e073e859e987815ed1505c2acd"]
   }
 }

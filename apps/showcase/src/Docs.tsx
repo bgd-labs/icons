@@ -1,55 +1,28 @@
 import type { ReactNode } from 'react'
+import { BackBar } from './BackBar'
 import { CodeBlock, InlineCode } from './CodeBlock'
 import { Footer } from './Footer'
-import { COLUMN } from './layout'
 import { CONTRIBUTING_URL } from './links'
 
 const linkCls =
   'text-ink font-medium underline decoration-rule-2 underline-offset-[3px] hover:decoration-ink'
 
-const slug = (t: string) =>
-  t
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-
-const TOC = [
-  'Install',
-  'Render any icon',
-  'Per-icon components',
-  'The mono prop',
-  'Frames',
-  'Without React',
-  'Address CDN',
-  'Runtime fallback',
-  'Adding an icon',
-  'SVG rules',
-  'Metadata',
-  'Regenerating files',
-]
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section id={slug(title)} className="flex scroll-mt-24 flex-col gap-5">
-      <h2 className="text-[21px] font-semibold leading-tight tracking-[-0.02em] text-ink">
-        {title}
-      </h2>
+    <section className="flex flex-col gap-3">
+      <h2 className="text-base font-semibold text-ink">{title}</h2>
       {children}
     </section>
   )
 }
 
 function P({ children }: { children: ReactNode }) {
-  return (
-    <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">
-      {children}
-    </p>
-  )
+  return <p className="text-sm leading-relaxed text-ink-2">{children}</p>
 }
 
 function Bullets({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="flex max-w-[68ch] list-disc flex-col gap-2 pl-5 text-[15px] leading-relaxed text-ink-2 marker:text-rule-2">
+    <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-4">
       {items.map((it, i) => (
         <li key={i}>{it}</li>
       ))}
@@ -66,7 +39,7 @@ function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
             {head.map((h, i) => (
               <th
                 key={i}
-                className="whitespace-nowrap py-3 pr-5 text-[13px] font-medium text-ink-3"
+                className="whitespace-nowrap py-2 pr-4 font-semibold text-ink"
               >
                 {h}
               </th>
@@ -77,7 +50,7 @@ function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
           {rows.map((r, i) => (
             <tr key={i} className="border-b border-rule align-top">
               {r.map((c, j) => (
-                <td key={j} className="py-3 pr-5 text-ink-2">
+                <td key={j} className="py-2 pr-4 text-ink-2">
                   {c}
                 </td>
               ))}
@@ -96,40 +69,14 @@ function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
  */
 export default function Docs() {
   return (
-    <main className="flex grow flex-col">
-      <div
-        className={`${COLUMN} grid grow border-rule bg-paper lg:grid-cols-[240px_minmax(0,1fr)]`}
-      >
-        <nav
-          aria-label="On this page"
-          className="hidden border-r border-rule lg:block"
-        >
-          <ul className="sticky top-16 flex flex-col gap-0.5 py-14 pl-8 pr-5">
-            {TOC.map((t) => (
-              <li key={t}>
-                <a
-                  href={`#${slug(t)}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    document
-                      .getElementById(slug(t))
-                      ?.scrollIntoView({ behavior: 'smooth' })
-                  }}
-                  className="block py-1.5 text-[14px] text-ink-3 transition-colors hover:text-ink"
-                >
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="min-w-0">
-          <article className="flex max-w-[54rem] flex-col gap-16 px-5 pb-24 pt-14 sm:px-10 lg:px-16 lg:pt-16">
-            <header className="flex flex-col gap-4 border-b border-rule pb-12">
-              <h1 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-                Docs
-              </h1>
-              <p className="max-w-[60ch] text-[17px] text-ink-2">
+    <main className="flex min-h-screen flex-col">
+      <BackBar />
+      <div className="flex grow flex-col border-t border-rule">
+        <div className="mx-auto w-full max-w-5xl grow border-x border-rule bg-paper">
+          <article className="mx-auto flex max-w-2xl flex-col gap-10 px-7 py-12">
+            <header className="flex flex-col gap-2">
+              <h1 className="text-3xl font-semibold text-ink">Docs</h1>
+              <p className="text-ink-3">
                 Everything you need to drop web3 icons into your app.
               </p>
             </header>
@@ -175,17 +122,21 @@ export default function Docs() {
 
             <Section title="Frames">
               <P>
-                Aave derivatives reuse the underlying token icon inside a frame:{' '}
-                <InlineCode>a</InlineCode> (aToken), <InlineCode>wa</InlineCode>{' '}
-                (wrapped/static aToken), <InlineCode>stk</InlineCode> (Safety
-                Module stake) and <InlineCode>stkwa</InlineCode> (staked
-                waToken). Frames compose at runtime, so there is no asset per
-                token × frame.
+                <InlineCode>FrameWrapper</InlineCode> draws your own ring
+                artwork over an icon, for derivatives such as a wrapped or
+                staked token. The icon shrinks to the centre 26/32 of the frame.
+                The library ships no frames.
               </P>
               <CodeBlock>{`import { FrameWrapper } from '@bgd-labs/icons-react/frames'
 import { UsdcIcon } from '@bgd-labs/icons-react/tokens'
 
-<FrameWrapper frame="a" size={32}>
+const ring = (
+  <svg viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="15" stroke="#9896ff" strokeWidth="2" />
+  </svg>
+)
+
+<FrameWrapper frame={ring} size={32}>
   <UsdcIcon />
 </FrameWrapper>`}</CodeBlock>
             </Section>
@@ -209,8 +160,7 @@ getMeta('wbnb')         // → resolves alias → bnb metadata`}</CodeBlock>
                 <InlineCode>.svg</InlineCode>,{' '}
                 <InlineCode>_mono.svg</InlineCode> and 256×256{' '}
                 <InlineCode>.png</InlineCode> files keyed by chain id and
-                lowercase address. Framed tokens (aTokens, waTokens, stkTokens)
-                come pre-framed. Native gas tokens use the ERC-7528 address{' '}
+                lowercase address. Native gas tokens use the ERC-7528 address{' '}
                 <InlineCode>0xeeee…eeee</InlineCode>.
               </P>
               <CodeBlock>{`<img

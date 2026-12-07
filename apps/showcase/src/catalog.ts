@@ -72,10 +72,3 @@ export function search(query: string, type: IconType | 'all'): IconMeta[] {
 
 export const isAddressQuery = (q: string) =>
   /^0x[0-9a-f]{2,40}$/i.test(q.trim())
-
-export const FRAMES: { id: string; name: string; note: string }[] = [
-  { id: 'a', name: 'aToken', note: 'Aave deposit receipt' },
-  { id: 'wa', name: 'waToken', note: 'Wrapped / static aToken' },
-  { id: 'stk', name: 'stkToken', note: 'Safety Module stake' },
-  { id: 'stkwa', name: 'stkwaToken', note: 'Staked waToken' },
-]
