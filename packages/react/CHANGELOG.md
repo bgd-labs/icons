@@ -1,5 +1,15 @@
 # @bgd-labs/icons-react
 
+## 1.0.1
+
+### Patch Changes
+
+- c378a4f: Add 79 chain icons for networks dRPC supports, and resolve 25 more testnet and sibling chain ids (Holesky, Hoodi, opBNB, Boba BNB and others) to existing chain icons.
+- a8327d1: Add chain icons for Arc, Citrea, Cronos, Etherlink, Flow, Kaia, Katana, Pharos, Robinhood Chain, Ronin, Rootstock, Sei, Stable and Tempo.
+- Updated dependencies [c378a4f]
+- Updated dependencies [a8327d1]
+  - @bgd-labs/icons@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
