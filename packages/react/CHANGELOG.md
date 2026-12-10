@@ -1,5 +1,18 @@
 # @bgd-labs/icons-react
 
+## 1.1.0
+
+### Minor Changes
+
+- e29da39: Keep dark logos readable on dark backgrounds. `IconMeta.darkEdge` marks the 74 icons whose outline disappears on a dark surface, and `DARK_SURFACE_FILTER` draws a faint hairline that follows their shape. In React, pass `surface="dark"` to `<Icon>` or `IconProvider`. The art itself is unchanged, and the default `light` surface renders as before.
+
+### Patch Changes
+
+- 3e942b1: Fill the canvas with the Bitlayer and Metal L2 chain icons, which rendered visibly smaller than other icons.
+- Updated dependencies [3e942b1]
+- Updated dependencies [e29da39]
+  - @bgd-labs/icons@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes

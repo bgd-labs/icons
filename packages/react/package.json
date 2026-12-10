@@ -1,6 +1,6 @@
 {
   "name": "@bgd-labs/icons-react",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Tree-shakeable React icon components for web3 assets",
   "type": "module",
   "license": "MIT",
