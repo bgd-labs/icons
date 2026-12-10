@@ -1,7 +1,8 @@
 import type * as React from 'react'
 import { lazy, Suspense, useEffect, useInsertionEffect, useState } from 'react'
 import type { ReactNode, SVGProps } from 'react'
-import { getMeta, getTypedMeta } from '@bgd-labs/icons'
+import { DARK_SURFACE_FILTER, getMeta, getTypedMeta } from '@bgd-labs/icons'
+import type { Surface } from '@bgd-labs/icons'
 import { resolveOrCandidate } from '@bgd-labs/icons/resolve'
 import { EAGER_ICONS } from './generated/eager-map'
 import {
@@ -30,6 +31,12 @@ export interface IconProps extends Omit<
   mono?: boolean
   size?: number | string
   fallback?: ReactNode
+  /**
+   * The background the icon sits on. On `dark`, an icon whose outer edge
+   * would disappear gets a faint hairline. Defaults to the `IconProvider`
+   * value, which defaults to `light`.
+   */
+  surface?: Surface
 }
 
 let styleInjected = false
@@ -224,9 +231,12 @@ export function Icon({
   mono = false,
   size,
   fallback,
+  surface: explicitSurface,
   ...props
 }: IconProps) {
-  const { enableFallback } = useIconConfig()
+  const config = useIconConfig()
+  const { enableFallback } = config
+  const surface = explicitSurface ?? config.surface
   const { id, type, matched } = resolveOrCandidate(
     value,
     explicitType ? { type: explicitType } : {},
@@ -235,11 +245,17 @@ export function Icon({
   // className/style describe the root box; everything else (size/mono/fill,
   // events, aria-*, data-*) belongs on the glyph svg. Splitting them here
   // keeps the contract identical across every path below.
-  const { className, style, ...glyphProps } = props
+  const { className, style: userStyle, ...glyphProps } = props
 
   // A matched identity is guaranteed to ship in the package: either in the
   // eager map (bundle: true assets) or behind the lazy shards.
   if (matched && type) {
+    // The hairline goes on the root box, so it outlines the glyph on every
+    // render path below. A caller's own `filter` style wins.
+    const style =
+      surface === 'dark' && !mono && getTypedMeta(type, id)?.darkEdge
+        ? { filter: DARK_SURFACE_FILTER, ...userStyle }
+        : userStyle
     const lookupKey = `${type}:${id}`
     const Eager = EAGER_ICONS[lookupKey]
     if (Eager) {
@@ -293,7 +309,7 @@ export function Icon({
       />
     )
     return (
-      <span className={className} style={boxStyle(size, style)}>
+      <span className={className} style={boxStyle(size, userStyle)}>
         <Suspense fallback={placeholder}>
           <LazyCatalogueFallback
             value={value}
@@ -308,7 +324,7 @@ export function Icon({
     )
   }
   return (
-    <span className={className} style={boxStyle(size, style)}>
+    <span className={className} style={boxStyle(size, userStyle)}>
       {fallback ?? (
         <Placeholder
           {...glyphProps}

@@ -30,9 +30,9 @@ export const PLACEHOLDER_ABSENT = '\x00'
 // --- META ---
 //
 // Each row is the fixed field order: id, name, brandColor, placeholderColor,
-// symbol, chainId. An empty placeholderColor field means "same as brandColor";
+// symbol, chainId, darkEdge (`1` or empty). An empty placeholderColor field means "same as brandColor";
 // the PLACEHOLDER_ABSENT sentinel means "no placeholder colour at all".
-// Trailing empty fields may be omitted, so a row can be shorter than 6 fields.
+// Trailing empty fields may be omitted, so a row can be shorter than 7 fields.
 
 export function decodeMeta(
   encoded: Record<IconType, string>,
@@ -49,6 +49,7 @@ export function decodeMeta(
       const placeholderRaw = f[3] ?? ''
       const symbol = f[4] ?? ''
       const chainId = f[5] ?? ''
+      const darkEdge = f[6] ?? ''
 
       // Empty field -> equals brandColor (redundancy trimmed on the wire).
       // The PLACEHOLDER_ABSENT sentinel -> genuinely no placeholder colour
@@ -66,6 +67,7 @@ export function decodeMeta(
       if (placeholderColor !== '') meta.placeholderColor = placeholderColor
       if (symbol !== '') meta.symbol = symbol
       if (chainId !== '') meta.chainId = Number(chainId)
+      if (darkEdge === '1') meta.darkEdge = true
 
       out[`${type}:${id}`] = meta
     }

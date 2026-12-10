@@ -6,6 +6,8 @@ export type {
   IconId,
 } from './generated/ids'
 export type { IdentityKey } from './internal/identity'
+export type { Surface } from './surface'
+export { DARK_SURFACE_FILTER } from './surface'
 export { identityKey } from './internal/identity'
 export { META } from './generated/meta'
 export {

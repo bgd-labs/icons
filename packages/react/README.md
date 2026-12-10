@@ -34,6 +34,7 @@ import { Icon } from '@bgd-labs/icons-react'
 | `mono`     | `boolean`                       | `false`     | Render the mono (currentColor) variant       |
 | `size`     | `number \| string`              | `32`        | Width and height                             |
 | `fallback` | `ReactNode`                     | placeholder | Rendered while loading or when unknown       |
+| `surface`  | `'light' \| 'dark'`             | provider    | Background the icon sits on (see below)      |
 
 `<Icon>` always renders a `<span>` wrapper. `className` and `style` apply to
 that wrapper; use `size` to set the glyph's width and height. Other standard
@@ -46,11 +47,31 @@ by a placeholder or custom fallback. The
 [direct-import components](#direct-imports) render a single `<svg>` root,
 accept styling directly on that SVG, and forward refs.
 
+### Dark backgrounds
+
+Some logos are dark, or sit on a dark disc, so their outline disappears on a
+dark background. With `surface="dark"`, those icons (the ones whose
+`IconMeta.darkEdge` is set) get a half-pixel hairline at 30% white that
+follows their own shape. The art is not changed, other icons render as
+before, and mono icons are left alone because they take `currentColor`. A
+`filter` in your own `style` wins. Set it once for the whole app on
+`IconProvider`:
+
+```tsx
+<IconProvider surface={theme === 'dark' ? 'dark' : 'light'}>
+  <App />
+</IconProvider>
+```
+
+The direct-import components draw the art only. For those, apply
+`DARK_SURFACE_FILTER` from `@bgd-labs/icons` as the CSS `filter` when
+`getMeta(id)?.darkEdge` is set.
+
 ## IconProvider
 
 Without a provider, an unresolved `<Icon>` renders the placeholder (or your
-`fallback`) and never makes a network request. Mount the provider only when
-you want the runtime catalogue fallback.
+`fallback`) and never makes a network request. Mount the provider when you
+want the runtime catalogue fallback or an app-wide `surface`.
 
 ```tsx
 import { IconProvider } from '@bgd-labs/icons-react'
@@ -59,10 +80,11 @@ import { IconProvider } from '@bgd-labs/icons-react'
 </IconProvider>
 ```
 
-| Prop             | Type      | Default                                                             | Description                                       |
-| ---------------- | --------- | ------------------------------------------------------------------- | ------------------------------------------------- |
-| `enableFallback` | `boolean` | `false`                                                             | Resolve unknown values through the catalogue      |
-| `baseUrl`        | `string`  | `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue/v1` | Root of a catalogue (`manifest.json` + `*/*.svg`) |
+| Prop             | Type                | Default                                                             | Description                                       |
+| ---------------- | ------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
+| `enableFallback` | `boolean`           | `false`                                                             | Resolve unknown values through the catalogue      |
+| `baseUrl`        | `string`            | `https://cdn.jsdelivr.net/npm/@bgd-labs/icons@<major>/catalogue/v1` | Root of a catalogue (`manifest.json` + `*/*.svg`) |
+| `surface`        | `'light' \| 'dark'` | `'light'`                                                           | Default `surface` for every `<Icon>`              |
 
 When `enableFallback` is on and a value is not in your installed package,
 the provider loads `${baseUrl}/manifest.json` once, resolves the value

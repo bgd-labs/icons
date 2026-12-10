@@ -1,4 +1,5 @@
 import type { IconType } from '@bgd-labs/icons'
+import { IconProvider } from '@bgd-labs/icons-react'
 import {
   lazy,
   Suspense,
@@ -11,6 +12,7 @@ import Gallery from './Gallery'
 import { prefetchOnIdle } from './lazy-data'
 import { TWO_PANEL_QUERY, useMediaQuery } from './media'
 import { navigate, useRoute } from './router'
+import { useTheme } from './theme'
 
 const Docs = lazy(() => import('./Docs'))
 const IconDetail = lazy(() => import('./IconDetail'))
@@ -27,6 +29,7 @@ export interface Selection {
 
 export default function App() {
   const route = useRoute()
+  const { theme } = useTheme()
   // Lives here, not in the gallery, so the search survives a trip to an icon
   // page and back.
   const [filter, setFilter] = useState<Filter>({ query: '', type: 'all' })
@@ -73,23 +76,26 @@ export default function App() {
   }, [route.name])
 
   return (
-    <Suspense
-      fallback={
-        <main className="min-h-screen" role="status" aria-label="Loading" />
-      }
-    >
-      {view === 'icon' && selection ? (
-        <IconDetail type={selection.type} id={selection.id} />
-      ) : view === 'docs' ? (
-        <Docs />
-      ) : (
-        <Gallery
-          filter={filter}
-          onFilter={setFilter}
-          selection={wide ? selection : null}
-          twoPanel={wide}
-        />
-      )}
-    </Suspense>
+    // Icons whose edge would vanish on the dark theme get a hairline.
+    <IconProvider surface={theme}>
+      <Suspense
+        fallback={
+          <main className="min-h-screen" role="status" aria-label="Loading" />
+        }
+      >
+        {view === 'icon' && selection ? (
+          <IconDetail type={selection.type} id={selection.id} />
+        ) : view === 'docs' ? (
+          <Docs />
+        ) : (
+          <Gallery
+            filter={filter}
+            onFilter={setFilter}
+            selection={wide ? selection : null}
+            twoPanel={wide}
+          />
+        )}
+      </Suspense>
+    </IconProvider>
   )
 }

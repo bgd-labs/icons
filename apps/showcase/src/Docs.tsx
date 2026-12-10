@@ -180,6 +180,27 @@ tokenIconUrl(1, '0xA0b8…eB48', { format: 'png' })
 chainIconUrl(8453, { mono: true })`}</CodeBlock>
             </Section>
 
+            <Section title="Dark backgrounds">
+              <P>
+                Some logos are dark, or sit on a dark disc, so their outline
+                disappears on a dark background. Tell{' '}
+                <InlineCode>{'<Icon>'}</InlineCode> the surface and those icons
+                get a faint hairline that follows their own shape. The art is
+                not changed, and other icons render as before.
+              </P>
+              <CodeBlock>{`<IconProvider surface={theme === 'dark' ? 'dark' : 'light'}>
+  <App />
+</IconProvider>
+
+<Icon value="tempo" type="chain" surface="dark" />`}</CodeBlock>
+              <P>
+                Outside React, check{' '}
+                <InlineCode>getMeta(value)?.darkEdge</InlineCode> and apply{' '}
+                <InlineCode>DARK_SURFACE_FILTER</InlineCode> as the CSS{' '}
+                <InlineCode>filter</InlineCode>.
+              </P>
+            </Section>
+
             <Section title="Runtime fallback">
               <P>
                 Off by default. With <InlineCode>enableFallback</InlineCode>,{' '}

@@ -10,6 +10,8 @@ Use these words in code, docs and API names. The type tests pin the public ones.
 - **Name**: the human-readable label on every icon (`"Pax Dollar"`, `"MetaMask"`).
 - **Value**: the `<Icon>` prop that carries an alias.
 - **Full / Mono**: the two colourings. Mono is `currentColor`, often simplified from the full art. `'full' | 'mono'` in core APIs, the boolean `mono` prop in React.
+- **Surface**: the background an icon sits on, `'light' | 'dark'`. Only `dark` changes rendering. Avoid "theme" or "mode" for this.
+- **Dark edge**: an icon whose outline disappears on a dark surface, measured at build time into `IconMeta.darkEdge`. On a dark surface it gets the hairline (`DARK_SURFACE_FILTER`); the art is never changed for it.
 - **Frame**: ring artwork the consumer passes to `FrameWrapper`, drawn around a base icon scaled into the centre slot (26/32). The library ships no frames.
 - **Catalogue**: the versioned `manifest.json` plus SVGs that the opt-in network fallback reads.
 
