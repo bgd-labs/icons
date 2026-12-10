@@ -83,6 +83,17 @@ describe('deriveMono defs', () => {
     expect(alphaAt(mono, 16, 16)).toBe(255)
   })
 
+  it('keeps a mask drawn inline in the body, and the gradient it uses', () => {
+    const masked = svg(
+      '<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="16" height="32" fill="url(#g)"/></mask><linearGradient id="g"><stop stop-color="#fff"/></linearGradient><g mask="url(#m)"><path fill="#2255dd" d="M0 0h32v32H0z"/></g>',
+    )
+    const mono = deriveMono(masked)
+    expect(mono).toContain('<mask id="m"')
+    expect(mono).toContain('<linearGradient id="g"')
+    expect(alphaAt(mono, 8, 16)).toBe(255)
+    expect(alphaAt(mono, 24, 16)).toBe(0)
+  })
+
   it('fails rather than emit a dangling reference', () => {
     const dangling = svg(
       '<g clip-path="url(#gone)"><path fill="#2255dd" d="M0 0h32v32H0z"/></g>',

@@ -282,6 +282,17 @@ function referencedIds(markup: string): Set<string> {
   return ids
 }
 
+// Referenceable definitions, kept in the mono only when something it still
+// draws points at them.
+const DEFINITIONS = [
+  'mask',
+  'clipPath',
+  'linearGradient',
+  'radialGradient',
+  'pattern',
+  'filter',
+]
+
 function findAll(el: El, name: string): El[] {
   return el.children.flatMap((c) => [
     ...(c.name === name ? [c] : []),
@@ -353,20 +364,31 @@ export function deriveMono(fullSvg: string): string {
     body.push(`<g mask="url(#${id})">${ink}</g>`)
   }
 
-  // Keep the original defs a surviving shape or mask still needs (clip
-  // paths, nested masks). Gradients and filters only served the colour art.
-  const shown = body.join('') + masks.join('')
-  const needed = referencedIds(shown)
-  const kept: string[] = []
-  for (const d of defsEls) {
-    for (const el of d.children) {
-      if (/^(linearGradient|radialGradient|filter|pattern)$/.test(el.name)) {
-        continue
-      }
-      if (el.attrs.id && !needed.has(el.attrs.id)) continue
-      kept.push(emit(el))
+  // Keep the original definitions a surviving shape or mask still needs (clip
+  // paths, nested masks), wherever the source put them: exporters often leave
+  // a <mask> or <clipPath> inline in the body instead of in <defs>. Follow
+  // references transitively, so a kept luminance mask keeps its gradient.
+  // Unreferenced gradients and filters only served the colour art.
+  const candidates = [
+    ...new Set([
+      ...defsEls.flatMap((d) => d.children),
+      ...DEFINITIONS.flatMap((name) => findAll(root, name)),
+    ]),
+  ]
+  const needed = referencedIds(body.join('') + masks.join(''))
+  const keep = new Set(
+    candidates.filter((el) => !el.attrs.id && !DEFINITIONS.includes(el.name)),
+  )
+  for (let grew = true; grew; ) {
+    grew = false
+    for (const el of candidates) {
+      if (keep.has(el) || !el.attrs.id || !needed.has(el.attrs.id)) continue
+      keep.add(el)
+      for (const ref of referencedIds(emit(el))) needed.add(ref)
+      grew = true
     }
   }
+  const kept = candidates.filter((el) => keep.has(el)).map(emit)
 
   const defs =
     kept.length + masks.length > 0
