@@ -1,5 +1,12 @@
 # @bgd-labs/icons
 
+## 1.0.1
+
+### Patch Changes
+
+- c378a4f: Add 79 chain icons for networks dRPC supports, and resolve 25 more testnet and sibling chain ids (Holesky, Hoodi, opBNB, Boba BNB and others) to existing chain icons.
+- a8327d1: Add chain icons for Arc, Citrea, Cronos, Etherlink, Flow, Kaia, Katana, Pharos, Robinhood Chain, Ronin, Rootstock, Sei, Stable and Tempo.
+
 ## 0.7.0
 
 ### Minor Changes
