@@ -9,6 +9,7 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { createRef } from 'react'
+import { getTypedMeta } from '@bgd-labs/icons'
 import { Icon, IconProvider } from '../index'
 import { __resetShownIcons } from '../lazy-icons'
 import { EthIcon } from '../generated/tokens/eth'
@@ -412,5 +413,63 @@ describe('Icon', () => {
           ?.getAttribute('viewBox'),
       ).toBe('0 0 128 128'),
     )
+  })
+})
+
+describe('Icon surface', () => {
+  const rootStyle = (el: ReturnType<typeof render>) =>
+    (el.container.firstElementChild as HTMLElement).getAttribute('style') ?? ''
+
+  it('draws the hairline around a dark-edged icon on a dark surface', () => {
+    // weth is bundled and its blue-black disc has a dark edge.
+    expect(getTypedMeta('token', 'weth')?.darkEdge).toBe(true)
+    expect(rootStyle(render(<Icon value="weth" surface="dark" />))).toContain(
+      'drop-shadow',
+    )
+  })
+
+  it('leaves the icon alone on a light surface, in mono, or with a visible edge', () => {
+    expect(rootStyle(render(<Icon value="weth" />))).not.toContain('filter')
+    expect(
+      rootStyle(render(<Icon value="weth" surface="dark" mono />)),
+    ).not.toContain('filter')
+    expect(getTypedMeta('token', 'usdc')?.darkEdge).toBeUndefined()
+    expect(
+      rootStyle(render(<Icon value="usdc" surface="dark" />)),
+    ).not.toContain('filter')
+  })
+
+  it('takes the surface from IconProvider, and the prop overrides it', () => {
+    expect(
+      rootStyle(
+        render(
+          <IconProvider surface="dark">
+            <Icon value="weth" />
+          </IconProvider>,
+        ),
+      ),
+    ).toContain('drop-shadow')
+    expect(
+      rootStyle(
+        render(
+          <IconProvider surface="dark">
+            <Icon value="weth" surface="light" />
+          </IconProvider>,
+        ),
+      ),
+    ).not.toContain('filter')
+  })
+
+  it('outlines lazy icons too, and lets a caller filter win', async () => {
+    const lazy = render(<Icon value="tempo" type="chain" surface="dark" />)
+    expect(rootStyle(lazy)).toContain('drop-shadow')
+    await waitFor(() =>
+      expect(lazy.container.querySelector('.bgd-icon-fade svg')).not.toBeNull(),
+    )
+    expect(
+      rootStyle(
+        render(<Icon value="weth" surface="dark" style={{ filter: 'none' }} />),
+      ),
+    ).toContain('filter: none')
   })
 })

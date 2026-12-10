@@ -123,7 +123,18 @@ interface IconMeta {
   placeholderColor?: string
   symbol?: string
   chainId?: number
+  darkEdge?: true // outline disappears on a dark background
 }
+```
+
+On a dark background, draw icons with `darkEdge` set using
+`DARK_SURFACE_FILTER` as their CSS `filter`. It adds a faint hairline that
+follows the logo's shape and leaves the art unchanged:
+
+```ts
+import { DARK_SURFACE_FILTER, getMeta } from '@bgd-labs/icons'
+
+img.style.filter = getMeta('tempo')?.darkEdge ? DARK_SURFACE_FILTER : ''
 ```
 
 ### Typed ids

@@ -60,6 +60,10 @@ const chainMetaRows: MetaRowInput[] = [
     placeholderColor: '#627eea',
     chainId: 1,
   },
+  // darkEdge set, with chainId present
+  { id: 'tempo', name: 'Tempo', chainId: 4217, darkEdge: true },
+  // darkEdge set, with every optional field before it empty
+  { id: 'dark', name: 'Dark', darkEdge: true },
 ]
 
 const brandMetaRows: MetaRowInput[] = [
@@ -120,6 +124,14 @@ const expectedMeta: Record<IdentityKey, IconMeta> = {
     placeholderColor: '#627eea',
     chainId: 1,
   },
+  'chain:tempo': {
+    id: 'tempo',
+    name: 'Tempo',
+    type: 'chain',
+    chainId: 4217,
+    darkEdge: true,
+  },
+  'chain:dark': { id: 'dark', name: 'Dark', type: 'chain', darkEdge: true },
   'brand:metamask': {
     id: 'metamask',
     name: 'MetaMask',

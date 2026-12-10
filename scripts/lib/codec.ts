@@ -31,9 +31,11 @@ export interface MetaRowInput {
   placeholderColor?: string
   symbol?: string
   chainId?: number
+  darkEdge?: boolean
 }
 
-// Fixed field order: id, name, brandColor, placeholderColor, symbol, chainId.
+// Fixed field order: id, name, brandColor, placeholderColor, symbol, chainId,
+// darkEdge.
 // placeholderColor is emitted empty when equal to brandColor (trims today's
 // redundancy). Trailing empty fields are dropped.
 export function encodeMetaTable(rows: MetaRowInput[]): string {
@@ -57,7 +59,17 @@ export function encodeMetaTable(rows: MetaRowInput[]): string {
       const symbol = r.symbol ?? ''
       const chainId = r.chainId !== undefined ? String(r.chainId) : ''
 
-      const fields = [r.id, r.name, brandColor, placeholder, symbol, chainId]
+      const darkEdge = r.darkEdge ? '1' : ''
+
+      const fields = [
+        r.id,
+        r.name,
+        brandColor,
+        placeholder,
+        symbol,
+        chainId,
+        darkEdge,
+      ]
       for (const value of fields) assertNoSeparators(value, `meta:${r.id}`)
 
       // Drop trailing empties.

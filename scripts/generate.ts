@@ -25,6 +25,7 @@ import {
 } from './lib/catalogue'
 import type { TokenAsset, ChainAsset, BrandAsset } from './lib/catalogue'
 import { dominantColor } from './lib/dominant-color'
+import { hasDarkEdge } from './lib/dark-edge'
 import { bold, cyan, dim, green, padLabel, yellow } from './lib/ansi'
 import { buildIdentityIndexes } from '../packages/core/src/internal/identity'
 import type { AliasCollision } from '../packages/core/src/internal/identity'
@@ -95,6 +96,7 @@ function encodeMetaTables(
     name: t.name,
     brandColor: t.brandColor,
     placeholderColor: pc(t.fullSvg),
+    darkEdge: hasDarkEdge(t.fullSvg),
     symbol: t.symbol,
   }))
   const chainRows: MetaRowInput[] = chains.map((c) => ({
@@ -102,6 +104,7 @@ function encodeMetaTables(
     name: c.name,
     brandColor: c.brandColor,
     placeholderColor: pc(c.fullSvg),
+    darkEdge: hasDarkEdge(c.fullSvg),
     chainId: c.chainId,
   }))
   const brandRows: MetaRowInput[] = brands.map((b) => ({
@@ -109,6 +112,7 @@ function encodeMetaTables(
     name: b.name,
     brandColor: b.brandColor,
     placeholderColor: pc(b.fullSvg),
+    darkEdge: hasDarkEdge(b.fullSvg),
   }))
 
   return {

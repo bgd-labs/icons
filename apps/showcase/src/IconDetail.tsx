@@ -133,6 +133,7 @@ function Hero({ meta }: { meta: IconMeta }) {
   const { theme } = useTheme()
   const [picked, setSurface] = useState<Surface | null>(null)
   const surface: Surface = picked ?? theme
+  const iconSurface = surface === 'dark' ? 'dark' : 'light'
   const svgs = svgModule.useModule()
 
   const t = meta.type
@@ -174,7 +175,7 @@ function Hero({ meta }: { meta: IconMeta }) {
         >
           <div className="flex items-center justify-center gap-10">
             <figure className="flex flex-col items-center gap-3">
-              <Icon value={meta.id} type={t} size={72} />
+              <Icon value={meta.id} type={t} size={72} surface={iconSurface} />
               <figcaption className="text-xs font-medium opacity-50">
                 Full
               </figcaption>
@@ -200,7 +201,12 @@ function Hero({ meta }: { meta: IconMeta }) {
             {SIZES.map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
                 <div className="flex h-12 items-center">
-                  <Icon value={meta.id} type={t} size={s} />
+                  <Icon
+                    value={meta.id}
+                    type={t}
+                    size={s}
+                    surface={iconSurface}
+                  />
                 </div>
                 <span className="nums text-[10px] font-medium opacity-50">
                   {s}
