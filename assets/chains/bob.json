@@ -1,5 +1,6 @@
 {
   "name": "BOB",
   "chainId": 60808,
-  "brandColor": "#e1672a"
+  "brandColor": "#e1672a",
+  "aliases": [808813]
 }

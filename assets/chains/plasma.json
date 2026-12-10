@@ -1,1 +1,6 @@
-{ "name": "Plasma", "chainId": 9745, "brandColor": "#000000" }
+{
+  "name": "Plasma",
+  "chainId": 9745,
+  "brandColor": "#000000",
+  "aliases": [9746]
+}

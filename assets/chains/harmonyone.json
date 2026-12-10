@@ -2,5 +2,5 @@
   "name": "Harmony One",
   "chainId": 1666600000,
   "brandColor": "#00aee9",
-  "aliases": ["harmony"]
+  "aliases": ["harmony", 1666600001]
 }

@@ -1,1 +1,6 @@
-{ "name": "Sei", "chainId": 1329, "brandColor": "#600014", "aliases": [1328] }
+{
+  "name": "Sei",
+  "chainId": 1329,
+  "brandColor": "#600014",
+  "aliases": [1328, 713715]
+}
