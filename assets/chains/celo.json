@@ -1,6 +1,6 @@
 {
   "name": "Celo",
   "chainId": 42220,
-  "aliases": [44787],
+  "aliases": [44787, 11142220],
   "brandColor": "#fcff52"
 }

@@ -1,1 +1,6 @@
-{ "name": "Pharos", "chainId": 1672, "brandColor": "#0113b7" }
+{
+  "name": "Pharos",
+  "chainId": 1672,
+  "brandColor": "#0113b7",
+  "aliases": [688688, 688689]
+}

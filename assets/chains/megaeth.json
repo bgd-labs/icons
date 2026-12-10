@@ -1,6 +1,6 @@
 {
   "name": "MegaETH",
   "chainId": 4326,
-  "aliases": [6343],
+  "aliases": [6343, 6342],
   "brandColor": "#19191a"
 }
